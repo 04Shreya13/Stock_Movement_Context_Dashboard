@@ -15,8 +15,9 @@
 
 ### CR-SHREYA-01: 10-Q risk sections that are updates get no 10-K context (feature)
 - **Status:** open. **Priority:** medium. **Requested by:** Shreya.
-- **Finding:** the "refers to 10-K" label is a length rule (`len(risk_content) < 2000`, `cleaning.py` line 128). It has no false positives: all 10 labelled 10-Qs say the risks are in the 10-K. It does miss longer 10-Qs that are also only updates to the 10-K: 28 of the 41 unlabelled 10-Qs also cite the "Annual Report"/"10-K".
+- **Finding:** the "refers to 10-K" label is a length rule (`len(risk_content) < 2000`, `cleaning.py` line 128). It has no false positives: all 10 labelled 10-Qs say the risks are in the 10-K. Of the 41 unlabelled 10-Qs, 28 cite the 10-K or Annual Report in their risk section, and 12 explicitly say there are no material changes. I read one example in full (TSLA id 71, below).
 - **Evidence:** TSLA 10-Q filed 2025-07-23 (id 71, 3,611 characters) says "Other than the risk factors set forth below, there have been no material changes from the risk factors discussed in our Annual and Quarterly Reports", then lists one risk (EV incentives). `filing_context(filings, 'TSLA', '2025-07-23')` returns `annual_risk_fallback = None`, so an analyst would see a single risk factor as if it were the full list. GOOGL id 31 (2,624 characters) is similar.
+- **Limit:** the 28 and 12 come from a keyword search ("10-K"/"Annual Report"; "no material change" and two variants) and may miss other wordings. Only TSLA id 71 was read in full.
 - **Requested change:** decide as a team, then update BUILD_SPEC §6 and `filing_context` together. Either (a) also return the latest 10-K's risk text for every 10-Q, or (b) label every 10-Q risk section "Changes since the annual report; full list in the 10-K dated YYYY-MM-DD". Do not change the cleaned data for this.
 
 ### CR-SHREYA-02: show how old the filing is (feature)
