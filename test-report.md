@@ -6,7 +6,10 @@ Verify that the Stock Movement Context Dashboard follows the business rules defi
 
 ## 2. Tests Performed
 
-The project contains **13 automated tests**, including 11 existing tests and 2 new tests added for Module 10.
+When this report was written (2026-11-02), the project contained **13 automated tests**, including 11 existing tests and 2 new tests added for Module 10.
+
+> **Update (2026-12-03):** these two tests were merged into `main` and moved into a `unittest` class so they run with the rest of the suite (checks unchanged). The full suite on `main` is now **20 tests**, all passing. Run it with:
+> `PYTHONPATH=src uv run python -m unittest discover -s tests -v`
 
 ### Test 1: Period Filtering
 
