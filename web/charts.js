@@ -3,7 +3,8 @@
    the bottom of this file. */
 (function () {
   const HEIGHT = 300;
-  const PAD = { left: 52, right: 20, top: 16, bottom: 30 };
+  // Extra room on the left for the y-axis title
+  const PAD = { left: 70, right: 20, top: 16, bottom: 30 };
 
   /* Pick round numbers for the y-axis, for example 80, 100, 120. */
   function niceTicks(min, max) {
@@ -56,6 +57,12 @@
     return parts.join(' ');
   }
 
+  /* The y-axis title, written sideways along the left edge (Haley's axis titles). */
+  function yAxisTitle(title) {
+    const middle = PAD.top + (HEIGHT - PAD.top - PAD.bottom) / 2;
+    return '<text class="axis-title" x="14" y="' + middle + '" text-anchor="middle" transform="rotate(-90 14 ' + middle + ')">' + title + '</text>';
+  }
+
   function gridAndAxes(width, ticks, scales, dates, formatTick) {
     let svg = '';
     ticks.forEach(function (tick) {
@@ -65,7 +72,8 @@
     });
     // Fewer date labels on narrow screens so they never collide
     const labelCount = width < 560 ? 3 : 6;
-    const isShortSpan = dates.length <= 31;
+    // Up to about four months, show month and day so labels never repeat (e.g. 2026: 61 days)
+    const isShortSpan = dates.length <= 90;
     for (let i = 0; i < labelCount; i++) {
       const index = Math.round((i / (labelCount - 1)) * (dates.length - 1));
       let anchor = 'middle';
@@ -158,6 +166,7 @@
     const scales = makeScales(width, dates.length, min, max);
     let svg = '<svg width="' + width + '" height="' + HEIGHT + '" role="img" aria-label="Relative price of the eight stocks; the same values are in the table below">';
     svg += gridAndAxes(width, niceTicks(min, max), scales, dates, function (tick) { return tick.toFixed(0); });
+    svg += yAxisTitle('First trading day = 100');
     if (min < 100 && max > 100) {
       svg += '<line class="base-line" x1="' + PAD.left + '" x2="' + (width - PAD.right) + '" y1="' + scales.y(100) + '" y2="' + scales.y(100) + '"/>';
     }
@@ -194,7 +203,9 @@
     });
   }
 
-  /* One stock over time, with flagged days marked. */
+  /* One stock over time, with flagged days marked.
+     mode 'close': close line with a shaded high-low band (Haley's default view).
+     mode 'range': daily range % line. */
   function drawDetail(container, options) {
     const rows = options.rows;
     if (rows.length === 0) {
@@ -204,8 +215,11 @@
     const isClose = options.mode === 'close';
     const valueOf = function (row) { return isClose ? row.close : row.daily_range_pct * 100; };
     const values = rows.map(valueOf);
-    let min = Math.min.apply(null, values);
-    let max = Math.max.apply(null, values);
+    // In close mode the band must fit too, so the y-axis spans the lows and highs
+    const lows = isClose ? rows.map(function (row) { return row.low; }) : values;
+    const highs = isClose ? rows.map(function (row) { return row.high; }) : values;
+    let min = Math.min.apply(null, lows);
+    let max = Math.max.apply(null, highs);
     const gap = (max - min) * 0.12 || 1;
     min = Math.max(0, min - gap);
     max += gap;
@@ -217,11 +231,25 @@
     const baseline = HEIGHT - PAD.bottom;
     const formatTick = function (tick) { return isClose ? '$' + tick.toFixed(0) : tick.toFixed(1) + '%'; };
 
-    let svg = '<svg width="' + width + '" height="' + HEIGHT + '" role="img" aria-label="' + options.symbol + (isClose ? ' closing price' : ' daily range') + ' in the selected period">';
+    let svg = '<svg width="' + width + '" height="' + HEIGHT + '" role="img" aria-label="' + options.symbol + (isClose ? ' closing price with daily high-low band' : ' daily range') + (options.focusLabel ? ', ' + options.focusLabel : ' in the selected period') + '">';
     svg += '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16816f" stop-opacity=".14"/><stop offset="1" stop-color="#16816f" stop-opacity="0"/></linearGradient></defs>';
     svg += gridAndAxes(width, niceTicks(min, max), scales, dates, formatTick);
-    svg += '<path d="' + line + ' L' + scales.x(rows.length - 1) + ',' + baseline + ' L' + scales.x(0) + ',' + baseline + ' Z" fill="url(#area)"/>';
+    svg += yAxisTitle(isClose ? 'Close, USD (unadjusted)' : 'Daily range (%)');
+    if (isClose) {
+      // High-low band: along the highs left to right, then back along the lows
+      const top = rows.map(function (row, index) { return scales.x(index).toFixed(1) + ',' + scales.y(row.high).toFixed(1); });
+      const bottom = rows.map(function (row, index) { return scales.x(index).toFixed(1) + ',' + scales.y(row.low).toFixed(1); }).reverse();
+      svg += '<path class="range-band" d="M' + top.join(' L') + ' L' + bottom.join(' L') + ' Z"/>';
+    } else {
+      svg += '<path d="' + line + ' L' + scales.x(rows.length - 1) + ',' + baseline + ' L' + scales.x(0) + ',' + baseline + ' Z" fill="url(#area)"/>';
+    }
     svg += '<path d="' + line + '" stroke="#16816f" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    // Short spans (nearby days) get a small dot on every trading day, as in Haley's chart
+    if (rows.length <= 31) {
+      rows.forEach(function (row, index) {
+        svg += '<circle class="day-dot" cx="' + scales.x(index) + '" cy="' + scales.y(values[index]) + '" r="2.5"/>';
+      });
+    }
 
     const selectedIndex = dates.indexOf(options.selected);
     if (selectedIndex >= 0) {

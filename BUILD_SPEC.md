@@ -133,8 +133,15 @@ previous close (adjusted)"; "No previous close in the data" on the first day);
 daily range with high − low in dollars; "X of 8" stocks flagged that day.
 
 **Price chart:** date on x, unadjusted close (USD) on y, line for the selected
-stock, distinct markers on flagged days; the chart-view toggle shows daily range %
-on y instead. Hover: ticker, date, close, change vs previous close, high, low,
+stock with a shaded band from each day's low to high (Haley's default "Close +
+range" view), distinct markers on flagged days; the chart-view toggle ("Close +
+high–low range" / "Daily range %") shows daily range % on y instead. Y-axis titles:
+"Close, USD (unadjusted)", "Daily range (%)", and "First trading day = 100" on the
+compare chart. **Focus** toggle (beside the chart-view toggle): "Full period" or
+"Nearby days (±10)", the selected day with up to 10 trading days either side
+within the period, a dot on every day, and a caption naming the dates shown; with
+no selected day it shows the full period and says so. Spans up to 90 trading days
+label the x-axis by month and day. Hover: ticker, date, close, change vs previous close, high, low,
 daily range, flag, stocks flagged that day. No interpolated or invented rows.
 Look-back caption: "Flagged = this stock's daily range was in the top 5% of its own
 Dec 2024 – Mar 2026 history, including later days. It is a look back, not a

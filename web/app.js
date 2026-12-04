@@ -30,7 +30,8 @@ const state = {
   period: 'full',        // shared by the explorer and compare views
   stock: 'AAPL',
   selected: null,        // the selected trading day, 'YYYY-MM-DD'
-  chartMode: 'close',
+  chartMode: 'close',    // 'close' (close + high-low band) or 'range'
+  focus: 'full',         // 'full' period or 'nearby' (10 trading days either side)
   tab: 'news',
   newsDate: null,        // which news summary date is shown in the news tab
   sortColumn: null,
@@ -236,10 +237,35 @@ function renderMetrics() {
   byId('coMetric').textContent = day ? day.co_flag_count + ' of 8' : '—';
 }
 
+const NEARBY_DAYS = 10;
+
+/* The rows the chart shows: the whole period, or the selected day with
+   10 trading days either side (Haley's "Nearby trading days" focus). */
+function chartRows() {
+  const rows = daysInPeriod(state.stock);
+  const position = rows.findIndex(function (day) { return day.date === state.selected; });
+  if (state.focus !== 'nearby' || position < 0) return rows;
+  return rows.slice(Math.max(0, position - NEARBY_DAYS), position + NEARBY_DAYS + 1);
+}
+
+function renderFocusHint() {
+  const rows = chartRows();
+  let text = 'Click anywhere on the chart to inspect the nearest trading day. Hover for values.';
+  if (state.focus === 'nearby' && !state.selected) {
+    text = 'Nearby days needs a selected day, so the full period is shown. ' + text;
+  } else if (state.focus === 'nearby') {
+    text = 'Showing ' + rows.length + ' trading days around ' + state.selected + ' (' + rows[0].date + ' to ' + rows[rows.length - 1].date + '). ' + text;
+  }
+  byId('focusHint').textContent = text;
+}
+
 function drawDetailChart() {
+  renderFocusHint();
+  const rows = chartRows();
   Charts.drawDetail(byId('detailChart'), {
     symbol: state.stock,
-    rows: daysInPeriod(state.stock),
+    rows: rows,
+    focusLabel: state.focus === 'nearby' && state.selected ? 'trading days ' + rows[0].date + ' to ' + rows[rows.length - 1].date : null,
     mode: state.chartMode,
     selected: state.selected,
     onSelect: selectDay,
@@ -750,8 +776,18 @@ function connectControls() {
   document.querySelectorAll('[data-mode]').forEach(function (button) {
     button.addEventListener('click', function () {
       state.chartMode = button.dataset.mode;
-      byId('detailSeriesName').textContent = state.chartMode === 'close' ? 'Close price (USD, unadjusted)' : 'Daily range %';
+      byId('detailSeriesName').textContent = state.chartMode === 'close' ? 'Close (USD, unadjusted)' : 'Daily range %';
+      byId('bandKey').hidden = state.chartMode !== 'close';
       document.querySelectorAll('[data-mode]').forEach(function (other) {
+        other.classList.toggle('selected', other === button);
+      });
+      drawDetailChart();
+    });
+  });
+  document.querySelectorAll('[data-focus]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      state.focus = button.dataset.focus;
+      document.querySelectorAll('[data-focus]').forEach(function (other) {
         other.classList.toggle('selected', other === button);
       });
       drawDetailChart();

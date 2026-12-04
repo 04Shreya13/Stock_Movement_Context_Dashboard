@@ -219,3 +219,13 @@ body { font-size: 15px; }
 .source-records ul { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.7; color: #4f6a63; }
 .source-records a { color: var(--teal); }
 .brief-button { margin-top: 14px; width: 100%; }
+
+/* Step 3 (e): high-low band, axis titles, focus control */
+.chart-box .range-band { fill: #16816f; fill-opacity: .13; stroke: none; }
+.chart-box .day-dot { fill: #16816f; pointer-events: none; }
+.chart-box .axis-title { font-size: 11px; fill: #4f6a63; }
+.key-band { display: inline-block; width: 18px; height: 10px; background: rgba(22, 129, 111, .18); border-radius: 2px; }
+.chart-toolbar { gap: 18px; }
+@media (max-width: 520px) {
+  .chart-toolbar .chart-controls { width: 100%; flex-wrap: wrap; }
+}

@@ -104,17 +104,23 @@
       <div class="chart-toolbar">
         <div class="chart-controls" role="group" aria-label="What the chart shows">
           <span class="toolbar-label">Chart view</span>
-          <button class="selected" data-mode="close">Close price</button>
+          <button class="selected" data-mode="close">Close + high–low range</button>
           <button data-mode="range">Daily range %</button>
+        </div>
+        <div class="chart-controls" role="group" aria-label="How much of the period the chart shows">
+          <span class="toolbar-label">Focus</span>
+          <button class="selected" data-focus="full">Full period</button>
+          <button data-focus="nearby">Nearby days (±10)</button>
         </div>
       </div>
       <div class="legend-row static">
-        <span class="legend-key"><i class="key-line teal-line"></i><span id="detailSeriesName">Close price (USD, unadjusted)</span></span>
+        <span class="legend-key"><i class="key-line teal-line"></i><span id="detailSeriesName">Close (USD, unadjusted)</span></span>
+        <span class="legend-key" id="bandKey"><i class="key-band"></i>Daily high–low range</span>
         <span class="legend-key"><i class="key-dot"></i>Flagged day</span>
         <span class="legend-key"><i class="key-selected"></i>Selected day</span>
       </div>
       <div id="detailChart" class="chart-box"></div>
-      <p class="chart-hint">Click anywhere on the chart to inspect the nearest trading day. Hover for values.</p>
+      <p class="chart-hint" id="focusHint">Click anywhere on the chart to inspect the nearest trading day. Hover for values.</p>
       <p class="chart-hint look-back">Flagged = this stock's daily range was in the top 5% of its own Dec 2024 – Mar 2026 history, including later days. It is a look back, not a real-time signal.</p>
     </section>
 

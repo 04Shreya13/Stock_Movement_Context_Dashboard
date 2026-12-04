@@ -66,6 +66,9 @@ by either. Commits: (a) `613c90e`, (b) `e8a4c27`.
 | R30 | "Source's wording, not a conclusion of this dashboard" label on excerpts with causal wording | step 1 | Run 1 finding (F3) | See F3 above: tag, not skip |
 | R31 | The notice's "About the data" button stays visible on narrow screens | step 1 | own choice | Our own check: below 850 px both methodology links were hidden, leaving phone users no way to read the method |
 | R32 | "Source records" list in the short summary card (P1, H1, P0, C1, N#, F1, F2 with row IDs and dataset links) | step 2 (c) | Haley's design | Her short summary ends with this list |
+| R34 | Price chart shows close with a shaded daily high–low band by default; y-axis titles on both charts | step 3 (e) | Haley's design | Her default "Close + range" view and her axis titles |
+| R35 | Focus toggle "Full period" / "Nearby days (±10)" beside the chart-view toggle, with a caption naming the dates shown | step 3 (e) | Haley's design | Her "Focus: Nearby trading days" (10 either side); the control sits in the chart card, as F1 requires |
+| R36 | Month-and-day x-axis labels for spans up to 90 trading days | step 3 (e) | own choice | Our own test: the 2026 period (61 days) showed repeated labels "Jan 2026, Jan 2026, Feb 2026…" |
 | R33 | "Download analyst brief (Markdown)" with Haley's sections and research-lead questions; numbers taken from `data.js` so they equal the page | step 2 (c) | Haley's design (unused in her app) + own choice | Her app builds the brief but never offers it; the team asked for the download. Checked on 4 days: every number on the page appears in the brief |
 
 ## D. Deferred for time
