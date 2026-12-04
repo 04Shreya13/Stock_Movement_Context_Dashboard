@@ -2,24 +2,23 @@
 
 Coding agents: read this at the start of every session and update it at the end of every phase or major step.
 
-## Current status (2026-11-09)
-- **Phase 1:** vision and data-fit PDF done (`docs/phase1_proposal.pdf`).
-- **Phase 2:** cleaning, `BUILD_SPEC.md` and backend done. The fresh-agent test was never run or recorded (`docs/SUBMISSION_CHECKLIST.md`).
-- **Phase 3 (MVP, due 2026-11-09):** one merged dashboard is on `main` in `web/`.
-  - It combines Haley's site (layout, shortlist, CSV export, selected sentences) with the Streamlit version's analysis views (eight-stock chart, summary table, same-day comparison, fixed flags).
-  - The browser only displays values from `web/data.js`, written by `export_web.py` through the tested backend.
-  - Tests: 18 pass.
+## Current status (2026-12-03)
+- **Phases 1–3:** done. Phase 3 MVP was submitted with the old merged dashboard (tag `pre-redesign`).
+- **Final project (due 2026-12-04):**
+  - Phase 3 feedback: the stock dropdown sat above a different chart from the one it controlled.
+  - `main` now serves Haley's redesign (`branch_haley`) rebuilt as static HTML, with all numbers from `analysis.py`
+    (new: `flag_cutoffs`, `daily_moves`, `flagged_dates_in_order`, `news_window_is_partial`, `monthly_changes`). Tests: 32 pass.
+  - QA agent skill: `.claude/skills/dashboard-qa/SKILL.md` (PORTS). Runs: `qa/run1_before.md` (old dashboard),
+    `qa/run2_after.md`, `qa/run3_final.md` (PASS: 0 high, 0 medium). Decisions: `qa/decisions.md`.
+  - Sumin's Module 10 tests are merged and run with unittest.
 
-## Still to do for Phase 3
-- [ ] Publish to GitHub Pages and check the live link in an incognito window.
-- [ ] Record the 3-6 minute demo video and add its link to `README.md`.
-- [ ] Choose the showcase preference (all members agree / do not share publicly / decide later).
-- [ ] Submit the app, video and repository links on Gradescope (one submission per team).
+## Still to do for the final project
+- [ ] Record the 5–8 minute demo video on the live app and update the link in `README.md`.
+- [ ] Write the response letter (feedback item, QA skill and PORTS, accepted / changed / rejected advice, one contribution per teammate) and upload `response-letter.pdf`.
+- [ ] Optional: turn on Safari → Developer → "Allow remote automation" and rerun the Safari part of the QA skill.
 
-## Open items after the MVP
-- Audit CR-SHREYA-01: 10-Q risk sections that only update the 10-K can look complete. CR-02 (filing age) and CR-03 (look-ahead caption) are done.
-- `change-requests.md` is on the local branch `audit-shreya` only and has not been pushed.
-- Sumin's Module 10 tests are on `module10_sumin`. They need `pytest`, which is not a project dependency.
+## Open items
+- Audit CR-SHREYA-01 (on branch `audit-shreya`): 10-Q risk sections that only update the 10-K can look complete.
 
 ## Where older work lives
 - Standalone Streamlit version: branch `audit-app-shreya` (the commit audited in Module 9).
@@ -28,7 +27,7 @@ Coding agents: read this at the start of every session and update it at the end 
 
 ## Decisions made
 - Context, not causation: the tool never claims a news item or filing caused a price move.
-- Output is a shortlist for human follow-up.
+- Output is research leads for human follow-up (an analyst brief), not a verdict or trading signal.
 - Python for all data and analysis, with a static HTML front end. No paid APIs.
 - Flags are fixed at each company's 95th percentile and never recomputed.
 - Hosting is GitHub Pages, so the instructor can open the app with no sign-in. Free Pages needs a public repository.
@@ -38,4 +37,5 @@ Coding agents: read this at the start of every session and update it at the end 
 |-------|-------|--------|-------|
 | 1 | vision + data fit | Done | |
 | 2 | `phases/phase-2.pdf` | Built | Fresh-agent test not done |
-| 3 | MVP, due 2026-11-09 | In progress | Dashboard merged; deployment, video and submission remain |
+| 3 | MVP, due 2026-11-09 | Done | Old merged dashboard, tag `pre-redesign` |
+| Final | Due 2026-12-04 | Built and QA passed | Haley's design as HTML; video and letter remain |

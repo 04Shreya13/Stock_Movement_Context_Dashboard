@@ -15,11 +15,11 @@ An **investor-relations analyst** at a large investment firm has to explain unus
 
 | The analyst selects | The dashboard shows | The analyst decides |
 |---|---|---|
-| A period | Eight stocks compared, with a summary table | Which stock to investigate |
-| A stock | Its price chart and unusually wide days, ranked | Which day to review |
-| A flagged day | How all eight stocks moved that day, nearby news, the latest filing | Whether the move looks company-specific or shared, and what to read |
-| A news item or filing | Selected sentences and the full text | Which evidence to verify |
-| The shortlist button | Saved days, exportable as CSV | Which days go forward for human follow-up |
+| A company, year and flagged day (sidebar, or Previous / Widest / Next, or a chart click) | The stock's price chart, the day's close, change, range and how many of the eight stocks were flagged | Which day to review |
+| (the selected day) | A short summary with source records, nearby news and the latest SEC filing | Whether the move looks company-specific or shared, and what to read |
+| A news date or the SEC filing tab | Numbered excerpts and the full text | Which evidence to verify |
+| Compare companies | Indexed prices, each stock's range against its cutoff on a date, a period summary, monthly changes (CSV exports) | Whether a move was shared, and which stock deserves a closer look |
+| Download analyst brief | A Markdown brief of the day's facts, excerpts, unverified research leads and sources | What goes forward for human follow-up |
 
 **Key measure:** daily range = (high − low) ÷ close, as a percentage of the closing price. A day is flagged when its range is in that company's top 5%.
 
@@ -58,10 +58,17 @@ PYTHONPATH=src uv run python -m dso576_python.export_web         # rebuild web/d
 - **A wide range is not a large return.** The daily range measures the swing within a day and misses overnight gaps.
 - **News items are AI-written summaries**, with no publication times or article links, and may contain errors.
 - **Filings are excerpts** of the MD&A and risk sections and can be weeks or months old; the app shows their age.
-- **Selected sentences are picked by keywords.** They are not ranked by importance and are not a summary.
+- **Excerpts are picked by keywords.** They are copied sentences, not a summary; sentences with causal wording are labelled as the source's wording.
 - **Some 10-Q risk sections only update the 10-K.** Those not labelled "refers to 10-K" can look like a complete risk list.
-- **The shortlist is saved only in your browser.** Export it to keep a copy.
+- **Changes use adjusted closes**; the close, high and low shown are unadjusted.
 - **Scope is narrow:** eight very large companies over about 16 months.
+
+## Quality checks
+The interface is Haley's redesign rebuilt as static HTML. It was tested with our QA agent skill,
+[`.claude/skills/dashboard-qa/SKILL.md`](.claude/skills/dashboard-qa/SKILL.md) (instructions in PORTS form), in three runs:
+[Run 1](qa/run1_before.md) on the old dashboard, [Run 2](qa/run2_after.md) on the new one, and the
+[final run](qa/run3_final.md), which passed. Every suggestion and what we did with it is in [`qa/decisions.md`](qa/decisions.md).
+Independent number checks: [`qa/checks/`](qa/checks/).
 
 ## How the project is organized
 ```
@@ -70,6 +77,8 @@ app.py                   Serves web/ on your own computer
 src/dso576_python/       Python backend: cleaning, validation, analysis, data export
 data/cleaned/            The team's agreed dataset
 tests/                   Automated tests
+qa/                      QA reports, decisions log, independent checks and evidence
+.claude/skills/          The dashboard-qa agent skill
 BUILD_SPEC.md            What the dashboard must do
 PROGRESS.md              What is done and what is left
 AGENTS.md                Standing instructions for coding agents

@@ -133,3 +133,8 @@ the independent checks; the CSVs are byte-identical to Run 2's; the brief's N2 e
   install approval. Not covered in Safari: main flows, window sizes, downloads. Chrome results only.
 - Date-range edge cases (no date picker), keyboard-only use, screen readers, touch gestures, slow networks, and the
   accuracy of news and filing text against original sources.
+
+## Addendum: R3-F1 fix verified on the live site
+After this report, R3-F1 was fixed (`.help { flex-shrink: 0; }`, commit `be2bcd5`) and deployed. Checked on the live
+link: all three sidebar help icons measure 16 × 16 px (round); all 7 live files match `main` `be2bcd5` by SHA-256;
+no console errors. R3-F2 was rejected with a reason (`qa/decisions.md` section G). The verdict stays **PASS**.
