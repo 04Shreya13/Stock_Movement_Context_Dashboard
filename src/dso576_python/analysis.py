@@ -99,7 +99,8 @@ def daily_moves(prices):
 
     close_change uses adjusted closes (a decimal, e.g. -0.03 = -3%), so stock splits
     don't show up as fake moves. The first day of each company has no previous
-    close, so its close_change is missing. range_dollars is high - low in USD.
+    close, so its close_change is missing. range_dollars is high - low in USD;
+    open is the day's unadjusted opening price (for the candlestick view).
     """
     frame = prices.sort_values(['symbol', 'date'])
     previous_close = frame.groupby('symbol')['adj_close'].shift(1)
@@ -108,8 +109,23 @@ def daily_moves(prices):
         'date': frame['date'],
         'close_change': frame['adj_close'] / previous_close - 1,
         'range_dollars': frame['high'] - frame['low'],
+        'open': frame['open'],
     })
     return moves.reset_index(drop=True)
+
+
+def monthly_changes(prices):
+    """Per company and calendar month: change from the month's first to its last close.
+
+    Uses adjusted closes (a decimal, e.g. 0.05 = 5%), like every other change on the
+    dashboard. The move from the previous month's last close is not included, and
+    partial months (Dec 2024 starts on the 2nd) use the trading days available.
+    """
+    frame = prices.sort_values(['symbol', 'date']).copy()
+    frame['month'] = frame['date'].dt.strftime('%Y-%m')
+    closes = frame.groupby(['symbol', 'month'])['adj_close']
+    changes = closes.last() / closes.first() - 1
+    return changes.rename('change').reset_index()
 
 
 def initial_date(context, period, symbol='AAPL'):

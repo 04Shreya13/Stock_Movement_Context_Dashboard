@@ -71,7 +71,7 @@ by either. Commits: (a) `613c90e`, (b) `e8a4c27`.
 | R36 | Month-and-day x-axis labels for spans up to 90 trading days | step 3 (e) | own choice | Our own test: the 2026 period (61 days) showed repeated labels "Jan 2026, Jan 2026, Feb 2026…" |
 | R33 | "Download analyst brief (Markdown)" with Haley's sections and research-lead questions; numbers taken from `data.js` so they equal the page | step 2 (c) | Haley's design (unused in her app) + own choice | Her app builds the brief but never offers it; the team asked for the download. Checked on 4 days: every number on the page appears in the brief |
 
-## D. Deferred for time
+## D. Deferred for time (superseded by section E: all four were built in the Step 3 redo)
 
 Parts of Haley's design not built before the Dec 4 deadline, by team decision (time, not disagreement).
 
@@ -81,3 +81,27 @@ Parts of Haley's design not built before the Dec 4 deadline, by team decision (t
 | Compact company summary (Ticker, Close, Period Δ, Flags, Max %) with CSV export | Compare tab | deferred for time; the existing full summary table stays |
 | Candlestick chart view | Explorer chart view | deferred for time |
 | Range % as one of Haley's three chart views | Explorer chart view | deferred for time; the existing Close / Daily range % toggle stays |
+
+## E. Step 3 redo: faithful HTML copy of Haley's app (team decision, 2026-12-03)
+
+The team restated the goal: the final site is Haley's dashboard converted to HTML, and the QA skill judges *her*
+design in Run 2. So the earlier rebuild (sections C and R25–R36) was replaced. Run 1 fixes that changed her design
+were **rolled back** so Run 2 can test them fairly; they are not rejected, and they return only if Run 2 finds the
+same problems.
+
+| Item | What happened in the redo | Source | Why |
+|---|---|---|---|
+| R1, R2 (controls inside the chart card) | Rolled back: controls are in Haley's sidebar, in her order | Haley's design | Team rule: do not pre-apply Run 1 fixes that change her design; Run 2 judges F1 on her layout |
+| R3 (Review context lands on the day), R22 (export in shortlist view) | Removed with the shortlist | Haley's design | Her app has no shortlist |
+| R4 (first-date news note, F4) | Rolled back | Haley's design | Run 2 will judge it |
+| R5 (P1 wording), R6 (P2 labels) | Rolled back to her wording ("Flagged 8 / 8", "Close", "Period Δ") | Haley's design | Run 2 will judge it |
+| R7 (calendar days, F5) | Kept | Haley's design | Her wording already says "calendar days" |
+| R8–R17, R20, R25–R29, R32, R34–R35 | Kept or redone to match her app exactly (sidebar, tabs, heading, metrics, chart views, nearby days, short summary, source records, news and SEC tabs, numbered excerpts) | Haley's design | Faithful copy |
+| R18 (adjusted close for changes) | Kept; captions say "adjusted closes" | own choice (team rule) | All numbers come from `analysis.py`; see `qa/evidence/comparison/round2/differences.md` |
+| R19 (fixed Top 5%) | Kept, shown as a fixed "Top 5%" box where her Top 5% / Top 10% menu was | team decision | Allowed difference |
+| R30 (source-wording label, F3) | Kept | Run 1 finding (F3) | Allowed difference |
+| R33 (analyst brief download) | Kept, under her Source records | Haley's design (unused in her app) + team request | Allowed difference |
+| R21, R23, R24, R31, R36 | Superseded: those parts of our layout no longer exist | — | Replaced by her layout |
+| Notice band, methodology dialog | Removed; her footer caption and About expander instead | Haley's design | Faithful copy |
+| Candlesticks, monthly heatmap, compact company summary, her separate Range % view | **Built** (were "deferred for time" in section D) | Haley's design | Faithful copy includes every part of her app |
+| `monthly_changes` and the open price added to `analysis.py` / `data.js`, with tests | New | Haley's design, rebuilt in our backend | Her heatmap and candles computed in her `app.py`; here they come from the tested backend |

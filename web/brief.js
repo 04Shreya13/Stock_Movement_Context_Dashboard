@@ -49,14 +49,14 @@
     const day = input.day;
     const records = [
       { ref: 'P1', kind: 'Selected price', date: day.date, row: day.price_id, field: 'open, high, low, close', table: 'prices' },
-      { ref: 'H1', kind: 'Price history used for the flag cutoff', date: input.history.first + ' to ' + input.history.last,
-        row: 'all ' + input.history.count + ' rows for ' + input.symbol, field: 'high, low, close; daily ranges', table: 'prices' },
+      { ref: 'H1', kind: 'Company price history used for the percentile threshold', date: input.history.first + ' to ' + input.history.last,
+        row: 'all ' + input.history.count + ' available rows for ' + input.symbol, field: 'high, low, close; daily ranges', table: 'prices' },
     ];
     if (input.previousDay) {
-      records.push({ ref: 'P0', kind: 'Previous close', date: input.previousDay.date, row: input.previousDay.price_id, field: 'adjusted close', table: 'prices' });
+      records.push({ ref: 'P0', kind: 'Previous available close', date: input.previousDay.date, row: input.previousDay.price_id, field: 'adjusted close', table: 'prices' });
     }
-    records.push({ ref: 'C1', kind: 'Same-day prices, all eight stocks', date: day.date,
-      row: input.peers.map(function (peer) { return peer.price_id; }).join(', '), field: 'daily ranges and flags', table: 'prices' });
+    records.push({ ref: 'C1', kind: 'Same-day peer prices', date: day.date,
+      row: input.peers.map(function (peer) { return peer.price_id; }).join(', '), field: 'same-day ranges and flags', table: 'prices' });
     input.news.forEach(function (item, index) {
       records.push({ ref: 'N' + (index + 1), kind: 'AI-written news summary', date: item.date, row: item.id, field: 'highlights', table: 'news' });
     });
@@ -64,7 +64,7 @@
       records.push({ ref: 'F1', kind: input.filing.document_type + ' filing', date: input.filing.date, row: input.filing.id, field: 'mda_content, risk_content', table: 'filings' });
     }
     if (input.annual) {
-      records.push({ ref: 'F2', kind: 'Latest annual risk context (10-K)', date: input.annual.date, row: input.annual.id, field: 'risk_content', table: 'filings' });
+      records.push({ ref: 'F2', kind: 'Latest available annual risk context', date: input.annual.date, row: input.annual.id, field: 'risk_content', table: 'filings' });
     }
     records.forEach(function (record) { record.url = TABLE_URL + record.table + '.parquet'; });
     return records;
@@ -82,7 +82,7 @@
     const flaggedPeers = input.peers.filter(function (peer) { return peer.is_flagged; }).map(function (peer) { return peer.symbol; });
     const lines = [];
 
-    lines.push('# Analyst brief — ' + input.company + ' (' + input.symbol + ') · ' + day.date);
+    lines.push('# Stock Movement Analyst — ' + input.symbol + ' · ' + day.date);
     lines.push('Calculated facts and selected excerpts from the historical dataset. Research leads are unverified; no causal conclusions are established. Prepared for human follow-up, not trading decisions.');
 
     lines.push('## What moved');
@@ -91,10 +91,9 @@
       ? 'No previous close is available in the data.'
       : 'Change vs previous close: ' + f.signedPercent(day.close_change) + ' (adjusted close). [P1] [P0]';
     lines.push('- Daily range: ' + f.percent(day.daily_range_pct) + ' (' + f.money(day.range_dollars) + ' between high and low). ' + change);
-    lines.push('- Flag cutoff for ' + input.symbol + ': ' + f.percent(input.cutoff) + ' (95th percentile of its daily range, ' +
-      input.history.first + ' to ' + input.history.last + '). This day ' + (day.is_flagged ? 'is' : 'is not') +
-      ' flagged. The cutoff uses the full history, including later days, so this is a look back, not a real-time signal. [H1]');
-    lines.push('- Stocks flagged that day: ' + day.co_flag_count + ' of 8' + (flaggedPeers.length ? ' (' + flaggedPeers.join(', ') + ')' : '') + '. [C1]');
+    lines.push('- ' + input.threshold + ' cutoff: ' + f.percent(input.cutoff) + '. Selected day ' + (day.is_flagged ? 'meets' : 'does not meet') +
+      ' the threshold. Percentiles use the company\'s full available history before year filtering, so this is a retrospective screen. [H1]');
+    lines.push('- ' + day.co_flag_count + '/8 companies flagged that day: ' + (flaggedPeers.length ? flaggedPeers.join(', ') : 'none') + '. [C1]');
 
     lines.push('## What was reported — source excerpts');
     if (input.news.length === 0) {
@@ -110,7 +109,7 @@
 
     lines.push('## What management disclosed — background excerpts');
     if (input.filing) {
-      lines.push(input.filing.document_type + ' dated ' + input.filing.date + ' (' + input.filingAge + '). [F1]');
+      lines.push(input.filing.document_type + ' dated ' + input.filing.date + ' (' + day.filing_age_days + ' calendar days before the selection). [F1]');
       lines.push('Performance & financial position:');
       lines.push(quote(input.pick(input.filing.mda_content)));
       lines.push('Risks management reported:');
@@ -168,7 +167,7 @@
     if (input.filing && day.filed_same_day) {
       lines.push("- Check the same-day filing's release time; it may have been published after trading.");
     } else if (input.filing) {
-      lines.push('- Treat the filing (' + input.filingAge + ') as background exposure, and check for a new announcement nearer the move.');
+      lines.push('- Treat the ' + day.filing_age_days + '-day-old filing as background exposure, and check for a new announcement nearer the move.');
     } else {
       lines.push('- No filing is available here. Obtain contemporaneous disclosures before drawing a connection.');
     }

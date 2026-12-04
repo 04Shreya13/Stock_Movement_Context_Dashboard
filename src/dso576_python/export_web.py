@@ -13,8 +13,8 @@ from pathlib import Path
 import pandas as pd
 
 from .analysis import (daily_moves, filing_age_days, filing_context, flag_cutoffs,
-                       flagged_dates_in_order, flagged_days, indexed_prices, news_context,
-                       news_window_is_partial, year_coverage, year_summary)
+                       flagged_dates_in_order, flagged_days, indexed_prices, monthly_changes,
+                       news_context, news_window_is_partial, year_coverage, year_summary)
 from .constants import COMPANIES, PERIODS
 from .data_loader import load_cleaned, validate_data
 
@@ -117,6 +117,17 @@ def build_cutoffs(prices):
     return cutoffs
 
 
+def build_monthly(prices):
+    """Month-by-month changes: one list of months, one list of values per stock."""
+    changes = monthly_changes(prices)
+    months = sorted(changes['month'].unique())
+    values = {}
+    for symbol in COMPANIES:
+        stock = changes.loc[changes['symbol'].eq(symbol)].set_index('month')['change']
+        values[symbol] = [clean_value(stock.get(month)) for month in months]
+    return {'months': months, 'change': values}
+
+
 def build_day(row, move, news, filings):
     """Everything the page needs about one stock on one trading day.
 
@@ -141,6 +152,7 @@ def build_day(row, move, news, filings):
     return {
         'date': clean_value(day),
         'price_id': clean_value(row['price_id']),
+        'open': clean_value(move['open']),
         'close': clean_value(row['close']),
         'high': clean_value(row['high']),
         'low': clean_value(row['low']),
@@ -189,6 +201,7 @@ def build_web_data(data):
         'flagged': build_flagged(context),
         'flagged_in_order': build_flagged_in_order(context),
         'cutoffs': build_cutoffs(prices),
+        'monthly': build_monthly(prices),
         'days': build_days(context, prices, data['news'], data['filings']),
         'news': table_to_records(data['news'], news_columns),
         'filings': table_to_records(data['filings'], filing_columns),

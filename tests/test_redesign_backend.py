@@ -9,7 +9,7 @@ import unittest
 import pandas as pd
 
 from dso576_python.analysis import (daily_moves, flag_cutoffs, flagged_dates_in_order,
-                                    flagged_days, news_window_is_partial)
+                                    flagged_days, monthly_changes, news_window_is_partial)
 from dso576_python.constants import COMPANIES, FLAG_QUANTILE, PERIODS
 from dso576_python.data_loader import load_cleaned
 from dso576_python.export_web import build_web_data
@@ -91,6 +91,31 @@ class RedesignBackendTests(unittest.TestCase):
         row = prices.loc[prices['id'].eq(day['price_id'])].iloc[0]
         self.assertEqual(row['symbol'], 'AAPL')
         self.assertEqual(row['date'], pd.Timestamp('2025-04-09'))
+
+    def test_monthly_change_first_to_last_close(self):
+        # AAPL, April 2025, worked by hand from the adjusted closes
+        prices = self.data['prices']
+        april = prices.loc[prices['symbol'].eq('AAPL') & prices['date'].dt.strftime('%Y-%m').eq('2025-04')].sort_values('date')
+        by_hand = april['adj_close'].iloc[-1] / april['adj_close'].iloc[0] - 1
+        changes = monthly_changes(prices)
+        value = changes.loc[changes['symbol'].eq('AAPL') & changes['month'].eq('2025-04'), 'change'].iloc[0]
+        self.assertAlmostEqual(value, by_hand)
+
+    def test_monthly_table_covers_every_month(self):
+        # Dec 2024 to Mar 2026 is 16 months, for all eight stocks, with no gaps
+        monthly = self.web['monthly']
+        self.assertEqual(len(monthly['months']), 16)
+        self.assertEqual(monthly['months'][0], '2024-12')
+        self.assertEqual(monthly['months'][-1], '2026-03')
+        for symbol in COMPANIES:
+            self.assertEqual(len(monthly['change'][symbol]), 16)
+            self.assertNotIn(None, monthly['change'][symbol])
+
+    def test_open_price_is_exported(self):
+        day = self.find_day('AAPL', '2025-04-09')
+        prices = self.data['prices']
+        row = prices.loc[prices['id'].eq(day['price_id'])].iloc[0]
+        self.assertAlmostEqual(day['open'], row['open'])
 
 
 if __name__ == '__main__':
