@@ -156,6 +156,43 @@ function renderFlaggedPicker() {
   picker.value = day && day.is_flagged ? day.date : '';
 }
 
+/* Previous / Widest / Next (Haley's design). Previous and Next move through the
+   flagged days in calendar order and never wrap around; Widest jumps to the
+   flagged day with the largest range. All three use lists made by the backend. */
+function stepTargets() {
+  const dates = flaggedInOrder();
+  const ranked = flaggedByRange();
+  let previous = null;
+  let next = null;
+  if (state.selected) {
+    // Dates are 'YYYY-MM-DD' text, so comparing them as text compares them in time
+    dates.forEach(function (date) {
+      if (date < state.selected) previous = date;
+      if (date > state.selected && next === null) next = date;
+    });
+  }
+  return { previous: previous, next: next, widest: ranked.length > 0 ? ranked[0] : null, dates: dates };
+}
+
+function renderStepButtons() {
+  const targets = stepTargets();
+  byId('prevFlag').disabled = targets.previous === null;
+  byId('nextFlag').disabled = targets.next === null;
+  byId('widestFlag').disabled = targets.widest === null || targets.widest === state.selected;
+
+  const position = targets.dates.indexOf(state.selected);
+  let text = '';
+  if (targets.dates.length === 0) {
+    text = 'No flagged days for this stock in this period. Click the chart to inspect any day.';
+  } else if (position >= 0) {
+    text = 'Flagged day ' + (position + 1) + ' of ' + targets.dates.length + ' in this period, in date order.';
+    if (state.selected === targets.widest) text += ' This is the widest.';
+  } else {
+    text = 'The selected day is not flagged. ' + targets.dates.length + ' flagged days in this period: use Previous or Next to reach the nearest one.';
+  }
+  byId('flagPosition').textContent = text;
+}
+
 function renderHeading() {
   byId('chartTitle').innerHTML = escapeHtml(DATA.companies[state.stock]) + ' <span>· ' + state.stock + '</span>';
   const days = daysInPeriod(state.stock);
@@ -249,9 +286,10 @@ function topicTags(text) {
   return html ? '<div class="topics">' + html + '<span class="muted"> mentioned</span></div>' : '';
 }
 
+/* Calendar days, not trading days (QA F5), so the unit is stated. */
 function filingAgeText(day) {
   if (day.filed_same_day) return 'Filed on the selected date; publication time unavailable.';
-  const unit = day.filing_age_days === 1 ? ' day' : ' days';
+  const unit = day.filing_age_days === 1 ? ' calendar day' : ' calendar days';
   return 'Filed ' + day.filing_age_days + unit + ' before the selected day';
 }
 
@@ -362,6 +400,7 @@ function renderDayContext() {
 /* Redraw everything that depends on the selected day. */
 function renderSelection() {
   renderFlaggedPicker();
+  renderStepButtons();
   renderHeading();
   renderMetrics();
   drawDetailChart();
@@ -626,6 +665,9 @@ function connectControls() {
   byId('flaggedPicker').addEventListener('change', function (event) {
     if (event.target.value) selectDay(event.target.value);
   });
+  byId('prevFlag').addEventListener('click', function () { selectDay(stepTargets().previous); });
+  byId('nextFlag').addEventListener('click', function () { selectDay(stepTargets().next); });
+  byId('widestFlag').addEventListener('click', function () { selectDay(stepTargets().widest); });
   document.querySelectorAll('[data-mode]').forEach(function (button) {
     button.addEventListener('click', function () {
       state.chartMode = button.dataset.mode;

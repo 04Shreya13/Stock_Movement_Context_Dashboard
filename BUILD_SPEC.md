@@ -115,6 +115,13 @@ selected day was picked on the chart and is not flagged, the selector says so
 instead of showing a flagged day. With no flagged days it is disabled and reads
 "No flagged days for this stock in this period".
 
+**Previous / Widest / Next** (beside the flagged-day selector): Previous and Next
+select the flagged day before or after the selected day in calendar order and
+never wrap; Widest selects the flagged day with the largest range (the default
+day). A button with no target is disabled. A caption says "Flagged day N of M in
+this period, in date order." (adding "This is the widest." when it is), or, for an
+unflagged day, how many flagged days there are.
+
 **Heading:** company and ticker, the period's dates and trading days, the selected
 date, and a label: "Flagged · top 5% range for TICKER", "Not a flagged day", or
 "Choose a day on the chart".
@@ -149,8 +156,8 @@ starts on 2024-12-01, so this 8-day window is only partly covered." If none: "No
 news summaries are available for this company in the selected date window."
 
 **Filing:** the selected stock's latest 10-K or 10-Q with filing date ≤ D (may be
-from an earlier period). Show document type, filing date, and "Filed N days before
-the selected day"; if filed on D, show "Filed on selected date; publication time
+from an earlier period). Show document type, filing date, and "Filed N calendar
+days before the selected day"; if filed on D, show "Filed on selected date; publication time
 unavailable." instead. MD&A and Risk Factors each show selected sentences, with an
 expander for the full text. If the filing is a 10-Q labelled "refers to 10-K", also
 show the latest 10-K's risk text (same display rule), labelled with its filing date. If no filing exists: "No

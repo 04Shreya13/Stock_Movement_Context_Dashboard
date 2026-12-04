@@ -50,16 +50,22 @@
           </label>
           <label>PERIOD
             <select id="period">
-              <option value="full">Full range (Dec 2024 – Mar 2026)</option>
-              <option value="2024">2024 (December only)</option>
+              <option value="full">Full range</option>
+              <option value="2024">2024 (Dec only)</option>
               <option value="2025">2025</option>
-              <option value="2026">2026 (January – March)</option>
+              <option value="2026">2026 (Jan–Mar)</option>
             </select>
           </label>
           <label class="wide">FLAGGED DAY
             <select id="flaggedPicker"></select>
           </label>
+          <div class="step-buttons" role="group" aria-label="Move between this stock's flagged days">
+            <button id="prevFlag" class="outline" title="The flagged day before the selected day">← Previous</button>
+            <button id="widestFlag" class="outline" title="The flagged day with the widest daily range in this period">Widest</button>
+            <button id="nextFlag" class="outline" title="The flagged day after the selected day">Next →</button>
+          </div>
         </div>
+        <p id="flagPosition" class="control-caption"></p>
       </div>
 
       <div class="chart-heading">
@@ -148,10 +154,10 @@
         <div class="control-row">
           <label>PERIOD
             <select id="comparePeriod">
-              <option value="full">Full range (Dec 2024 – Mar 2026)</option>
-              <option value="2024">2024 (December only)</option>
+              <option value="full">Full range</option>
+              <option value="2024">2024 (Dec only)</option>
               <option value="2025">2025</option>
-              <option value="2026">2026 (January – March)</option>
+              <option value="2026">2026 (Jan–Mar)</option>
             </select>
           </label>
         </div>
