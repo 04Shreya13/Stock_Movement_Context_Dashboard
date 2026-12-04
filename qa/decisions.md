@@ -1,0 +1,27 @@
+# QA decisions log
+
+What we did with each suggestion from the `dashboard-qa` agent (`.claude/skills/dashboard-qa/SKILL.md`),
+and with problems found in the QA tooling itself. Status: **accept** (done as suggested), **change**
+(done differently from the suggestion), **reject** (not done), **pending** (not decided yet).
+
+## A. Problems found in our own QA script during Run 1
+
+These were bugs in `qa/checks/browser_run1.mjs`, not in the dashboard. Both were found because a result
+looked wrong and was checked against the page before it went into the report.
+
+| # | What was wrong | How we found it | Fix | Result |
+|---|---|---|---|---|
+| S1 | "Hide all 8 lines" only hid AAPL. The script clicked all 8 legend buttons from one list, but each click redraws the legend, so clicks 2–8 landed on buttons that were no longer on the page | Result showed axis labels instead of the expected "All stocks are hidden" message | Look up each legend button again just before clicking it | Rerun: message "All stocks are hidden. Click a name above to show its line." appears; dashboard behaviour was correct |
+| S2 | The CSV export check read the wrong file. The download folder also held a Chrome internal file, and the script opened the first file in the folder | Result was 14 MB of binary data instead of a short CSV | Only read files ending in `.csv` | Rerun: the exported CSV has 2 rows and matches the dashboard |
+
+## B. Run 1 findings (`qa/run1_before.md`)
+
+| ID | Finding (short) | Agent's proposed fix | Planned action | Status | Reason |
+|---|---|---|---|---|---|
+| F1 | Stock dropdown (and summary-table names) change a chart 1,334 px below, out of view. **Phase 3 feedback** | Move the stock control into the stock section, directly above the chart it drives, with a label saying what it applies to | Redesign step (a): every control sits next to the chart it controls and says what it applies to | accept | It is our only Phase 3 feedback item and the agent reproduced exactly what the professor saw |
+| F2 | "Review context ↗" selects the right day but scrolls to the top, ~1,950 px above that day's context | Scroll to the context panel instead of the top | Redesign step (a): opening a saved day scrolls to that day's chart and context | accept | Same kind of problem as F1: a control changing something out of view |
+| F3 | Highlighted news sentences sometimes repeat the source's causal wording ("driven by", "due to"): 294 of 11,172 | Skip or rank last sentences with causal words, **or** tag them "source's wording — not a verified cause" | Decide in Step 4 | pending | Skipping hides real source content; tagging keeps it but adds clutter. Team to choose |
+| F4 | First date (2024-12-02) shows "2 daily summaries" without saying news data starts 2024-12-01 | Add a note when the news window starts before 2024-12-01 | Add the note in the redesigned news panel | accept | A missing limit; small change |
+| F5 | Filing age says "days" but means calendar days | Say "calendar days" | Redesign step (b): "Filed N calendar days before the selected day" (Haley's wording) | accept | Matches Haley's design and removes the ambiguity with "trading days" |
+| P1 | "Co-flags" column header isn't explained in the table | Rename to "Stocks flagged that day" or add a tooltip | Rename the header in the redesign | accept | Plain words cost nothing; the analyst shouldn't need the dialog to read a column |
+| P2 | Summary table mixes unadjusted "Last close" with adjusted "Change over period" | Add "(adjusted)" to the change header | Label the price basis wherever a change or close is shown in the redesign | accept | Spec says relative performance uses adjusted prices; the label makes that visible |
