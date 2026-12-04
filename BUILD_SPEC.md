@@ -143,8 +143,27 @@ real-time signal."
 **Short summary** (beside the news and filing tabs): price move (close, change vs
 previous close, range and dollar range); shared movement (stocks flagged that day
 and the stock's flag cutoff from `flag_cutoffs`); news context (the newest news
-summary's first selected sentence); latest filing (type, date, age). Caption:
+summary's first excerpt); latest filing (type, date, age). Caption:
 "Dataset excerpts need verification. Shared flags do not establish a common cause."
+Then a collapsed **Source records** list and a **Download analyst brief (Markdown)**
+button.
+
+**Source records** (Haley's design): one line per record behind the day's facts,
+with its date, row ID and a link to the dataset table: P1 selected price, H1 the
+stock's full price history (used for the cutoff), P0 previous close, C1 the eight
+stocks' prices that day, N1–N2 the two newest news summaries, F1 the filing, F2 the
+annual 10-K risk context when used.
+
+**Analyst brief** (`web/brief.js`, layout from Haley's `analyst_markdown`): a
+Markdown file `stock-context-brief-TICKER-YYYY-MM-DD.md` with: What moved (close,
+high, low, range, change vs previous close, cutoff and flag, stocks flagged that
+day); What was reported (one excerpt from each of the two newest news summaries);
+What management disclosed (filing type, date, age; MD&A, risk and annual excerpts);
+Research leads — unverified (up to two of Haley's themes, each a question plus news
+and filing evidence); What to verify next; Sources & limits with the source records.
+Every number is the value the page shows, taken from `web/data.js`; the brief
+arranges text and computes nothing. Excerpts with causal wording carry the same
+label as on the page.
 
 ## 6. News and filing context
 **News:** the selected stock's summaries dated D−7 through D (calendar days,
@@ -223,7 +242,8 @@ tickers raise `ValueError`.
 | `phase2.py` | Validate, then export all backend tables | `outputs/analysis/` (git-ignored) |
 | `export_web.py` | Run the backend and write everything the site shows | `web/data.js` |
 | `web/charts.js` | Draw the SVG charts it is given | Chart elements |
-| `web/summaries.js` | Pick sentences from stored text | Selected sentences |
+| `web/summaries.js` | Pick sentences from stored text; detect causal wording | Numbered excerpts |
+| `web/brief.js` | Arrange the day's values into source records and the analyst brief | Source records, Markdown brief |
 | `web/app.js`, `web/index.html`, `web/style.css` | Controls, state, layout, formatting | Interface |
 | `app.py` | Serve `web/` locally | Local preview |
 
@@ -304,5 +324,6 @@ Acceptance checks:
 - News window is D−7..D; no filing dated after D; same-day label or filing age shown; 10-K risk shown for "refers to 10-K" 10-Qs.
 - Filing text shows selected sentences plus an expander for the full text; `$` amounts display literally.
 - A saved day appears in the shortlist, reopens correctly, and exports to CSV.
+- The analyst brief's close, range, dollar range, change, stocks flagged, cutoff and filing age equal the page's values; no causal sentence in it is unlabelled.
 - Unknown values show "Unavailable", never 0; empty states show their messages.
 - `PYTHONPATH=src uv run python -m unittest discover -s tests -v` passes, including the check that `web/data.js` matches a fresh export.

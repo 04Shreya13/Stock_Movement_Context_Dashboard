@@ -341,7 +341,56 @@ function renderShortSummary(day) {
     html += '<h4>Latest filing</h4><p>No filing on or before this date.</p>';
   }
   html += '<p class="data-note">Dataset excerpts need verification. Shared flags do not establish a common cause.</p>';
+  html += sourceRecordsHtml(day);
+  html += '<button class="outline brief-button" data-brief="download">↓ Download analyst brief (Markdown)</button>';
   byId('shortSummary').innerHTML = html;
+}
+
+/* ---------- analyst brief (Haley's design) ---------- */
+
+/* Everything the brief needs, looked up from data.js. brief.js only arranges it. */
+function briefInput(day) {
+  const allDays = DATA.days[state.stock];
+  const position = allDays.indexOf(day);
+  const peers = [];
+  SYMBOLS.forEach(function (symbol) {
+    const other = dayLookup[symbol][day.date];
+    if (other) peers.push({ symbol: symbol, price_id: other.price_id, is_flagged: other.is_flagged });
+  });
+  return {
+    symbol: state.stock,
+    company: DATA.companies[state.stock],
+    day: day,
+    previousDay: position > 0 ? allDays[position - 1] : null,
+    peers: peers,
+    cutoff: DATA.cutoffs[state.stock],
+    // The cutoff always uses the whole history, whatever period is shown
+    history: { first: allDays[0].date, last: allDays[allDays.length - 1].date, count: allDays.length },
+    news: day.news_ids.slice(0, 2).map(function (id) { return newsById[id]; }),
+    filing: day.filing_id === null ? null : filingById[day.filing_id],
+    annual: day.annual_risk_id === null ? null : filingById[day.annual_risk_id],
+    filingAge: day.filing_id === null ? null : filingAgeText(day).replace(/^Filed/, 'filed'),
+    format: { money: money, percent: percent, signedPercent: signedPercent },
+    pick: function (text) { return window.pickSentences(text, 1)[0] || null; },
+    isSourceWording: window.isSourceWording,
+  };
+}
+
+function sourceRecordsHtml(day) {
+  let items = '';
+  window.Brief.sourceRecords(briefInput(day)).forEach(function (record) {
+    items += '<li><b>' + record.ref + '</b> · ' + escapeHtml(record.kind) + ' · ' + escapeHtml(record.date) +
+      ' · row ' + escapeHtml(record.row) + ' · <a href="' + record.url + '" target="_blank" rel="noreferrer">dataset table ↗</a></li>';
+  });
+  return '<details class="filing-section source-records"><summary>Source records</summary><ul>' + items + '</ul></details>';
+}
+
+function downloadBrief() {
+  const day = selectedDay();
+  if (!day) return;
+  const text = window.Brief.markdown(briefInput(day));
+  downloadFile('stock-context-brief-' + state.stock + '-' + day.date + '.md', text, 'text/markdown;charset=utf-8');
+  showToast('Analyst brief downloaded');
 }
 
 /* News tab (Haley's design): pick one summary date at a time. */
@@ -727,6 +776,9 @@ function connectControls() {
     }
   });
   byId('saveBtn').addEventListener('click', toggleShortlist);
+  byId('shortSummary').addEventListener('click', function (event) {
+    if (event.target.closest('[data-brief]')) downloadBrief();
+  });
 
   // Compare card controls
   byId('comparePeriod').addEventListener('change', function (event) { changePeriod(event.target.value); });

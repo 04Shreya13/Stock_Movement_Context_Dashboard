@@ -11,7 +11,8 @@
   // middle ("due primarily to", "driven largely by"), so those are allowed too.
   const QUALIFIER = '(?:(?:primarily|mainly|largely|partly|partially|in part|principally|mostly)\\s+)?';
   const CAUSAL_WORDS = new RegExp('\\b(caused|causes|causing|because of|due ' + QUALIFIER + 'to|drove|driven ' + QUALIFIER +
-    'by|led to|leading to|thanks to|as a result of|attributable to|resulting from)\\b', 'i');
+    'by|led to|leading to|thanks to|as a result of|attributable to|resulting from|in response to|' +
+    'fu?ell?ed by|triggered by|sparked by|on the back of|weighed on)\\b', 'i');
 
   // Sentences that are boilerplate rather than information
   const SKIP = /forward.looking|following table|incorporated by reference|read in conjunction|no obligation/i;
@@ -75,5 +76,11 @@
     return chosen;
   }
 
+  /* True when a sentence uses causal wording (used for labels in the brief too). */
+  function isSourceWording(sentence) {
+    return CAUSAL_WORDS.test(sentence || '');
+  }
+
   root.pickSentences = pickSentences;
+  root.isSourceWording = isSourceWording;
 })(typeof window === 'undefined' ? globalThis : window);

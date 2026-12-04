@@ -214,3 +214,8 @@ body { font-size: 15px; }
 @media (max-width: 850px) {
   .notice button { display: inline; }
 }
+
+/* Source records and brief download (step c) */
+.source-records ul { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.7; color: #4f6a63; }
+.source-records a { color: var(--teal); }
+.brief-button { margin-top: 14px; width: 100%; }
