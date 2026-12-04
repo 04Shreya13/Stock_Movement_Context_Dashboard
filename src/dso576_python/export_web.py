@@ -12,8 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from .analysis import (filing_age_days, filing_context, flagged_days, indexed_prices,
-                       news_context, year_coverage, year_summary)
+from .analysis import (daily_moves, filing_age_days, filing_context, flag_cutoffs,
+                       flagged_dates_in_order, flagged_days, indexed_prices, news_context,
+                       news_window_is_partial, year_coverage, year_summary)
 from .constants import COMPANIES, PERIODS
 from .data_loader import load_cleaned, validate_data
 
@@ -87,7 +88,7 @@ def build_indexed(prices):
 
 
 def build_flagged(context):
-    """Flagged dates in display order; the first one is the default selection."""
+    """Flagged dates, largest range first; the first one is the default selection."""
     flagged = {}
     for period in PERIODS:
         flagged[str(period)] = {}
@@ -97,8 +98,29 @@ def build_flagged(context):
     return flagged
 
 
-def build_day(row, news, filings):
-    """Everything the page needs about one stock on one trading day."""
+def build_flagged_in_order(context):
+    """Flagged dates in calendar order, for the Previous / Next buttons."""
+    in_order = {}
+    for period in PERIODS:
+        in_order[str(period)] = {}
+        for symbol in COMPANIES:
+            dates = flagged_dates_in_order(context, period, symbol)
+            in_order[str(period)][symbol] = [clean_value(day) for day in dates]
+    return in_order
+
+
+def build_cutoffs(prices):
+    """Each company's flag cutoff (a decimal), for display only."""
+    cutoffs = {}
+    for row in flag_cutoffs(prices).to_dict('records'):
+        cutoffs[row['symbol']] = clean_value(row['cutoff'])
+    return cutoffs
+
+
+def build_day(row, move, news, filings):
+    """Everything the page needs about one stock on one trading day.
+
+    `row` is one price_context row; `move` is the matching daily_moves row."""
     symbol = row['symbol']
     day = row['date']
     nearby_news = news_context(news, symbol, day)
@@ -118,13 +140,17 @@ def build_day(row, news, filings):
 
     return {
         'date': clean_value(day),
+        'price_id': clean_value(row['price_id']),
         'close': clean_value(row['close']),
         'high': clean_value(row['high']),
         'low': clean_value(row['low']),
         'daily_range_pct': clean_value(row['daily_range_pct']),
+        'range_dollars': clean_value(move['range_dollars']),
+        'close_change': clean_value(move['close_change']),
         'is_flagged': clean_value(row['is_flagged']),
         'co_flag_count': clean_value(row['co_flag_count']),
         'news_ids': [clean_value(news_id) for news_id in nearby_news['id']],
+        'news_window_partial': news_window_is_partial(news, day),
         'filing_id': clean_value(filing_id),
         'annual_risk_id': clean_value(annual_id),
         'filed_same_day': found['filed_same_day'],
@@ -132,13 +158,18 @@ def build_day(row, news, filings):
     }
 
 
-def build_days(context, news, filings):
+def build_days(context, prices, news, filings):
+    # Look up each day's move by (symbol, date) so it joins the right row
+    moves = {}
+    for move in daily_moves(prices).to_dict('records'):
+        moves[(move['symbol'], move['date'])] = move
     days = {}
     for symbol in COMPANIES:
         stock = context.loc[context['symbol'].eq(symbol)].sort_values('date')
         days[symbol] = []
         for row in stock.to_dict('records'):
-            days[symbol].append(build_day(row, news, filings))
+            move = moves[(symbol, row['date'])]
+            days[symbol].append(build_day(row, move, news, filings))
     return days
 
 
@@ -156,7 +187,9 @@ def build_web_data(data):
         'summary': build_summaries(prices, context),
         'indexed': build_indexed(prices),
         'flagged': build_flagged(context),
-        'days': build_days(context, data['news'], data['filings']),
+        'flagged_in_order': build_flagged_in_order(context),
+        'cutoffs': build_cutoffs(prices),
+        'days': build_days(context, prices, data['news'], data['filings']),
         'news': table_to_records(data['news'], news_columns),
         'filings': table_to_records(data['filings'], filing_columns),
     }

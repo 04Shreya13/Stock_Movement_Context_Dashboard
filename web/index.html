@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stock Movement Context Dashboard</title>
+  <title>Stock Context — Stock Movement Context Dashboard</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- Sidebar: switches between the three views. It never filters data. -->
 <aside>
   <a class="brand" href="index.html"><span class="logo">↗</span> STOCK<span>CONTEXT</span></a>
-  <div class="workspace">RESEARCH WORKSPACE</div>
-  <button class="nav active" id="overviewNav">▦ &nbsp; Movement explorer</button>
-  <button class="nav" id="shortlistNav">☆ &nbsp; Review shortlist <span id="savedCount">0</span></button>
+  <div class="workspace">VIEWS</div>
+  <button class="nav active" data-view="explorer">▦ &nbsp; Company explorer</button>
+  <button class="nav" data-view="compare">⇄ &nbsp; Compare companies</button>
+  <button class="nav" data-view="shortlist">☆ &nbsp; Review shortlist <span id="savedCount">0</span></button>
   <div class="side-bottom">
     <span class="status-dot"></span> Historical dataset<br>
     <small>Dec 2024 – Mar 2026</small>
@@ -22,13 +24,9 @@
 </aside>
 
 <main>
-  <header>
-    <div>
-      <span class="eyebrow">MEGA-8 / MOVEMENT RESEARCH</span>
-      <h1>Stock Movement Context Dashboard</h1>
-      <p>Compare eight stocks, identify unusually wide daily ranges, and review related news and company filings.</p>
-    </div>
-    <button id="exportBtn" class="outline">↓ Export shortlist</button>
+  <header class="app-heading">
+    <h1>Stock Context</h1>
+    <span>Historical · price movements · news · SEC filings for eight large stocks</span>
   </header>
 
   <div class="notice">
@@ -37,129 +35,155 @@
     <button id="aboutBtn">About the data ↗</button>
   </div>
 
-  <div id="filters">
-    <section class="filterbar">
-      <label>PERIOD
-        <select id="period">
-          <option value="full">Full range</option>
-          <option value="2024">2024</option>
-          <option value="2025">2025</option>
-          <option value="2026">2026</option>
-        </select>
-      </label>
-      <label>SELECT A STOCK TO INVESTIGATE
-        <select id="stock"></select>
-      </label>
-      <div class="filter-info">
-        Daily range = (high − low) ÷ close<br>
-        <small>Flagged = top 5% of that company's own days</small>
-      </div>
-    </section>
-    <p id="coverage" class="coverage"></p>
-  </div>
-
   <div id="loading" class="panel empty">Loading the dataset…</div>
 
-  <div id="explorer" hidden>
+  <!-- ===================== VIEW 1: COMPANY EXPLORER ===================== -->
+  <section id="explorerView" hidden>
 
-    <section class="section-title">
-      <div>
-        <span class="eyebrow">01 / COMPARE ALL EIGHT</span>
-        <h2>Relative price performance — first trading day of period = 100</h2>
-      </div>
-    </section>
-    <section class="chart-panel">
-      <div class="legend-row" id="relativeLegend"></div>
-      <div id="relativeChart" class="chart-box"></div>
-      <p class="chart-hint">Hover to compare values on one date. Click a name above to hide or show its line; this changes the chart only.</p>
-    </section>
-    <section class="panel summary-panel">
-      <div class="table-wrap">
-        <table id="summaryTable">
-          <thead id="summaryHead"></thead>
-          <tbody id="summaryRows"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section-title">
-      <div>
-        <span class="eyebrow">02 / PICK A STOCK</span>
-        <h2 id="chartTitle"></h2>
-      </div>
-      <span id="stockCoverage" class="muted"></span>
-    </section>
-    <section class="companies" id="companyCards"></section>
-    <section class="chart-panel detail-panel">
-      <div class="chart-top">
-        <div>
-          <span class="muted">Selected day close</span>
-          <div class="price" id="selectedPrice"></div>
-          <div id="selectedDate" class="muted"></div>
+    <section class="chart-panel explorer-card" id="explorerCard">
+      <!-- The controls sit inside the chart card, so it is clear what they change -->
+      <div class="control-bar">
+        <p class="control-caption">These controls change the chart and the day's context below.</p>
+        <div class="control-row">
+          <label>STOCK
+            <select id="stock"></select>
+          </label>
+          <label>PERIOD
+            <select id="period">
+              <option value="full">Full range (Dec 2024 – Mar 2026)</option>
+              <option value="2024">2024 (December only)</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026 (January – March)</option>
+            </select>
+          </label>
+          <label class="wide">FLAGGED DAY
+            <select id="flaggedPicker"></select>
+          </label>
         </div>
-        <div class="chart-metric"><span class="muted">Daily range</span><b id="rangeMetric"></b></div>
-        <div class="chart-metric"><span class="muted">Stocks flagged that day</span><b id="coMetric"></b></div>
-        <div class="chart-controls">
+      </div>
+
+      <div class="chart-heading">
+        <div>
+          <span class="eyebrow">01 / PRICE MOVEMENT</span>
+          <h2 id="chartTitle"></h2>
+          <span id="stockCoverage" class="muted"></span>
+        </div>
+        <div class="selected-day">
+          <strong id="selectedDate"></strong>
+          <span id="flagPill" class="pill"></span>
+        </div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric">
+          <span class="muted">Closing price</span>
+          <b id="closeMetric"></b>
+          <small id="changeMetric"></small>
+        </div>
+        <div class="metric">
+          <span class="muted">Daily range (high − low) ÷ close</span>
+          <b id="rangeMetric"></b>
+          <small id="rangeDollarMetric"></small>
+        </div>
+        <div class="metric">
+          <span class="muted">Stocks flagged that day</span>
+          <b id="coMetric"></b>
+          <small>of the eight in this dataset</small>
+        </div>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="chart-controls" role="group" aria-label="What the chart shows">
+          <span class="toolbar-label">Chart view</span>
           <button class="selected" data-mode="close">Close price</button>
           <button data-mode="range">Daily range %</button>
         </div>
       </div>
       <div class="legend-row static">
-        <span class="legend-key"><i class="key-line teal-line"></i><span id="detailSeriesName">Close price</span></span>
+        <span class="legend-key"><i class="key-line teal-line"></i><span id="detailSeriesName">Close price (USD, unadjusted)</span></span>
         <span class="legend-key"><i class="key-dot"></i>Flagged day</span>
         <span class="legend-key"><i class="key-selected"></i>Selected day</span>
       </div>
       <div id="detailChart" class="chart-box"></div>
       <p class="chart-hint">Click anywhere on the chart to inspect the nearest trading day. Hover for values.</p>
+      <p class="chart-hint look-back">Flagged = this stock's daily range was in the top 5% of its own Dec 2024 – Mar 2026 history, including later days. It is a look back, not a real-time signal.</p>
     </section>
 
-    <section class="research-grid">
-      <div class="events panel">
-        <div class="panel-heading">
-          <div>
-            <span class="eyebrow">03 / FIND A MOVEMENT</span>
-            <h2>Days to investigate <span id="eventCount"></span></h2>
-          </div>
-          <span class="tag">Largest range first</span>
-        </div>
-        <p class="data-note flag-caption">Unusual compared with this stock's full Dec 2024–Mar 2026 history, including later days; not a real-time signal.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Date</th><th class="num">Close</th><th class="num">High</th><th class="num">Low</th><th class="num">Range</th><th class="num">Co-flags</th></tr></thead>
-            <tbody id="eventRows"></tbody>
-          </table>
-        </div>
+    <!-- The selected day's context sits directly under the chart that selects it -->
+    <section class="section-title" id="dayContextTitle">
+      <div>
+        <span class="eyebrow">02 / WHAT WAS HAPPENING THAT DAY</span>
+        <h2 id="contextTitle"></h2>
       </div>
+    </section>
 
-      <div class="context panel" id="contextPanel">
+    <div id="noDayMessage" class="panel empty" hidden></div>
+
+    <section class="research-grid" id="dayContext">
+      <div class="panel summary-card">
         <div class="panel-heading">
-          <div>
-            <span class="eyebrow">04 / CONNECT THE CONTEXT</span>
-            <h2 id="contextTitle"></h2>
-          </div>
+          <h3>Short summary</h3>
           <button id="saveBtn" class="outline">☆ Shortlist</button>
         </div>
-        <div id="selectedFacts"></div>
-        <div class="compare">
-          <h3 id="compareTitle"></h3>
-          <div id="compareRows" class="compare-rows"></div>
-          <p class="data-note">A higher count may suggest shared conditions; it does not establish a market-wide cause.</p>
-        </div>
+        <div id="shortSummary" class="summary-body"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><h3>News &amp; SEC filings</h3></div>
         <div class="tabs">
-          <button data-tab="news" class="selected">Nearby news</button>
+          <button data-tab="news" class="selected">Company news</button>
           <button data-tab="filing">SEC filing</button>
         </div>
         <div id="newsPanel"></div>
         <div id="filingPanel" hidden></div>
       </div>
     </section>
-  </div>
+  </section>
 
+  <!-- ===================== VIEW 2: COMPARE COMPANIES ===================== -->
+  <section id="compareView" hidden>
+    <section class="chart-panel">
+      <div class="control-bar">
+        <p class="control-caption">These controls change the chart and table in this card.</p>
+        <div class="control-row">
+          <label>PERIOD
+            <select id="comparePeriod">
+              <option value="full">Full range (Dec 2024 – Mar 2026)</option>
+              <option value="2024">2024 (December only)</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026 (January – March)</option>
+            </select>
+          </label>
+        </div>
+        <p id="coverage" class="control-caption"></p>
+      </div>
+      <div class="chart-heading">
+        <div>
+          <span class="eyebrow">COMPARE ALL EIGHT</span>
+          <h2>Relative price performance — first trading day of period = 100</h2>
+          <span class="muted">Adjusted close. Click a name to hide or show its line.</span>
+        </div>
+      </div>
+      <div class="legend-row" id="relativeLegend"></div>
+      <div id="relativeChart" class="chart-box"></div>
+      <p class="chart-hint">Hover to compare values on one date. Showing or hiding lines changes this chart only.</p>
+      <div class="table-wrap summary-table">
+        <table id="summaryTable">
+          <thead id="summaryHead"></thead>
+          <tbody id="summaryRows"></tbody>
+        </table>
+      </div>
+      <p class="chart-hint">"Open ↗" opens that stock in the Company explorer.</p>
+    </section>
+  </section>
+
+  <!-- ===================== VIEW 3: SHORTLIST ===================== -->
   <section id="shortlistView" hidden>
     <div class="section-title">
       <div><span class="eyebrow">YOUR RESEARCH</span><h2>Review shortlist</h2></div>
-      <span class="muted">Saved in this browser only. Export to keep a copy.</span>
+      <button id="exportBtn" class="outline">↓ Export shortlist (CSV)</button>
     </div>
+    <p class="muted">Saved in this browser only. Export to keep a copy.</p>
     <div id="shortlistItems"></div>
   </section>
 
@@ -175,14 +199,16 @@
   <span class="eyebrow">DATA &amp; METHODOLOGY</span>
   <h2>How to read this dashboard</h2>
   <p>The full cleaned Herculean tables are used, with no sampling: 2,656 daily price records, 3,888 news summaries and 73 filing excerpts for eight companies, December 2024 to March 2026. Every figure comes from the project's tested Python backend.</p>
+  <h3>How to explore</h3>
+  <p>In the Company explorer, choose a stock, a period and a flagged day in the bar at the top of the chart, or use Previous, Widest and Next. Click any point on the chart to inspect that day. The day's short summary, news and SEC filing appear directly below the chart. Compare companies shows all eight stocks side by side.</p>
   <h3>What gets flagged?</h3>
   <p>Daily range is (high − low) ÷ close. A day is flagged when its range is at or above the 95th percentile of that company's own full history (linear interpolation). That gives 17 flagged days per company. The cutoff is fixed: changing the period never changes which days are flagged. Because it uses the full history, including later days, it is a look back and not a real-time signal. A wide range is not the same as a large close-to-close return.</p>
   <h3>How context is matched</h3>
-  <p>News covers the selected calendar day and the previous seven calendar days. The filing is the latest one dated on or before the selected day, which can be weeks or months old, so its age is shown. A same-day filing may have been released after trading hours. If a quarterly risk section is labelled "refers to 10-K", the latest annual report's risks are also shown.</p>
+  <p>News covers the selected calendar day and the previous seven calendar days. The filing is the latest one dated on or before the selected day, which can be weeks or months old, so its age is shown in calendar days. A same-day filing may have been released after trading hours. If a quarterly risk section is labelled "refers to 10-K", the latest annual report's risks are also shown.</p>
   <h3>Selected sentences</h3>
   <p>The highlighted sentences are picked automatically from the source text by topic keywords. They are not a summary and are not verified, and they may leave out important context. Open the full text to review the source. A missing topic means no suitable sentence was found, not that the topic is absent.</p>
   <h3>Limits</h3>
-  <p>There is no market index, so co-flags are only a partial check for shared movement. News is AI-summarized, may contain errors, and has no publication times or article links. Filings are MD&amp;A and risk excerpts, not complete documents. Relative performance uses adjusted prices; the close, high and low shown are unadjusted. This tool gives neither predictions nor investment recommendations.</p>
+  <p>There is no market index, so "stocks flagged that day" is only a partial check for shared movement. News is AI-summarized, may contain errors, and has no publication times or article links. News data starts on 2024-12-01. Filings are MD&amp;A and risk excerpts, not complete documents. Relative performance and the change since the previous close use adjusted prices; the close, high and low shown are unadjusted. This tool gives neither predictions nor investment recommendations.</p>
   <p>Source: <a href="https://huggingface.co/datasets/TheFinAI/Herculean">TheFinAI / Herculean</a>, CC BY 4.0, via the <a href="https://github.com/04Shreya13/Stock_Movement_Context_Dashboard">team's cleaned dataset</a>. No live market feed is connected.</p>
 </dialog>
 

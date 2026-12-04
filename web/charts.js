@@ -166,7 +166,8 @@
     drawOrder.forEach(function (symbol) {
       const style = options.styles[symbol];
       const dash = style.dash ? ' stroke-dasharray="' + style.dash + '"' : '';
-      const faded = symbol === options.selected ? '' : ' class="faded"';
+      // Fade the other lines only when one stock is singled out
+      const faded = options.selected && symbol !== options.selected ? ' class="faded"' : '';
       svg += '<path' + faded + ' d="' + linePath(options.series[symbol].indexed, scales) + '" stroke="' + style.color + '"' + dash + ' fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     });
     svg += '<line class="crosshair" y1="' + PAD.top + '" y2="' + (HEIGHT - PAD.bottom) + '" style="display:none"/>';

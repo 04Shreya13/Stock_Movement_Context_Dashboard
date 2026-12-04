@@ -88,3 +88,90 @@ th button:hover { color: var(--ink); }
   .summary-panel td, .summary-panel th { white-space: nowrap; }
   .events .table-wrap { overflow-x: auto; }
 }
+
+/* ---------- Final redesign (Haley's layout, rebuilt as HTML) ---------- */
+
+/* Teal header band */
+.app-heading { background: linear-gradient(115deg, #142d3b, #20574f); border-radius: 10px; padding: 14px 20px; margin-bottom: 14px; color: white; justify-content: flex-start; gap: 18px; flex-wrap: wrap; }
+.app-heading h1 { color: white; font-size: 22px; margin: 0; letter-spacing: -.6px; }
+.app-heading span { color: #c3d9d2; font-size: 11px; }
+
+/* Control bar: sits inside the card it controls */
+.explorer-card, #compareView > .chart-panel { margin-top: 18px; }
+.control-bar { padding: 16px 24px 12px; background: #f6f9f6; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; }
+.control-caption { margin: 0 0 10px; font-size: 11px; color: #4f6a63; font-weight: 600; }
+.control-caption:empty { display: none; }
+#flagPosition { margin: 10px 0 0; font-weight: 400; color: var(--muted); }
+.control-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.control-row label, .inline-label { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #4f6a63; flex: 1 1 170px; }
+.control-row label.wide { flex: 2 1 240px; }
+.control-row select, .inline-label select { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; color: var(--ink); border: 1px solid #c9d6d2; border-radius: 5px; background: white; font-size: 12px; letter-spacing: 0; }
+.control-row select:disabled { color: var(--muted); background: #f1f3f1; }
+.step-buttons { display: flex; gap: 6px; flex: 0 0 auto; }
+.step-buttons .outline { padding: 10px 12px; }
+.outline:disabled { color: #a9b3b3; background: #f4f6f4; cursor: not-allowed; }
+
+/* Chart heading and selected-day pill */
+.chart-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 18px 24px 6px; }
+.chart-heading h2 { font-size: 22px; margin: 6px 0 4px; }
+.chart-heading h2 span { font-weight: 400; color: var(--muted); }
+.selected-day { text-align: right; min-width: 150px; }
+.selected-day strong { display: block; font-size: 15px; margin-bottom: 6px; }
+.pill { display: inline-block; background: #eef2ef; color: #5c6e72; font-size: 10px; border-radius: 20px; padding: 5px 10px; }
+.pill.flagged { background: #f6eadb; color: #8b5b2d; }
+
+/* Three headline metrics */
+.metric-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 8px 24px 4px; }
+.metric { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.metric b { display: block; font: 700 24px 'Manrope', Arial, sans-serif; margin: 6px 0 2px; }
+.metric small { display: block; font-size: 11px; color: var(--muted); }
+.metric small.up { color: #1f7a5c; }
+.metric small.down { color: #b0484f; }
+
+/* Chart toolbar */
+.chart-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 24px 4px; }
+.chart-toolbar .chart-controls { margin-left: 0; align-items: center; }
+.toolbar-label { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: #4f6a63; padding: 0 8px; }
+.look-back { color: #6b5a3a; }
+
+/* Day context, under the chart */
+#dayContextTitle { margin-top: 26px; }
+#noDayMessage { margin-top: 0; }
+.research-grid { grid-template-columns: minmax(300px, .9fr) minmax(400px, 1.6fr); margin-top: 0; }
+.panel-heading h3 { margin: 0; font: 700 15px 'Manrope', Arial, sans-serif; }
+.summary-card { background: #f3f8f5; }
+.summary-body { padding: 4px 20px 16px; }
+.summary-body h4 { font-size: 11px; letter-spacing: .4px; color: #34735e; margin: 16px 0 4px; }
+.summary-body p { font-size: 13px; margin: 0; line-height: 1.6; color: #2f4a52; }
+.summary-body .data-note { margin-top: 16px; color: #6f7f78; }
+.topics { margin: 10px 0 0; }
+.topic { display: inline-block; border-radius: 20px; background: #ebf1e7; color: #55704e; font-size: 10px; padding: 4px 9px; margin: 0 5px 6px 0; }
+.inline-label { display: block; margin: 12px 0 4px; }
+.news-item { padding: 14px 0; }
+.data-note.warn { color: #8b5b2d; }
+.filing-meta h4 { margin: 0; font-size: 14px; }
+
+/* Compare view */
+.summary-table { margin-top: 10px; border-top: 1px solid var(--line); }
+.summary-table tbody tr { cursor: default; }
+.link-button { background: none; border: 0; color: var(--teal); font: inherit; font-weight: 700; padding: 0; cursor: pointer; white-space: nowrap; }
+
+@media (max-width: 850px) {
+  .control-bar { padding: 14px 14px 10px; }
+  .chart-heading { padding: 14px 14px 4px; }
+  .metric-row { padding: 8px 14px 4px; gap: 8px; }
+  .metric b { font-size: 18px; }
+  .chart-toolbar { padding: 10px 14px 4px; }
+  .summary-table { overflow-x: auto; }
+  .summary-table td, .summary-table th { white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .metric-row { grid-template-columns: 1fr; }
+  .step-buttons { width: 100%; }
+  .step-buttons .outline { flex: 1; }
+  .selected-day { min-width: 0; }
+}
+/* The two-column day context needs room; stack it on narrower screens */
+@media (max-width: 1150px) {
+  .research-grid { grid-template-columns: 1fr; }
+}

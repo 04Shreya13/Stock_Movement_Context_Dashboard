@@ -2,7 +2,10 @@
 
    Every number comes from web/data.js, which is written by the tested Python
    backend (src/dso576_python/export_web.py). This file looks values up and
-   formats them; it does not decide what is flagged or which news matches. */
+   formats them; it does not decide what is flagged or which news matches.
+
+   Layout rule (Phase 3 feedback): every control sits inside the card of the
+   chart it changes, and says what it applies to. */
 
 const DATA = window.STOCK_DATA;
 const SYMBOLS = Object.keys(DATA.companies);
@@ -23,10 +26,13 @@ const STOCK_STYLES = {
 };
 
 const state = {
-  period: 'full',
+  view: 'explorer',      // explorer, compare or shortlist
+  period: 'full',        // shared by the explorer and compare views
   stock: 'AAPL',
-  selected: null,
+  selected: null,        // the selected trading day, 'YYYY-MM-DD'
   chartMode: 'close',
+  tab: 'news',
+  newsDate: null,        // which news summary date is shown in the news tab
   sortColumn: null,
   sortAscending: true,
   hiddenLines: new Set(),
@@ -89,21 +95,306 @@ function daysInPeriod(symbol) {
   });
 }
 
-function flaggedDates() {
+/* Flagged dates, largest range first (ranked by the backend). */
+function flaggedByRange() {
   return DATA.flagged[state.period][state.stock];
+}
+
+/* The same flagged dates in calendar order (also from the backend). */
+function flaggedInOrder() {
+  return DATA.flagged_in_order[state.period][state.stock];
 }
 
 function selectedDay() {
   return state.selected ? dayLookup[state.stock][state.selected] : null;
 }
 
-/* The default day is the first flagged date, already ranked by the backend. */
+/* The default day is the widest flagged day, already ranked by the backend. */
 function chooseDefaultDay() {
-  const dates = flaggedDates();
-  state.selected = dates.length > 0 ? dates[0] : null;
+  const dates = flaggedByRange();
+  selectDayQuietly(dates.length > 0 ? dates[0] : null);
 }
 
-/* ---------- overview: relative chart and summary table ---------- */
+function selectDayQuietly(date) {
+  state.selected = date;
+  state.newsDate = null;   // the news tab starts on the newest summary again
+}
+
+/* ============================================================
+   VIEW 1: COMPANY EXPLORER
+   ============================================================ */
+
+function renderStockOptions() {
+  let options = '';
+  SYMBOLS.forEach(function (symbol) {
+    options += '<option value="' + symbol + '">' + escapeHtml(DATA.companies[symbol]) + ' (' + symbol + ')</option>';
+  });
+  byId('stock').innerHTML = options;
+}
+
+/* Flagged days in calendar order, each with its range, so the list reads like a timeline. */
+function renderFlaggedPicker() {
+  const picker = byId('flaggedPicker');
+  const dates = flaggedInOrder();
+  if (dates.length === 0) {
+    picker.innerHTML = '<option value="">No flagged days for this stock in this period</option>';
+    picker.disabled = true;
+    return;
+  }
+  picker.disabled = false;
+  let options = '';
+  const day = selectedDay();
+  if (!day || !day.is_flagged) {
+    // The chart can select any day; say so instead of pretending a flagged day is chosen
+    options += '<option value="">' + (day ? day.date + ' · not a flagged day (chosen on the chart)' : 'Choose a flagged day') + '</option>';
+  }
+  dates.forEach(function (date) {
+    const range = percent(dayLookup[state.stock][date].daily_range_pct);
+    options += '<option value="' + date + '">' + date + ' · ' + range + ' range</option>';
+  });
+  picker.innerHTML = options;
+  picker.value = day && day.is_flagged ? day.date : '';
+}
+
+function renderHeading() {
+  byId('chartTitle').innerHTML = escapeHtml(DATA.companies[state.stock]) + ' <span>· ' + state.stock + '</span>';
+  const days = daysInPeriod(state.stock);
+  byId('stockCoverage').textContent = days[0].date + ' to ' + days[days.length - 1].date + ' · ' + days.length + ' trading days';
+  const day = selectedDay();
+  byId('selectedDate').textContent = day ? day.date : 'No day selected';
+  const pill = byId('flagPill');
+  if (!day) {
+    pill.textContent = 'Choose a day on the chart';
+    pill.className = 'pill';
+  } else if (day.is_flagged) {
+    pill.textContent = 'Flagged · top 5% range for ' + state.stock;
+    pill.className = 'pill flagged';
+  } else {
+    pill.textContent = 'Not a flagged day';
+    pill.className = 'pill';
+  }
+}
+
+function renderMetrics() {
+  const day = selectedDay();
+  byId('closeMetric').textContent = day ? money(day.close) : '—';
+  if (!day) {
+    byId('changeMetric').textContent = '';
+  } else if (day.close_change === null) {
+    byId('changeMetric').textContent = 'No previous close in the data';
+  } else {
+    byId('changeMetric').textContent = signedPercent(day.close_change) + ' vs previous close (adjusted)';
+    byId('changeMetric').className = day.close_change >= 0 ? 'up' : 'down';
+  }
+  byId('rangeMetric').textContent = day ? percent(day.daily_range_pct) : '—';
+  byId('rangeDollarMetric').textContent = day ? money(day.range_dollars) + ' between high and low' : '';
+  byId('coMetric').textContent = day ? day.co_flag_count + ' of 8' : '—';
+}
+
+function drawDetailChart() {
+  Charts.drawDetail(byId('detailChart'), {
+    symbol: state.stock,
+    rows: daysInPeriod(state.stock),
+    mode: state.chartMode,
+    selected: state.selected,
+    onSelect: selectDay,
+    tooltipRows: function (day) {
+      return [
+        { value: money(day.close), label: 'close' },
+        { value: signedPercent(day.close_change), label: 'vs previous close' },
+        { value: money(day.high), label: 'high' },
+        { value: money(day.low), label: 'low' },
+        { value: percent(day.daily_range_pct), label: 'daily range' },
+        { value: day.is_flagged ? 'Yes' : 'No', label: 'flagged' },
+        { value: day.co_flag_count + ' of 8', label: 'stocks flagged that day' },
+      ];
+    },
+  });
+}
+
+/* ---------- the selected day's context (directly under the chart) ---------- */
+
+function selectedSentences(text, kind) {
+  const points = window.summarizeSource(text, kind);
+  if (points.length === 0) {
+    return '<p class="data-note">No suitable sentence could be selected. Review the full text below.</p>';
+  }
+  let items = '';
+  points.forEach(function (point) {
+    items += '<li><strong>' + escapeHtml(point.label) + '</strong><span>' + escapeHtml(point.text) + '</span></li>';
+  });
+  return '<div class="quick-summary"><span class="summary-label">SELECTED SENTENCES · NOT A SUMMARY</span><ul>' + items + '</ul></div>';
+}
+
+function fullText(title, text) {
+  return '<details class="filing-section"><summary>' + escapeHtml(title) + '</summary><div class="filing-text">' + escapeHtml(text) + '</div></details>';
+}
+
+/* Topic tags for a news summary (Haley's design). They only describe what the
+   text mentions; they are keyword matches, not judgements. */
+const TOPICS = [
+  { label: 'Trade & tariffs', rx: /tariff|trade policy/i },
+  { label: 'Earnings', rx: /earnings|quarterly results/i },
+  { label: 'AI & technology', rx: /artificial intelligence|\bAI\b|chip|Blackwell/i },
+  { label: 'Regulation', rx: /regulat|antitrust|litigation/i },
+  { label: 'Supply chain', rx: /supply chain|manufactur/i },
+  { label: 'Demand', rx: /demand|consumer spending/i },
+];
+
+function topicTags(text) {
+  let html = '';
+  TOPICS.forEach(function (topic) {
+    if (topic.rx.test(text || '')) html += '<span class="topic">' + topic.label + '</span>';
+  });
+  return html ? '<div class="topics">' + html + '<span class="muted"> mentioned</span></div>' : '';
+}
+
+function filingAgeText(day) {
+  if (day.filed_same_day) return 'Filed on the selected date; publication time unavailable.';
+  const unit = day.filing_age_days === 1 ? ' day' : ' days';
+  return 'Filed ' + day.filing_age_days + unit + ' before the selected day';
+}
+
+/* Haley's "Short summary": the day's facts in plain sentences. */
+function renderShortSummary(day) {
+  let html = '<h4>Price move</h4><p>' + money(day.close) + ' close';
+  if (day.close_change !== null) html += ' · ' + signedPercent(day.close_change) + ' vs previous close (adjusted)';
+  html += '. Intraday range ' + percent(day.daily_range_pct) + ' (' + money(day.range_dollars) + ').</p>';
+
+  html += '<h4>Shared movement</h4><p>Stocks flagged that day: ' + day.co_flag_count + ' of 8. ' +
+    state.stock + '\'s flag cutoff is ' + percent(DATA.cutoffs[state.stock]) + ', its 95th-percentile daily range.</p>';
+
+  if (day.news_ids.length > 0) {
+    const newest = newsById[day.news_ids[0]];
+    const points = window.summarizeSource(newest.highlights, 'news');
+    html += '<h4>News context · ' + newest.date + '</h4><p>' +
+      (points.length > 0 ? escapeHtml(points[0].text) : 'No concise sentence available; see Company news.') + '</p>';
+  } else {
+    html += '<h4>News context</h4><p>No news summaries in the selected day and the 7 days before it.</p>';
+  }
+
+  if (day.filing_id !== null) {
+    const filing = filingById[day.filing_id];
+    html += '<h4>Latest filing</h4><p>' + escapeHtml(filing.document_type) + ' · ' + filing.date + ' · ' + filingAgeText(day) + '.</p>';
+  } else {
+    html += '<h4>Latest filing</h4><p>No filing on or before this date.</p>';
+  }
+  html += '<p class="data-note">Dataset excerpts need verification. Shared flags do not establish a common cause.</p>';
+  byId('shortSummary').innerHTML = html;
+}
+
+/* News tab (Haley's design): pick one summary date at a time. */
+function renderNews(day) {
+  if (day.news_ids.length === 0) {
+    byId('newsPanel').innerHTML = '<div class="empty">No news summaries are available for this company in the selected date window.</div>' +
+      (day.news_window_partial ? '<p class="data-note">News data starts on 2024-12-01, so this window is only partly covered.</p>' : '');
+    return;
+  }
+  const items = day.news_ids.map(function (id) { return newsById[id]; });
+  if (!state.newsDate || !items.some(function (item) { return item.date === state.newsDate; })) {
+    state.newsDate = items[0].date;
+  }
+  let options = '';
+  items.forEach(function (item) {
+    const label = item.date + (item.date === day.date ? ' (selected day)' : '');
+    options += '<option value="' + item.date + '"' + (item.date === state.newsDate ? ' selected' : '') + '>' + label + '</option>';
+  });
+
+  let html = '<p class="data-note">Selected day and the 7 calendar days before it · ' + items.length + ' daily summaries. AI-written; verify the original reporting.</p>';
+  if (day.news_window_partial) {
+    html += '<p class="data-note warn">News data starts on 2024-12-01, so this 8-day window is only partly covered.</p>';
+  }
+  html += '<label class="inline-label">NEWS SUMMARY DATE <select id="newsDate">' + options + '</select></label>';
+
+  const item = items.find(function (entry) { return entry.date === state.newsDate; });
+  let label = item.date + (item.date === day.date ? ' · SELECTED DAY' : ' · earlier in the window') + ' · AI-generated news summary';
+  if (item.highlights_low_info) label += ' · Limited information';
+  html += '<article class="news-item"><span class="news-date">' + escapeHtml(label) + '</span>' +
+    topicTags(item.highlights) + selectedSentences(item.highlights, 'news') +
+    fullText('Read full AI summary', item.highlights) + '</article>';
+  byId('newsPanel').innerHTML = html;
+}
+
+function renderFiling(day) {
+  if (day.filing_id === null) {
+    byId('filingPanel').innerHTML = '<div class="empty">No eligible 10-K or 10-Q filing is available for this company as of the selected date.</div>';
+    return;
+  }
+  const filing = filingById[day.filing_id];
+  const riskTitle = filing.risk_refers_to_10k ? 'Risks management reported · refers to 10-K' : 'Risks management reported';
+  let html = '<div class="filing-meta"><h4>' + escapeHtml(filing.document_type) + ' · ' + filing.date + '</h4></div>' +
+    '<p class="filing-age">' + filingAgeText(day) + '</p>' +
+    '<p class="data-note">Latest filing dated on or before the selected day: background context, not news from that day. Filing text is excerpted from the filings, not the complete documents.</p>' +
+    '<h3 class="summary-heading">Performance &amp; financial position (MD&amp;A)</h3>' + selectedSentences(filing.mda_content, 'mda') + fullText('Read full MD&A excerpt', filing.mda_content) +
+    '<h3 class="summary-heading">' + riskTitle + '</h3>' + selectedSentences(filing.risk_content, 'risk') + fullText('Read full risk excerpt', filing.risk_content);
+  if (day.annual_risk_id !== null) {
+    const annual = filingById[day.annual_risk_id];
+    html += '<h3 class="summary-heading">Risk factors from the latest 10-K (filed ' + annual.date + ')</h3>' +
+      selectedSentences(annual.risk_content, 'risk') + fullText('Read full annual risk excerpt', annual.risk_content);
+  }
+  byId('filingPanel').innerHTML = html;
+}
+
+function updateSaveButton() {
+  const key = state.stock + '|' + state.selected;
+  const isSaved = shortlist.some(function (item) { return item.key === key; });
+  byId('saveBtn').textContent = isSaved ? '★ Shortlisted' : '☆ Shortlist';
+  byId('saveBtn').setAttribute('aria-pressed', isSaved);
+}
+
+function renderDayContext() {
+  const day = selectedDay();
+  byId('dayContext').hidden = !day;
+  byId('noDayMessage').hidden = !!day;
+  if (!day) {
+    byId('contextTitle').textContent = 'No day selected';
+    byId('noDayMessage').innerHTML = 'No flagged trading days for this stock in the selected period.<br>' +
+      'Choose another period or stock above, or click the chart to inspect any day.';
+    return;
+  }
+  byId('contextTitle').textContent = DATA.companies[state.stock] + ' (' + state.stock + ') · ' + day.date;
+  renderShortSummary(day);
+  renderNews(day);
+  renderFiling(day);
+  updateSaveButton();
+}
+
+/* Redraw everything that depends on the selected day. */
+function renderSelection() {
+  renderFlaggedPicker();
+  renderHeading();
+  renderMetrics();
+  drawDetailChart();
+  renderDayContext();
+}
+
+function renderExplorer() {
+  byId('stock').value = state.stock;
+  byId('period').value = state.period;
+  renderSelection();
+}
+
+function selectDay(date) {
+  selectDayQuietly(date);
+  renderSelection();
+}
+
+function changeStock(symbol) {
+  state.stock = symbol;
+  chooseDefaultDay();
+  renderExplorer();
+}
+
+function changePeriod(period) {
+  state.period = period;
+  chooseDefaultDay();
+  renderExplorer();
+  renderCompare();
+}
+
+/* ============================================================
+   VIEW 2: COMPARE COMPANIES
+   ============================================================ */
 
 function renderCoverage() {
   const info = DATA.coverage[state.period];
@@ -132,7 +423,7 @@ function drawRelativeChart() {
     symbols: SYMBOLS,
     styles: STOCK_STYLES,
     hidden: state.hiddenLines,
-    selected: state.stock,
+    selected: null,   // no stock is singled out here: this view compares all eight
     formatChange: signedPercent,
   });
 }
@@ -140,8 +431,8 @@ function drawRelativeChart() {
 const SUMMARY_COLUMNS = [
   { key: 'company', label: 'Company' },
   { key: 'symbol', label: 'Ticker' },
-  { key: 'last_close', label: 'Last close', numeric: true },
-  { key: 'period_change', label: 'Change over period', numeric: true },
+  { key: 'last_close', label: 'Last close (unadjusted)', numeric: true },
+  { key: 'period_change', label: 'Change over period (adjusted)', numeric: true },
   { key: 'flagged_days', label: 'Flagged days', numeric: true },
   { key: 'largest_daily_range', label: 'Largest daily range', numeric: true },
   { key: 'trading_days', label: 'Trading days', numeric: true },
@@ -176,247 +467,35 @@ function renderSummary() {
     head += '<th aria-sort="' + sortState + '"' + (column.numeric ? ' class="num"' : '') + '>' +
       '<button data-sort="' + column.key + '">' + column.label + arrow + '</button></th>';
   });
-  byId('summaryHead').innerHTML = head + '</tr>';
+  byId('summaryHead').innerHTML = head + '<th></th></tr>';
 
   let body = '';
   summaryRowsInOrder().forEach(function (row) {
     const flagged = row.flagged_days === null ? MISSING : row.flagged_days;
-    body += '<tr data-stock="' + row.symbol + '"' + (row.symbol === state.stock ? ' class="chosen"' : '') + '>' +
-      '<td><button aria-label="Investigate ' + escapeHtml(row.company) + '">' + escapeHtml(row.company) + '</button></td>' +
+    body += '<tr>' +
+      '<td>' + escapeHtml(row.company) + '</td>' +
       '<td>' + row.symbol + '</td>' +
       '<td class="num">' + money(row.last_close) + '</td>' +
       '<td class="num">' + signedPercent(row.period_change) + '</td>' +
       '<td class="num">' + flagged + '</td>' +
       '<td class="num">' + percent(row.largest_daily_range) + '</td>' +
-      '<td class="num">' + row.trading_days + '</td></tr>';
+      '<td class="num">' + row.trading_days + '</td>' +
+      '<td><button class="link-button" data-open-stock="' + row.symbol + '" aria-label="Open ' + escapeHtml(row.company) + ' in the Company explorer">Open ↗</button></td></tr>';
   });
   byId('summaryRows').innerHTML = body;
 }
 
-/* ---------- stock section ---------- */
-
-function renderCards() {
-  let html = '';
-  DATA.summary[state.period].forEach(function (row) {
-    const isActive = row.symbol === state.stock;
-    html += '<button class="company-card' + (isActive ? ' active' : '') + '" data-stock="' + row.symbol + '" aria-pressed="' + isActive + '">' +
-      '<strong><i class="card-key" style="background:' + STOCK_STYLES[row.symbol].color + '"></i>' + row.symbol + '</strong>' +
-      '<small>' + escapeHtml(row.company) + '</small>' +
-      '<b>' + money(row.last_close) + '</b>' +
-      '<em>' + (row.flagged_days === null ? MISSING : row.flagged_days) + ' flagged days</em></button>';
-  });
-  byId('companyCards').innerHTML = html;
-}
-
-function renderEvents() {
-  const dates = flaggedDates();
-  byId('eventCount').textContent = dates.length;
-  if (dates.length === 0) {
-    byId('eventRows').innerHTML = '<tr><td colspan="6"><div class="empty">No flagged trading days for this stock in the selected period.<br>' +
-      'Choose another period or stock, or click the chart above to inspect any day.</div></td></tr>';
-    return;
-  }
-  let html = '';
-  dates.forEach(function (date) {
-    const day = dayLookup[state.stock][date];
-    html += '<tr data-date="' + date + '"><td><button aria-label="Inspect ' + date + '">' + date + '</button></td>' +
-      '<td class="num">' + money(day.close) + '</td><td class="num">' + money(day.high) + '</td><td class="num">' + money(day.low) + '</td>' +
-      '<td class="num range">' + percent(day.daily_range_pct) + '</td><td class="num">' + day.co_flag_count + ' / 8</td></tr>';
-  });
-  byId('eventRows').innerHTML = html;
-}
-
-function drawDetailChart() {
-  Charts.drawDetail(byId('detailChart'), {
-    symbol: state.stock,
-    rows: daysInPeriod(state.stock),
-    mode: state.chartMode,
-    selected: state.selected,
-    onSelect: selectDay,
-    tooltipRows: function (day) {
-      return [
-        { value: money(day.close), label: 'close' },
-        { value: money(day.high), label: 'high' },
-        { value: money(day.low), label: 'low' },
-        { value: percent(day.daily_range_pct), label: 'daily range' },
-        { value: day.is_flagged ? 'Yes' : 'No', label: 'flagged' },
-        { value: day.co_flag_count + ' of 8', label: 'stocks flagged' },
-      ];
-    },
-  });
-}
-
-/* ---------- selected day ---------- */
-
-function renderSelectedMetrics(day) {
-  byId('selectedPrice').textContent = day ? money(day.close) : '—';
-  byId('selectedDate').textContent = day ? day.date : 'No day selected';
-  byId('rangeMetric').textContent = day ? percent(day.daily_range_pct) : '—';
-  byId('coMetric').textContent = day ? day.co_flag_count + ' of 8' : '—';
-}
-
-function renderFacts(day) {
-  const flagText = day.is_flagged ? 'Flagged day' : 'Not a flagged day';
-  byId('selectedFacts').innerHTML = 'Close <b>' + money(day.close) + '</b> &nbsp; High <b>' + money(day.high) +
-    '</b> &nbsp; Low <b>' + money(day.low) + '</b> &nbsp; Range <b>' + percent(day.daily_range_pct) +
-    '</b><br>' + flagText;
-}
-
-function renderComparison(day) {
-  byId('compareTitle').textContent = day.co_flag_count + ' of 8 stocks flagged on ' + day.date;
-  // Bars share one scale so the eight ranges can be compared directly
-  let largest = 0;
-  SYMBOLS.forEach(function (symbol) {
-    const other = dayLookup[symbol][day.date];
-    if (other && other.daily_range_pct > largest) largest = other.daily_range_pct;
-  });
-  let html = '';
-  SYMBOLS.forEach(function (symbol) {
-    const other = dayLookup[symbol][day.date];
-    const isCurrent = symbol === state.stock ? ' current' : '';
-    if (!other) {
-      html += '<div class="compare-row' + isCurrent + '"><span class="compare-name">' + symbol + '</span><span class="compare-track"></span><span class="compare-value">' + MISSING + '</span><span class="compare-flag"></span></div>';
-      return;
-    }
-    const width = (other.daily_range_pct / largest) * 100;
-    html += '<div class="compare-row' + isCurrent + '"><span class="compare-name">' + symbol + '</span>' +
-      '<span class="compare-track"><i class="' + (other.is_flagged ? 'is-flagged' : '') + '" style="width:' + width + '%"></i></span>' +
-      '<span class="compare-value">' + percent(other.daily_range_pct) + '</span>' +
-      '<span class="compare-flag">' + (other.is_flagged ? 'Flagged' : '') + '</span></div>';
-  });
-  byId('compareRows').innerHTML = html;
-}
-
-function selectedSentences(text, kind) {
-  const points = window.summarizeSource(text, kind);
-  if (points.length === 0) {
-    return '<p class="data-note">No suitable sentence could be selected. Review the full text below.</p>';
-  }
-  let items = '';
-  points.forEach(function (point) {
-    items += '<li><strong>' + escapeHtml(point.label) + '</strong><span>' + escapeHtml(point.text) + '</span></li>';
-  });
-  return '<div class="quick-summary"><span class="summary-label">SELECTED SENTENCES · NOT A SUMMARY</span><ul>' + items + '</ul></div>';
-}
-
-function fullText(title, text) {
-  return '<details class="filing-section"><summary>' + escapeHtml(title) + '</summary><div class="filing-text">' + escapeHtml(text) + '</div></details>';
-}
-
-function renderNews(day) {
-  if (day.news_ids.length === 0) {
-    byId('newsPanel').innerHTML = '<div class="empty">No news summaries are available for this company in the selected date window.</div>';
-    return;
-  }
-  let html = '<p class="data-note">Selected day and the 7 calendar days before it · ' + day.news_ids.length + ' daily summaries, newest first.</p>';
-  day.news_ids.forEach(function (id) {
-    const item = newsById[id];
-    const isSelectedDay = item.date === day.date;
-    let label = item.date + (isSelectedDay ? ' · SELECTED DAY' : '') + ' · AI-generated news summary';
-    if (item.highlights_low_info) label += ' · Limited information';
-    // Only the selected day starts open, so the list stays easy to scan
-    html += '<details class="news-item"' + (isSelectedDay ? ' open' : '') + '><summary class="news-date">' + escapeHtml(label) + '</summary>' +
-      selectedSentences(item.highlights, 'news') + fullText('Read full AI summary', item.highlights) + '</details>';
-  });
-  byId('newsPanel').innerHTML = html;
-}
-
-function filingAgeText(day) {
-  if (day.filed_same_day) return 'Filed on selected date; publication time unavailable.';
-  const unit = day.filing_age_days === 1 ? ' day' : ' days';
-  return 'Filed ' + day.filing_age_days + unit + ' before the selected day';
-}
-
-function renderFiling(day) {
-  if (day.filing_id === null) {
-    byId('filingPanel').innerHTML = '<div class="empty">No eligible 10-K or 10-Q filing is available for this company as of the selected date.</div>';
-    return;
-  }
-  const filing = filingById[day.filing_id];
-  const riskLabel = filing.risk_refers_to_10k ? 'Risk factors · refers to 10-K' : 'Risk factors';
-  let html = '<div class="filing-meta"><span class="filing-type">' + escapeHtml(filing.document_type) + '</span>' +
-    '<span class="muted">Filed ' + filing.date + '</span></div>' +
-    '<p class="filing-age">' + filingAgeText(day) + '</p>' +
-    '<p class="data-note">Latest filing dated on or before the selected day. Filing text is excerpted from the filings, not the complete documents.</p>' +
-    '<h3 class="summary-heading">Management discussion (MD&amp;A)</h3>' + selectedSentences(filing.mda_content, 'mda') + fullText('Read full MD&A excerpt', filing.mda_content) +
-    '<h3 class="summary-heading">' + riskLabel + '</h3>' + selectedSentences(filing.risk_content, 'risk') + fullText('Read full risk excerpt', filing.risk_content);
-  if (day.annual_risk_id !== null) {
-    const annual = filingById[day.annual_risk_id];
-    html += '<h3 class="summary-heading">Risk factors from the latest 10-K (filed ' + annual.date + ')</h3>' +
-      selectedSentences(annual.risk_content, 'risk') + fullText('Read full annual risk excerpt', annual.risk_content);
-  }
-  byId('filingPanel').innerHTML = html;
-}
-
-function updateSaveButton() {
-  const key = state.stock + '|' + state.selected;
-  const isSaved = shortlist.some(function (item) { return item.key === key; });
-  byId('saveBtn').textContent = isSaved ? '★ Shortlisted' : '☆ Shortlist';
-  byId('saveBtn').setAttribute('aria-pressed', isSaved);
-}
-
-function renderSelection() {
-  const day = selectedDay();
-  renderSelectedMetrics(day);
-  byId('contextPanel').hidden = !day;
-  if (day) {
-    byId('contextTitle').textContent = DATA.companies[state.stock] + ' (' + state.stock + ') · ' + day.date;
-    renderFacts(day);
-    renderComparison(day);
-    renderNews(day);
-    renderFiling(day);
-    updateSaveButton();
-  }
-  drawDetailChart();
-  document.querySelectorAll('#eventRows tr[data-date]').forEach(function (row) {
-    row.classList.toggle('chosen', row.dataset.date === state.selected);
-  });
-}
-
-function selectDay(date) {
-  state.selected = date;
-  renderSelection();
-}
-
-function renderStock() {
-  byId('stock').value = state.stock;
-  byId('chartTitle').textContent = DATA.companies[state.stock] + ' · ' + state.stock;
-  const days = daysInPeriod(state.stock);
-  byId('stockCoverage').textContent = days[0].date + ' to ' + days[days.length - 1].date + ' · ' + days.length + ' trading days';
-  renderCards();
-  renderEvents();
-  renderSelection();
-}
-
-function renderOverview() {
+function renderCompare() {
+  byId('comparePeriod').value = state.period;
   renderCoverage();
   renderLegend();
-  drawRelativeChart();
+  if (state.view === 'compare') drawRelativeChart();
   renderSummary();
 }
 
-function renderAll() {
-  byId('period').value = state.period;
-  renderOverview();
-  renderStock();
-}
-
-/* Changing period or stock always selects that view's largest flagged day. */
-function changePeriod(period) {
-  state.period = period;
-  chooseDefaultDay();
-  renderAll();
-}
-
-function changeStock(symbol) {
-  state.stock = symbol;
-  chooseDefaultDay();
-  renderStock();
-  renderSummary();
-  drawRelativeChart();
-}
-
-/* ---------- shortlist ---------- */
+/* ============================================================
+   VIEW 3: SHORTLIST
+   ============================================================ */
 
 function loadShortlist() {
   // Browser storage can be blocked, so a failure just means an empty list
@@ -454,13 +533,13 @@ function renderShortlist() {
   const items = validShortlistItems();
   byId('savedCount').textContent = items.length;
   if (items.length === 0) {
-    byId('shortlistItems').innerHTML = '<div class="panel empty">Your shortlist is empty.<br>Open a trading day in the explorer and press ☆ Shortlist to save it here.</div>';
+    byId('shortlistItems').innerHTML = '<div class="panel empty">Your shortlist is empty.<br>Open a trading day in the Company explorer and press ☆ Shortlist to save it here.</div>';
     return;
   }
   let html = '';
   items.forEach(function (item) {
     html += '<article class="saved-card"><div><h3>' + item.symbol + ' <span class="muted">' + item.day.date + '</span></h3>' +
-      '<p>Daily range ' + percent(item.day.daily_range_pct) + ' · Close ' + money(item.day.close) + ' · ' + item.day.co_flag_count + ' of 8 stocks flagged · For human follow-up</p></div>' +
+      '<p>Daily range ' + percent(item.day.daily_range_pct) + ' · Close ' + money(item.day.close) + ' · ' + item.day.co_flag_count + ' of 8 stocks flagged that day · For human follow-up</p></div>' +
       '<button class="outline" data-open="' + item.key + '">Review context ↗</button>' +
       '<button class="outline" data-remove="' + item.key + '" aria-label="Remove ' + item.symbol + ' ' + item.day.date + '">Remove</button></article>';
   });
@@ -480,27 +559,16 @@ function toggleShortlist() {
   saveShortlist();
 }
 
-function showShortlistView(isShortlist) {
-  byId('explorer').hidden = isShortlist;
-  byId('filters').hidden = isShortlist;
-  byId('shortlistView').hidden = !isShortlist;
-  byId('overviewNav').classList.toggle('active', !isShortlist);
-  byId('shortlistNav').classList.toggle('active', isShortlist);
-  // Charts measure their width, so they must be redrawn once visible again
-  if (!isShortlist) {
-    drawRelativeChart();
-    drawDetailChart();
-  }
-}
-
+/* Opening a saved day lands on that day's context, not the top of the page (QA F2). */
 function openShortlistItem(key) {
   const parts = key.split('|');
   state.stock = parts[0];
   state.period = 'full';
-  state.selected = parts[1];
-  showShortlistView(false);
-  renderAll();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  selectDayQuietly(parts[1]);
+  showView('explorer');
+  renderExplorer();
+  renderCompare();
+  byId('dayContextTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function exportShortlist() {
@@ -518,27 +586,78 @@ function exportShortlist() {
       filing ? filing.document_type : MISSING, filing ? filing.date : MISSING, 'For human follow-up',
     ].join(','));
   });
-  const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'stock-context-shortlist.csv';
-  link.click();
-  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  downloadFile('stock-context-shortlist.csv', lines.join('\r\n'), 'text/csv;charset=utf-8');
   showToast('Shortlist exported');
 }
 
-/* ---------- connect the controls ---------- */
+function downloadFile(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type: type }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+/* ============================================================
+   SWITCHING VIEWS AND CONNECTING CONTROLS
+   ============================================================ */
+
+function showView(name) {
+  state.view = name;
+  byId('explorerView').hidden = name !== 'explorer';
+  byId('compareView').hidden = name !== 'compare';
+  byId('shortlistView').hidden = name !== 'shortlist';
+  document.querySelectorAll('.nav[data-view]').forEach(function (button) {
+    button.classList.toggle('active', button.dataset.view === name);
+  });
+  // Charts measure their width, so they are drawn only once visible
+  if (name === 'explorer') drawDetailChart();
+  if (name === 'compare') drawRelativeChart();
+  Charts.hideTooltip();
+}
 
 function connectControls() {
-  let options = '';
-  SYMBOLS.forEach(function (symbol) {
-    options += '<option value="' + symbol + '">' + escapeHtml(DATA.companies[symbol]) + ' (' + symbol + ')</option>';
-  });
-  byId('stock').innerHTML = options;
+  renderStockOptions();
 
-  byId('period').addEventListener('change', function (event) { changePeriod(event.target.value); });
+  // Explorer card controls
   byId('stock').addEventListener('change', function (event) { changeStock(event.target.value); });
+  byId('period').addEventListener('change', function (event) { changePeriod(event.target.value); });
+  byId('flaggedPicker').addEventListener('change', function (event) {
+    if (event.target.value) selectDay(event.target.value);
+  });
+  document.querySelectorAll('[data-mode]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      state.chartMode = button.dataset.mode;
+      byId('detailSeriesName').textContent = state.chartMode === 'close' ? 'Close price (USD, unadjusted)' : 'Daily range %';
+      document.querySelectorAll('[data-mode]').forEach(function (other) {
+        other.classList.toggle('selected', other === button);
+      });
+      drawDetailChart();
+    });
+  });
 
+  // Day context: tabs, news date, shortlist
+  document.querySelectorAll('[data-tab]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      state.tab = button.dataset.tab;
+      byId('newsPanel').hidden = state.tab !== 'news';
+      byId('filingPanel').hidden = state.tab !== 'filing';
+      document.querySelectorAll('[data-tab]').forEach(function (other) {
+        other.classList.toggle('selected', other === button);
+      });
+    });
+  });
+  byId('newsPanel').addEventListener('change', function (event) {
+    if (event.target.id === 'newsDate') {
+      state.newsDate = event.target.value;
+      renderNews(selectedDay());
+    }
+  });
+  byId('saveBtn').addEventListener('click', toggleShortlist);
+
+  // Compare card controls
+  byId('comparePeriod').addEventListener('change', function (event) { changePeriod(event.target.value); });
   byId('relativeLegend').addEventListener('click', function (event) {
     const button = event.target.closest('[data-line]');
     if (!button) return;
@@ -548,7 +667,6 @@ function connectControls() {
     renderLegend();
     drawRelativeChart();
   });
-
   byId('summaryHead').addEventListener('click', function (event) {
     const button = event.target.closest('[data-sort]');
     if (!button) return;
@@ -560,48 +678,19 @@ function connectControls() {
     }
     renderSummary();
   });
-
   byId('summaryRows').addEventListener('click', function (event) {
-    const row = event.target.closest('[data-stock]');
-    if (row) changeStock(row.dataset.stock);
+    const button = event.target.closest('[data-open-stock]');
+    if (!button) return;
+    showView('explorer');
+    changeStock(button.dataset.openStock);
+    byId('explorerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  byId('companyCards').addEventListener('click', function (event) {
-    const card = event.target.closest('[data-stock]');
-    if (card) changeStock(card.dataset.stock);
+  // Sidebar and shortlist
+  document.querySelectorAll('.nav[data-view]').forEach(function (button) {
+    button.addEventListener('click', function () { showView(button.dataset.view); });
   });
-
-  byId('eventRows').addEventListener('click', function (event) {
-    const row = event.target.closest('[data-date]');
-    if (row) selectDay(row.dataset.date);
-  });
-
-  document.querySelectorAll('[data-mode]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      state.chartMode = button.dataset.mode;
-      byId('detailSeriesName').textContent = state.chartMode === 'close' ? 'Close price' : 'Daily range %';
-      document.querySelectorAll('[data-mode]').forEach(function (other) {
-        other.classList.toggle('selected', other === button);
-      });
-      drawDetailChart();
-    });
-  });
-
-  document.querySelectorAll('[data-tab]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      byId('newsPanel').hidden = button.dataset.tab !== 'news';
-      byId('filingPanel').hidden = button.dataset.tab !== 'filing';
-      document.querySelectorAll('[data-tab]').forEach(function (other) {
-        other.classList.toggle('selected', other === button);
-      });
-    });
-  });
-
-  byId('saveBtn').addEventListener('click', toggleShortlist);
   byId('exportBtn').addEventListener('click', exportShortlist);
-  byId('overviewNav').addEventListener('click', function () { showShortlistView(false); });
-  byId('shortlistNav').addEventListener('click', function () { showShortlistView(true); });
-
   byId('shortlistItems').addEventListener('click', function (event) {
     const button = event.target.closest('[data-open],[data-remove]');
     if (!button) return;
@@ -613,6 +702,7 @@ function connectControls() {
     saveShortlist();
   });
 
+  // Methodology dialog
   ['methodBtn', 'aboutBtn'].forEach(function (id) {
     byId(id).addEventListener('click', function () { byId('methodDialog').showModal(); });
   });
@@ -627,19 +717,18 @@ function connectControls() {
   window.addEventListener('resize', function () {
     if (window.innerWidth === lastWidth) return;
     lastWidth = window.innerWidth;
-    if (!byId('explorer').hidden) {
-      drawRelativeChart();
-      drawDetailChart();
-    }
+    if (state.view === 'explorer') drawDetailChart();
+    if (state.view === 'compare') drawRelativeChart();
   });
 }
 
 function start() {
   connectControls();
   byId('loading').hidden = true;
-  byId('explorer').hidden = false;
   chooseDefaultDay();
-  renderAll();
+  showView('explorer');
+  renderExplorer();
+  renderCompare();
   renderShortlist();
 }
 

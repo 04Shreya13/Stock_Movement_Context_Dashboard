@@ -16,3 +16,8 @@ YEARS = (2024, 2025, 2026)
 # The period selector: the full range (the default) plus each year
 FULL_RANGE = 'full'
 PERIODS = (FULL_RANGE,) + YEARS
+
+# A day is flagged when its daily range is at or above this percentile of the
+# company's own full history. cleaning.py keeps its own copy (it runs on its own);
+# a test checks the two are equal.
+FLAG_QUANTILE = 0.95
