@@ -15,6 +15,7 @@ def main():
     root = Path(__file__).resolve().parent / 'web'
     types = {'index.html': 'text/html', 'style.css': 'text/css',
              'app.js': 'text/javascript', 'charts.js': 'text/javascript',
+             'brief.js': 'text/javascript',
              'data.js': 'text/javascript',
              'summaries.js': 'text/javascript'}
     assets = {}

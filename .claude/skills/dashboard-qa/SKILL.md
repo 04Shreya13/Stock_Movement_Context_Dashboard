@@ -94,6 +94,10 @@ One markdown report, saved in `qa/`:
   http://127.0.0.1:8000/. This serves the `web/` folder as is, the same files GitHub Pages publishes.
   Start from a fresh browser profile each run so
   anything saved in the browser by an earlier visit doesn't change results. Take screenshots for evidence.
+- **Test in both Chrome and Safari/WebKit.** Run the full check in Chrome, then repeat the main flows and the
+  window-size checks in Safari (driven with `safaridriver`, which needs Safari Settings → Developer →
+  "Allow remote automation" turned on) or another WebKit browser. If one of them cannot be run, say which,
+  why, and what was not covered, under "What was not tested".
 - **Terminal and Python:** `uv run python` with pandas, for the independent checks.
 - **Tests:** `PYTHONPATH=src uv run python -m unittest discover -s tests -v` (unittest, not pytest).
   Report the result; a failing test is a finding.

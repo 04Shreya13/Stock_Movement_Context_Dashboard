@@ -1,13 +1,13 @@
-/* Draws the two SVG charts. It only draws what it is given: it knows nothing
-   about the page, and it does no analysis. app.js calls the two functions at
-   the bottom of this file. */
+/* Draws the two SVG charts, styled after Haley's Plotly charts. It only draws
+   what it is given: it knows nothing about the page and does no analysis.
+   app.js calls Charts.drawFocus and Charts.drawCompare. */
 (function () {
-  const HEIGHT = 300;
-  const PAD = { left: 52, right: 20, top: 16, bottom: 30 };
+  const TEAL = '#16816f';
+  const PAD = { left: 64, right: 18, top: 14, bottom: 30 };
 
-  /* Pick round numbers for the y-axis, for example 80, 100, 120. */
-  function niceTicks(min, max) {
-    const rough = (max - min) / 5 || 1;
+  /* Pick round numbers for the y-axis, for example 180, 200, 220. */
+  function niceTicks(min, max, wanted) {
+    const rough = (max - min) / (wanted || 4) || 1;
     const power = Math.pow(10, Math.floor(Math.log10(rough)));
     const scaled = rough / power;
     let step = 10 * power;
@@ -16,19 +16,16 @@
     else if (scaled <= 2.5) step = 2.5 * power;
     else if (scaled <= 5) step = 5 * power;
     const ticks = [];
-    for (let value = Math.ceil(min / step) * step; value <= max + step / 1000; value += step) {
-      ticks.push(value);
-    }
+    for (let value = Math.ceil(min / step) * step; value <= max + step / 1000; value += step) ticks.push(value);
     return ticks;
   }
 
-  /* Axis labels: month and year for long spans, month and day for short ones. */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* "Jan 25" for long spans (Haley's %b %y), "Apr 9" for short ones. */
   function axisLabel(dateText, isShortSpan) {
-    const date = new Date(dateText + 'T12:00:00Z');
-    const options = isShortSpan
-      ? { month: 'short', day: 'numeric', timeZone: 'UTC' }
-      : { month: 'short', year: 'numeric', timeZone: 'UTC' };
-    return date.toLocaleDateString('en-US', options);
+    const month = MONTHS[Number(dateText.slice(5, 7)) - 1];
+    return isShortSpan ? month + ' ' + Number(dateText.slice(8, 10)) : month + ' ' + dateText.slice(2, 4);
   }
 
   /* The usable width inside the chart box, leaving out its side padding. */
@@ -38,42 +35,38 @@
     return Math.max(260, container.clientWidth - padding);
   }
 
-  /* Shared layout: converts data values to pixel positions. */
-  function makeScales(width, pointCount, min, max) {
+  function scalesFor(width, height, count, min, max) {
     const plotWidth = width - PAD.left - PAD.right;
-    const plotHeight = HEIGHT - PAD.top - PAD.bottom;
+    const plotHeight = height - PAD.top - PAD.bottom;
     return {
-      x: function (index) { return PAD.left + (index / Math.max(1, pointCount - 1)) * plotWidth; },
-      y: function (value) { return HEIGHT - PAD.bottom - ((value - min) / (max - min)) * plotHeight; },
+      x: function (index) { return PAD.left + (count === 1 ? plotWidth / 2 : (index / (count - 1)) * plotWidth); },
+      y: function (value) { return height - PAD.bottom - ((value - min) / (max - min)) * plotHeight; },
     };
   }
 
-  function linePath(values, scales) {
-    const parts = [];
-    values.forEach(function (value, index) {
-      parts.push((index === 0 ? 'M' : 'L') + scales.x(index).toFixed(1) + ',' + scales.y(value).toFixed(1));
-    });
-    return parts.join(' ');
-  }
-
-  function gridAndAxes(width, ticks, scales, dates, formatTick) {
+  function axes(width, height, ticks, scales, dates, formatTick, title) {
     let svg = '';
     ticks.forEach(function (tick) {
       const y = scales.y(tick);
       svg += '<line class="grid" x1="' + PAD.left + '" x2="' + (width - PAD.right) + '" y1="' + y + '" y2="' + y + '"/>';
-      svg += '<text x="' + (PAD.left - 9) + '" y="' + (y + 3) + '" text-anchor="end">' + formatTick(tick) + '</text>';
+      svg += '<text x="' + (PAD.left - 8) + '" y="' + (y + 3) + '" text-anchor="end">' + formatTick(tick) + '</text>';
     });
-    // Fewer date labels on narrow screens so they never collide
-    const labelCount = width < 560 ? 3 : 6;
-    const isShortSpan = dates.length <= 31;
+    // Five date labels (Haley's nticks=5), fewer on narrow screens
+    const labelCount = Math.min(width < 560 ? 3 : 5, dates.length);
+    const isShortSpan = dates.length <= 90;
     for (let i = 0; i < labelCount; i++) {
-      const index = Math.round((i / (labelCount - 1)) * (dates.length - 1));
-      let anchor = 'middle';
-      if (i === 0) anchor = 'start';
-      if (i === labelCount - 1) anchor = 'end';
-      svg += '<text x="' + scales.x(index) + '" y="' + (HEIGHT - 8) + '" text-anchor="' + anchor + '">' + axisLabel(dates[index], isShortSpan) + '</text>';
+      const index = labelCount === 1 ? 0 : Math.round((i / (labelCount - 1)) * (dates.length - 1));
+      svg += '<text x="' + scales.x(index) + '" y="' + (height - 8) + '" text-anchor="middle">' + axisLabel(dates[index], isShortSpan) + '</text>';
     }
+    const middle = PAD.top + (height - PAD.top - PAD.bottom) / 2;
+    svg += '<text class="axis-title" x="14" y="' + middle + '" text-anchor="middle" transform="rotate(-90 14 ' + middle + ')">' + title + '</text>';
     return svg;
+  }
+
+  function linePath(values, scales) {
+    return values.map(function (value, index) {
+      return (index === 0 ? 'M' : 'L') + scales.x(index).toFixed(1) + ',' + scales.y(value).toFixed(1);
+    }).join(' ');
   }
 
   /* Tooltip rows are built with textContent, so data text can never become HTML. */
@@ -101,7 +94,6 @@
       tooltip.appendChild(line);
     });
     tooltip.hidden = false;
-    // Keep the tooltip on screen, flipping it to the left near the right edge
     const box = tooltip.getBoundingClientRect();
     let left = event.clientX + 14;
     if (left + box.width > window.innerWidth - 8) left = event.clientX - box.width - 14;
@@ -115,12 +107,12 @@
     document.getElementById('chartTooltip').hidden = true;
   }
 
-  /* Find the data point nearest the pointer, and move the crosshair to it. */
-  function nearestIndex(event, container, scales, pointCount) {
+  /* Index of the data point nearest the pointer; also moves the crosshair. */
+  function nearestIndex(event, container, scales, count) {
     const box = container.querySelector('svg').getBoundingClientRect();
     const pointerX = event.clientX - box.left;
     let best = 0;
-    for (let i = 1; i < pointCount; i++) {
+    for (let i = 1; i < count; i++) {
       if (Math.abs(scales.x(i) - pointerX) < Math.abs(scales.x(best) - pointerX)) best = i;
     }
     const crosshair = container.querySelector('.crosshair');
@@ -130,121 +122,87 @@
     return best;
   }
 
-  function hideCrosshair(container) {
-    container.querySelector('.crosshair').style.display = 'none';
-  }
-
-  /* Eight lines rebased to 100. "selected" is drawn last, so it sits on top. */
-  function drawRelative(container, options) {
-    const dates = options.dates;
-    const shown = options.symbols.filter(function (symbol) { return !options.hidden.has(symbol); });
-    if (shown.length === 0) {
-      container.innerHTML = '<div class="empty">All stocks are hidden. Click a name above to show its line.</div>';
-      return;
-    }
-    let min = Infinity;
-    let max = -Infinity;
-    shown.forEach(function (symbol) {
-      options.series[symbol].indexed.forEach(function (value) {
-        if (value < min) min = value;
-        if (value > max) max = value;
-      });
-    });
-    const gap = (max - min) * 0.08 || 1;
-    min -= gap;
-    max += gap;
-
-    const width = innerWidth(container);
-    const scales = makeScales(width, dates.length, min, max);
-    let svg = '<svg width="' + width + '" height="' + HEIGHT + '" role="img" aria-label="Relative price of the eight stocks; the same values are in the table below">';
-    svg += gridAndAxes(width, niceTicks(min, max), scales, dates, function (tick) { return tick.toFixed(0); });
-    if (min < 100 && max > 100) {
-      svg += '<line class="base-line" x1="' + PAD.left + '" x2="' + (width - PAD.right) + '" y1="' + scales.y(100) + '" y2="' + scales.y(100) + '"/>';
-    }
-    const drawOrder = shown.filter(function (symbol) { return symbol !== options.selected; });
-    if (shown.indexOf(options.selected) >= 0) drawOrder.push(options.selected);
-    drawOrder.forEach(function (symbol) {
-      const style = options.styles[symbol];
-      const dash = style.dash ? ' stroke-dasharray="' + style.dash + '"' : '';
-      const faded = symbol === options.selected ? '' : ' class="faded"';
-      svg += '<path' + faded + ' d="' + linePath(options.series[symbol].indexed, scales) + '" stroke="' + style.color + '"' + dash + ' fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-    });
-    svg += '<line class="crosshair" y1="' + PAD.top + '" y2="' + (HEIGHT - PAD.bottom) + '" style="display:none"/>';
-    svg += '</svg>';
-    container.innerHTML = svg;
-
-    const plot = container.querySelector('svg');
-    plot.addEventListener('pointermove', function (event) {
-      const index = nearestIndex(event, container, scales, dates.length);
-      const rows = shown.map(function (symbol) {
-        return {
-          sortValue: options.series[symbol].indexed[index],
-          value: options.series[symbol].indexed[index].toFixed(2),
-          label: symbol + ' · ' + options.formatChange(options.series[symbol].change[index]),
-          color: options.styles[symbol].color,
-        };
-      });
-      rows.sort(function (a, b) { return b.sortValue - a.sortValue; });
-      showTooltip(event, dates[index], rows);
-    });
-    plot.addEventListener('pointerleave', function () {
-      hideCrosshair(container);
-      hideTooltip();
-    });
-  }
-
-  /* One stock over time, with flagged days marked. */
-  function drawDetail(container, options) {
+  /* Haley's focus chart for one stock.
+     mode 'band':    close line with markers and a shaded high-low band
+     mode 'candles': one candle per day (open, high, low, close)
+     mode 'range':   daily range % line with markers */
+  function drawFocus(container, options) {
     const rows = options.rows;
+    const height = options.height || 320;
     if (rows.length === 0) {
       container.innerHTML = '<div class="empty">No price records in this period.</div>';
       return;
     }
-    const isClose = options.mode === 'close';
-    const valueOf = function (row) { return isClose ? row.close : row.daily_range_pct * 100; };
+    const mode = options.mode;
+    const isRange = mode === 'range';
+    const valueOf = function (row) { return isRange ? row.daily_range_pct * 100 : row.close; };
     const values = rows.map(valueOf);
-    let min = Math.min.apply(null, values);
-    let max = Math.max.apply(null, values);
-    const gap = (max - min) * 0.12 || 1;
-    min = Math.max(0, min - gap);
+    // The y-axis must fit the band or candles, not only the closes
+    const lows = isRange ? values : rows.map(function (row) { return row.low; });
+    const highs = isRange ? values : rows.map(function (row) { return row.high; });
+    let min = Math.min.apply(null, lows);
+    let max = Math.max.apply(null, highs);
+    const gap = (max - min) * 0.08 || 1;
+    min = isRange ? Math.max(0, min - gap) : min - gap;
     max += gap;
 
     const width = innerWidth(container);
     const dates = rows.map(function (row) { return row.date; });
-    const scales = makeScales(width, rows.length, min, max);
-    const line = linePath(values, scales);
-    const baseline = HEIGHT - PAD.bottom;
-    const formatTick = function (tick) { return isClose ? '$' + tick.toFixed(0) : tick.toFixed(1) + '%'; };
+    const scales = scalesFor(width, height, rows.length, min, max);
+    const title = isRange ? 'Daily range (%)' : 'Unadjusted price (USD)';
 
-    let svg = '<svg width="' + width + '" height="' + HEIGHT + '" role="img" aria-label="' + options.symbol + (isClose ? ' closing price' : ' daily range') + ' in the selected period">';
-    svg += '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16816f" stop-opacity=".14"/><stop offset="1" stop-color="#16816f" stop-opacity="0"/></linearGradient></defs>';
-    svg += gridAndAxes(width, niceTicks(min, max), scales, dates, formatTick);
-    svg += '<path d="' + line + ' L' + scales.x(rows.length - 1) + ',' + baseline + ' L' + scales.x(0) + ',' + baseline + ' Z" fill="url(#area)"/>';
-    svg += '<path d="' + line + '" stroke="#16816f" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    let svg = '<svg width="' + width + '" height="' + height + '" role="img" aria-label="' + options.label + '">';
+    svg += axes(width, height, niceTicks(min, max, 4), scales, dates, function (tick) { return tick.toFixed(0); }, title);
+
+    if (mode === 'band') {
+      const top = rows.map(function (row, i) { return scales.x(i).toFixed(1) + ',' + scales.y(row.high).toFixed(1); });
+      const bottom = rows.map(function (row, i) { return scales.x(i).toFixed(1) + ',' + scales.y(row.low).toFixed(1); }).reverse();
+      svg += '<path class="range-band" d="M' + top.join(' L') + ' L' + bottom.join(' L') + ' Z"/>';
+    }
+    if (mode === 'candles') {
+      // Candle body width: most of the gap between days, at least 1 pixel
+      const step = rows.length > 1 ? (scales.x(1) - scales.x(0)) : 20;
+      const bodyWidth = Math.max(1, step * 0.6);
+      rows.forEach(function (row, i) {
+        const x = scales.x(i);
+        const rising = row.close >= row.open;
+        const color = rising ? TEAL : '#bd6671';
+        const top = scales.y(Math.max(row.open, row.close));
+        const bottom = scales.y(Math.min(row.open, row.close));
+        svg += '<line x1="' + x + '" x2="' + x + '" y1="' + scales.y(row.high) + '" y2="' + scales.y(row.low) + '" stroke="' + color + '"/>';
+        svg += '<rect x="' + (x - bodyWidth / 2) + '" y="' + top + '" width="' + bodyWidth + '" height="' + Math.max(1, bottom - top) + '" fill="' + color + '"/>';
+      });
+    } else {
+      svg += '<path d="' + linePath(values, scales) + '" stroke="' + TEAL + '" fill="none" stroke-width="2" stroke-linejoin="round"/>';
+      // Haley's "lines+markers": a small marker on every trading day
+      values.forEach(function (value, i) {
+        svg += '<circle class="day-dot" cx="' + scales.x(i) + '" cy="' + scales.y(value) + '" r="2"/>';
+      });
+    }
 
     const selectedIndex = dates.indexOf(options.selected);
     if (selectedIndex >= 0) {
-      svg += '<line class="selected-line" x1="' + scales.x(selectedIndex) + '" x2="' + scales.x(selectedIndex) + '" y1="' + PAD.top + '" y2="' + baseline + '"/>';
+      svg += '<line class="selected-line" x1="' + scales.x(selectedIndex) + '" x2="' + scales.x(selectedIndex) + '" y1="' + PAD.top + '" y2="' + (height - PAD.bottom) + '"/>';
     }
-    rows.forEach(function (row, index) {
-      if (row.is_flagged && index !== selectedIndex) {
-        svg += '<circle class="flag-dot" data-day="' + row.date + '" cx="' + scales.x(index) + '" cy="' + scales.y(values[index]) + '" r="4" tabindex="0" role="button" aria-label="Flagged day ' + row.date + '"/>';
+    rows.forEach(function (row, i) {
+      if (row.is_flagged) {
+        svg += '<circle class="flag-dot" data-day="' + row.date + '" cx="' + scales.x(i) + '" cy="' + scales.y(values[i]) + '" r="5.5" tabindex="0" role="button" aria-label="Flagged day ' + row.date + '"/>';
       }
     });
     if (selectedIndex >= 0) {
-      svg += '<circle class="selected-dot" cx="' + scales.x(selectedIndex) + '" cy="' + scales.y(values[selectedIndex]) + '" r="6"/>';
+      svg += '<circle class="selected-dot" cx="' + scales.x(selectedIndex) + '" cy="' + scales.y(values[selectedIndex]) + '" r="6.5"/>';
     }
-    svg += '<line class="crosshair" y1="' + PAD.top + '" y2="' + baseline + '" style="display:none"/>';
+    svg += '<line class="crosshair" y1="' + PAD.top + '" y2="' + (height - PAD.bottom) + '" style="display:none"/>';
     svg += '</svg>';
     container.innerHTML = svg;
 
     const plot = container.querySelector('svg');
     plot.addEventListener('pointermove', function (event) {
       const row = rows[nearestIndex(event, container, scales, rows.length)];
-      showTooltip(event, options.symbol + ' · ' + row.date, options.tooltipRows(row));
+      showTooltip(event, options.formatDate(row.date), options.tooltipRows(row));
     });
     plot.addEventListener('pointerleave', function () {
-      hideCrosshair(container);
+      container.querySelector('.crosshair').style.display = 'none';
       hideTooltip();
     });
     plot.addEventListener('click', function (event) {
@@ -259,5 +217,60 @@
     });
   }
 
-  window.Charts = { drawRelative: drawRelative, drawDetail: drawDetail, hideTooltip: hideTooltip };
+  /* Haley's comparison chart: the chosen companies, each indexed to 100. */
+  function drawCompare(container, options) {
+    const symbols = options.symbols;
+    if (symbols.length === 0) {
+      container.innerHTML = '<div class="st-info">Choose at least one company to compare.</div>';
+      return;
+    }
+    const height = 376;
+    let min = Infinity;
+    let max = -Infinity;
+    symbols.forEach(function (symbol) {
+      options.series[symbol].indexed.forEach(function (value) {
+        if (value < min) min = value;
+        if (value > max) max = value;
+      });
+    });
+    const gap = (max - min) * 0.06 || 1;
+    min = Math.min(min - gap, 99);
+    max = Math.max(max + gap, 101);
+    const width = innerWidth(container);
+    const dates = options.dates;
+    const scales = scalesFor(width, height, dates.length, min, max);
+
+    // Legend across the top, as in Plotly's horizontal legend
+    let legend = '<div class="compare-legend">';
+    symbols.forEach(function (symbol) {
+      legend += '<span><i style="background:' + options.colors[symbol] + '"></i>' + symbol + '</span>';
+    });
+    legend += '</div>';
+
+    let svg = '<svg width="' + width + '" height="' + height + '" role="img" aria-label="Indexed price performance of ' + symbols.join(', ') + '">';
+    svg += axes(width, height, niceTicks(min, max, 5), scales, dates, function (tick) { return tick.toFixed(0); }, 'First available close = 100');
+    svg += '<line class="base-line" x1="' + PAD.left + '" x2="' + (width - PAD.right) + '" y1="' + scales.y(100) + '" y2="' + scales.y(100) + '"/>';
+    symbols.forEach(function (symbol) {
+      svg += '<path d="' + linePath(options.series[symbol].indexed, scales) + '" stroke="' + options.colors[symbol] + '" fill="none" stroke-width="2.5" stroke-linejoin="round"/>';
+    });
+    svg += '<line class="crosshair" y1="' + PAD.top + '" y2="' + (height - PAD.bottom) + '" style="display:none"/>';
+    svg += '</svg>';
+    container.innerHTML = legend + svg;
+
+    // "x unified" hover: every chosen company's value on that date
+    const plot = container.querySelector('svg');
+    plot.addEventListener('pointermove', function (event) {
+      const index = nearestIndex(event, container, scales, dates.length);
+      const tipRows = symbols.map(function (symbol) {
+        return { value: options.series[symbol].indexed[index].toFixed(2), label: symbol, color: options.colors[symbol] };
+      });
+      showTooltip(event, options.formatDate(dates[index]), tipRows);
+    });
+    plot.addEventListener('pointerleave', function () {
+      container.querySelector('.crosshair').style.display = 'none';
+      hideTooltip();
+    });
+  }
+
+  window.Charts = { drawFocus: drawFocus, drawCompare: drawCompare, hideTooltip: hideTooltip };
 })();

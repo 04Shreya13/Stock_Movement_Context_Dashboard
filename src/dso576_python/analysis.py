@@ -5,7 +5,7 @@ are never modified. Full-sample flags are supplied by cleaning.py.
 """
 import pandas as pd
 
-from .constants import COMPANIES, FULL_RANGE, PERIODS, YEARS  # noqa: F401 (re-exported)
+from .constants import COMPANIES, FLAG_QUANTILE, FULL_RANGE, PERIODS, YEARS  # noqa: F401 (re-exported)
 
 
 def _period(frame, period):
@@ -78,6 +78,56 @@ def flagged_days(context, period, symbol):
         ['daily_range_pct', 'date'], ascending=[False, True]).reset_index(drop=True)
 
 
+def flagged_dates_in_order(context, period, symbol):
+    """The stock's flagged dates in calendar order, for Previous / Next buttons."""
+    frame = flagged_days(context, period, symbol)
+    return sorted(frame['date'].tolist())
+
+
+def flag_cutoffs(prices):
+    """Each company's flag cutoff: its 95th-percentile daily range over the full range.
+
+    This is the same cutoff cleaning.py used to set is_flagged; it is returned
+    only so the page can show it. A test checks it reproduces is_flagged exactly.
+    """
+    cutoffs = prices.groupby('symbol')['daily_range_pct'].quantile(FLAG_QUANTILE)
+    return cutoffs.reindex(list(COMPANIES)).rename('cutoff').rename_axis('symbol').reset_index()
+
+
+def daily_moves(prices):
+    """Per company and trading day: change since the previous close, and high minus low.
+
+    close_change uses adjusted closes (a decimal, e.g. -0.03 = -3%), so stock splits
+    don't show up as fake moves. The first day of each company has no previous
+    close, so its close_change is missing. range_dollars is high - low in USD;
+    open is the day's unadjusted opening price (for the candlestick view).
+    """
+    frame = prices.sort_values(['symbol', 'date'])
+    previous_close = frame.groupby('symbol')['adj_close'].shift(1)
+    moves = pd.DataFrame({
+        'symbol': frame['symbol'],
+        'date': frame['date'],
+        'close_change': frame['adj_close'] / previous_close - 1,
+        'range_dollars': frame['high'] - frame['low'],
+        'open': frame['open'],
+    })
+    return moves.reset_index(drop=True)
+
+
+def monthly_changes(prices):
+    """Per company and calendar month: change from the month's first to its last close.
+
+    Uses adjusted closes (a decimal, e.g. 0.05 = 5%), like every other change on the
+    dashboard. The move from the previous month's last close is not included, and
+    partial months (Dec 2024 starts on the 2nd) use the trading days available.
+    """
+    frame = prices.sort_values(['symbol', 'date']).copy()
+    frame['month'] = frame['date'].dt.strftime('%Y-%m')
+    closes = frame.groupby(['symbol', 'month'])['adj_close']
+    changes = closes.last() / closes.first() - 1
+    return changes.rename('change').reset_index()
+
+
 def initial_date(context, period, symbol='AAPL'):
     frame = flagged_days(context, period, symbol)
     return None if frame.empty else frame.iloc[0]['date']
@@ -97,6 +147,16 @@ def news_context(news, symbol, date):
     start = end - pd.Timedelta(days=7)
     return news.loc[news['symbol'].eq(symbol) & news['date'].between(start, end)].sort_values(
         'date', ascending=False).reset_index(drop=True)
+
+
+def news_window_is_partial(news, date):
+    """True when the 7-day news window before `date` starts before the news data does.
+
+    Example: news starts on 2024-12-01, so the window for 2024-12-02
+    (2024-11-25 to 2024-12-02) is only partly covered.
+    """
+    window_start = pd.Timestamp(date).normalize() - pd.Timedelta(days=7)
+    return bool(window_start < news['date'].min())
 
 
 def filing_age_days(filing_date, date):
