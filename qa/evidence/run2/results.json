@@ -1,0 +1,1378 @@
+{
+  "url": "https://04shreya13.github.io/Stock_Movement_Context_Dashboard/",
+  "started": "2026-12-04T03:42:31.243Z",
+  "loadSeconds": 1.958,
+  "signInPrompt": null,
+  "controls": [
+    {
+      "tag": "select",
+      "id": "company",
+      "cls": "",
+      "label": "Company ?",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "select",
+      "id": "year",
+      "cls": "",
+      "label": "Year",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "select",
+      "id": "flaggedPicker",
+      "cls": "",
+      "label": "Flagged day ?",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": "prevFlag",
+      "cls": "",
+      "label": "← Previous",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": "widestFlag",
+      "cls": "",
+      "label": "Widest",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": "nextFlag",
+      "cls": "",
+      "label": "Next →",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "select",
+      "id": "chartMode",
+      "cls": "",
+      "label": "Chart view",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "select",
+      "id": "focus",
+      "cls": "",
+      "label": "Focus",
+      "where": "sidebar",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-tab active",
+      "label": "Company explorer",
+      "where": "main",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-tab",
+      "label": "Compare companies",
+      "where": "main",
+      "count": 1
+    },
+    {
+      "tag": "circle",
+      "id": null,
+      "cls": "flag-dot",
+      "label": "Flagged day 2025-01-16",
+      "where": "explorer tab",
+      "count": 15
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "cls": "",
+      "label": "Source records",
+      "where": "explorer tab",
+      "count": 3
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "cls": "",
+      "label": "Dataset table",
+      "where": "explorer tab",
+      "count": 7
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-button",
+      "label": "Download analyst brief",
+      "where": "explorer tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-tab active",
+      "label": "Company news",
+      "where": "explorer tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-tab",
+      "label": "SEC filing",
+      "where": "explorer tab",
+      "count": 1
+    },
+    {
+      "tag": "select",
+      "id": "newsDate",
+      "cls": "",
+      "label": "Apr 09, 2025Apr 08, 2025Apr 07, 2025Apr 06, 2025Ap",
+      "where": "explorer tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "",
+      "label": "Remove AAPL",
+      "where": "compare tab",
+      "count": 4
+    },
+    {
+      "tag": "select",
+      "id": "addCompany",
+      "cls": "",
+      "label": "Add a company",
+      "where": "compare tab",
+      "count": 1
+    },
+    {
+      "tag": "select",
+      "id": "coflagDate",
+      "cls": "",
+      "label": "Co-flagging date",
+      "where": "compare tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-tab active",
+      "label": "Co-flagging chart",
+      "where": "compare tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "cls": "st-tab",
+      "label": "Co-flagging table",
+      "where": "compare tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": "exportCoflag",
+      "cls": "st-button",
+      "label": "Export co-flagging table",
+      "where": "compare tab",
+      "count": 1
+    },
+    {
+      "tag": "button",
+      "id": "exportSummary",
+      "cls": "st-button",
+      "label": "Export company summary",
+      "where": "compare tab",
+      "count": 1
+    },
+    {
+      "tag": "summary",
+      "id": null,
+      "cls": "",
+      "label": "About the data & how to use this dashboard",
+      "where": "main",
+      "count": 1
+    },
+    {
+      "tag": "a",
+      "id": null,
+      "cls": "",
+      "label": "Dataset · CC BY 4.0",
+      "where": "main",
+      "count": 2
+    }
+  ],
+  "positions": {
+    "company": {
+      "top": 153,
+      "left": 36,
+      "width": 228,
+      "visible": true
+    },
+    "year": {
+      "top": 231,
+      "left": 36,
+      "width": 109,
+      "visible": true
+    },
+    "flaggedPicker": {
+      "top": 309,
+      "left": 36,
+      "width": 228,
+      "visible": true
+    },
+    "prevFlag": {
+      "top": 363,
+      "left": 36,
+      "width": 71,
+      "visible": true
+    },
+    "chartMode": {
+      "top": 460,
+      "left": 36,
+      "width": 109,
+      "visible": true
+    },
+    "focus": {
+      "top": 460,
+      "left": 155,
+      "width": 109,
+      "visible": true
+    },
+    "chartTitle": {
+      "top": 192,
+      "left": 380,
+      "width": 101,
+      "visible": true
+    },
+    "detailChart": {
+      "top": 367,
+      "left": 393,
+      "width": 914,
+      "visible": true
+    },
+    "contextTitle": {
+      "top": 878,
+      "left": 380,
+      "width": 940,
+      "visible": true
+    },
+    "shortSummary": {
+      "top": 976,
+      "left": 397,
+      "width": 321,
+      "visible": true
+    },
+    "newsPanel": {
+      "top": 1030,
+      "left": 768,
+      "width": 535,
+      "visible": true
+    },
+    "compareChart": {
+      "top": 0,
+      "left": 0,
+      "width": 0,
+      "visible": false
+    },
+    "coflagDate": {
+      "top": 0,
+      "left": 0,
+      "width": 0,
+      "visible": false
+    },
+    "coflagChart": {
+      "top": 0,
+      "left": 0,
+      "width": 0,
+      "visible": false
+    },
+    "heatmap": {
+      "top": 0,
+      "left": 0,
+      "width": 0,
+      "visible": false
+    },
+    "viewportHeight": 900,
+    "pageHeight": 1662,
+    "sidebarFixed": "fixed"
+  },
+  "open": {
+    "view": "explorer",
+    "company": "AAPL",
+    "year": "2025",
+    "picker": "2025-04-09",
+    "pickerDisabled": false,
+    "pickerOptions": 15,
+    "caption": "Flagged day 8 of 15 · Top 5%",
+    "prev": false,
+    "widest": false,
+    "next": false,
+    "title": "Apple · AAPL",
+    "date": "Apr 09, 2025",
+    "label": "Unusual range · Top 5%",
+    "close": "$198.85",
+    "change": "↑ +15.33%",
+    "range": "14.44%",
+    "rangeDollars": "↑ $28.72",
+    "co": "8 / 8",
+    "chartAria": "AAPL closing price, 2025",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Apr 09, 2025",
+    "summary": "Price move $198.85 close · +15.33% vs previous close. Intraday range: 14.44%. Shared movement 8 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2025-04-09 The core development is President Trump’s 90-day pause on reciprocal tariffs for most countries, paired with a significantly harsher stance toward China (China tariffs raised to 125%, while a base 10% tariff applies to many other countri",
+    "coHeadline": "8/8 flagged · Apr 09, 2025",
+    "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "coDate": "2025-04-09",
+    "scrollY": 0
+  },
+  "phase3": {
+    "afterTSLA": {
+      "view": "explorer",
+      "company": "TSLA",
+      "year": "2025",
+      "picker": "2025-04-09",
+      "pickerDisabled": false,
+      "pickerOptions": 15,
+      "caption": "Flagged day 9 of 15 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Tesla · TSLA",
+      "date": "Apr 09, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$272.20",
+      "change": "↑ +22.69%",
+      "range": "18.67%",
+      "rangeDollars": "↑ $50.81",
+      "co": "8 / 8",
+      "chartAria": "TSLA closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 09, 2025",
+      "summary": "Price move $272.20 close · +22.69% vs previous close. Intraday range: 18.67%. Shared movement 8 of 8 companies flagged. TSLA's Top 5% range cutoff is 8.30%. News context · 2025-04-09 Articles titled around the tariff relief—such as Tesla Stock Soars on Tariff Relief, Why Tesla Stock Is Soaring Today, and Tariff Pause Sends Tech Stocks Soaring—highlighted the immediate market impact, with Tesla often cited as leading ",
+      "coHeadline": "8/8 flagged · Apr 09, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · TSLA outlined",
+      "coDate": "2025-04-09",
+      "scrollY": 0
+    },
+    "chartVisible": true,
+    "companyVisible": true,
+    "companyVisibleWhenScrolled": true
+  },
+  "stocks": [
+    {
+      "view": "explorer",
+      "company": "AAPL",
+      "year": "2025",
+      "picker": "2025-04-09",
+      "pickerDisabled": false,
+      "pickerOptions": 15,
+      "caption": "Flagged day 8 of 15 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Apple · AAPL",
+      "date": "Apr 09, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$198.85",
+      "change": "↑ +15.33%",
+      "range": "14.44%",
+      "rangeDollars": "↑ $28.72",
+      "co": "8 / 8",
+      "chartAria": "AAPL closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 09, 2025",
+      "summary": "Price move $198.85 close · +15.33% vs previous close. Intraday range: 14.44%. Shared movement 8 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2025-04-09 The core development is President Trump’s 90-day pause on reciprocal tariffs for most countries, paired with a significantly harsher stance toward China (China tariffs raised to 125%, while a base 10% tariff applies to many other countri",
+      "coHeadline": "8/8 flagged · Apr 09, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+      "coDate": "2025-04-09",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "ADBE",
+      "year": "2025",
+      "picker": "2025-04-09",
+      "pickerDisabled": false,
+      "pickerOptions": 10,
+      "caption": "Flagged day 4 of 10 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Adobe · ADBE",
+      "date": "Apr 09, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$364.64",
+      "change": "↑ +7.25%",
+      "range": "8.86%",
+      "rangeDollars": "↑ $32.29",
+      "co": "8 / 8",
+      "chartAria": "ADBE closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 09, 2025",
+      "summary": "Price move $364.64 close · +7.25% vs previous close. Intraday range: 8.86%. Shared movement 8 of 8 companies flagged. ADBE's Top 5% range cutoff is 4.88%. News context · 2025-04-09 One article notes that Adobe’s shares had fallen about 11% over the prior week, aligning with broader market weakness driven by macro tensions (notably U.S.-China trade frictions and tariffs). Source's wording, not a conclusion of this das",
+      "coHeadline": "8/8 flagged · Apr 09, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · ADBE outlined",
+      "coDate": "2025-04-09",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "AMZN",
+      "year": "2025",
+      "picker": "2025-04-07",
+      "pickerDisabled": false,
+      "pickerOptions": 12,
+      "caption": "Flagged day 7 of 12 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Amazon · AMZN",
+      "date": "Apr 07, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$175.26",
+      "change": "↑ +2.49%",
+      "range": "12.57%",
+      "rangeDollars": "↑ $22.03",
+      "co": "8 / 8",
+      "chartAria": "AMZN closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 07, 2025",
+      "summary": "Price move $175.26 close · +2.49% vs previous close. Intraday range: 12.57%. Shared movement 8 of 8 companies flagged. AMZN's Top 5% range cutoff is 4.55%. News context · 2025-04-07 The core thread is that tariffs announced in early April created technical and sentiment headwinds for Amazon and other large tech names, while Amazon continued to pursue initiatives aimed at expanding capacity, enhancing shopping feature",
+      "coHeadline": "8/8 flagged · Apr 07, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · AMZN outlined",
+      "coDate": "2025-04-07",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "GOOGL",
+      "year": "2025",
+      "picker": "2025-05-07",
+      "pickerDisabled": false,
+      "pickerOptions": 13,
+      "caption": "Flagged day 8 of 13 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Alphabet · GOOGL",
+      "date": "May 07, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$151.38",
+      "change": "↓ -7.26%",
+      "range": "11.34%",
+      "rangeDollars": "↑ $17.16",
+      "co": "1 / 8",
+      "chartAria": "GOOGL closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · May 07, 2025",
+      "summary": "Price move $151.38 close · -7.26% vs previous close. Intraday range: 11.34%. Shared movement 1 of 8 companies flagged. GOOGL's Top 5% range cutoff is 4.45%. News context · 2025-05-07 This underscores a sentiment in the coverage that regulatory and product-policy shifts could temper near- to mid-term profitability expectations. - Market and stock reaction context: Alongside company-specific developments, several artic",
+      "coHeadline": "1/8 flagged · May 07, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · GOOGL outlined",
+      "coDate": "2025-05-07",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "META",
+      "year": "2025",
+      "picker": "2025-04-09",
+      "pickerDisabled": false,
+      "pickerOptions": 13,
+      "caption": "Flagged day 10 of 13 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Meta · META",
+      "date": "Apr 09, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$585.77",
+      "change": "↑ +14.76%",
+      "range": "14.64%",
+      "rangeDollars": "↑ $85.78",
+      "co": "8 / 8",
+      "chartAria": "META closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 09, 2025",
+      "summary": "Price move $585.77 close · +14.76% vs previous close. Intraday range: 14.64%. Shared movement 8 of 8 companies flagged. META's Top 5% range cutoff is 4.72%. News context · 2025-04-09 This inconsistency reflects the broader market volatility driven by tariff news, regulatory headlines, and shifting sentiment around growth versus value in ad-tech. - AI catalysts and earnings potential: Amid the negative catalysts, othe",
+      "coHeadline": "8/8 flagged · Apr 09, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · META outlined",
+      "coDate": "2025-04-09",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "MSFT",
+      "year": "2025",
+      "picker": "2025-04-09",
+      "pickerDisabled": false,
+      "pickerOptions": 10,
+      "caption": "Flagged day 5 of 10 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Microsoft · MSFT",
+      "date": "Apr 09, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$390.49",
+      "change": "↑ +10.13%",
+      "range": "10.28%",
+      "rangeDollars": "↑ $40.13",
+      "co": "8 / 8",
+      "chartAria": "MSFT closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 09, 2025",
+      "summary": "Price move $390.49 close · +10.13% vs previous close. Intraday range: 10.28%. Shared movement 8 of 8 companies flagged. MSFT's Top 5% range cutoff is 3.46%. News context · 2025-04-09 The earnings date provides a focal point for evaluating whether prospectuses around AI and cloud demand translate into tangible results. - Positive tilt from tariff pauses, tempered by ongoing policy risk: The tariff relief discussions a",
+      "coHeadline": "8/8 flagged · Apr 09, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · MSFT outlined",
+      "coDate": "2025-04-09",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "NVDA",
+      "year": "2025",
+      "picker": "2025-04-07",
+      "pickerDisabled": false,
+      "pickerOptions": 17,
+      "caption": "Flagged day 12 of 17 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Nvidia · NVDA",
+      "date": "Apr 07, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$97.64",
+      "change": "↑ +3.53%",
+      "range": "15.50%",
+      "rangeDollars": "↑ $15.13",
+      "co": "8 / 8",
+      "chartAria": "NVDA closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 07, 2025",
+      "summary": "Price move $97.64 close · +3.53% vs previous close. Intraday range: 15.50%. Shared movement 8 of 8 companies flagged. NVDA's Top 5% range cutoff is 6.71%. News context · 2025-04-07 Yahoo’s coverage repeatedly flags tariff-induced risk, with Nvidia described as a big mover and a stock reacting to tariff news and China’s retaliation. Latest filing: 10-K · 2025-02-26 · 40 days old. Dataset excerpts require verification.",
+      "coHeadline": "8/8 flagged · Apr 07, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · NVDA outlined",
+      "coDate": "2025-04-07",
+      "scrollY": 0
+    },
+    {
+      "view": "explorer",
+      "company": "TSLA",
+      "year": "2025",
+      "picker": "2025-04-09",
+      "pickerDisabled": false,
+      "pickerOptions": 15,
+      "caption": "Flagged day 9 of 15 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": false,
+      "title": "Tesla · TSLA",
+      "date": "Apr 09, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$272.20",
+      "change": "↑ +22.69%",
+      "range": "18.67%",
+      "rangeDollars": "↑ $50.81",
+      "co": "8 / 8",
+      "chartAria": "TSLA closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Apr 09, 2025",
+      "summary": "Price move $272.20 close · +22.69% vs previous close. Intraday range: 18.67%. Shared movement 8 of 8 companies flagged. TSLA's Top 5% range cutoff is 8.30%. News context · 2025-04-09 Articles titled around the tariff relief—such as Tesla Stock Soars on Tariff Relief, Why Tesla Stock Is Soaring Today, and Tariff Pause Sends Tech Stocks Soaring—highlighted the immediate market impact, with Tesla often cited as leading ",
+      "coHeadline": "8/8 flagged · Apr 09, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · TSLA outlined",
+      "coDate": "2025-04-09",
+      "scrollY": 0
+    }
+  ],
+  "years": {
+    "2024": {
+      "AAPL": {
+        "flagged": 0,
+        "date": "Dec 02, 2024",
+        "label": "Below flag threshold",
+        "caption": "",
+        "buttons": [
+          true,
+          true,
+          true
+        ]
+      },
+      "ADBE": {
+        "flagged": 0,
+        "date": "Dec 02, 2024",
+        "label": "Below flag threshold",
+        "caption": "",
+        "buttons": [
+          true,
+          true,
+          true
+        ]
+      },
+      "AMZN": {
+        "flagged": 1,
+        "date": "Dec 18, 2024",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 1 of 1 · Top 5%",
+        "buttons": [
+          true,
+          false,
+          true
+        ]
+      },
+      "GOOGL": {
+        "flagged": 2,
+        "date": "Dec 11, 2024",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 1 of 2 · Top 5%",
+        "buttons": [
+          true,
+          false,
+          false
+        ]
+      },
+      "META": {
+        "flagged": 1,
+        "date": "Dec 18, 2024",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 1 of 1 · Top 5%",
+        "buttons": [
+          true,
+          false,
+          true
+        ]
+      },
+      "MSFT": {
+        "flagged": 2,
+        "date": "Dec 18, 2024",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 1 of 2 · Top 5%",
+        "buttons": [
+          true,
+          false,
+          false
+        ]
+      },
+      "NVDA": {
+        "flagged": 0,
+        "date": "Dec 02, 2024",
+        "label": "Below flag threshold",
+        "caption": "",
+        "buttons": [
+          true,
+          true,
+          true
+        ]
+      },
+      "TSLA": {
+        "flagged": 2,
+        "date": "Dec 18, 2024",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 1 of 2 · Top 5%",
+        "buttons": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    "2025": {
+      "AAPL": {
+        "flagged": 15,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 8 of 15 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "ADBE": {
+        "flagged": 10,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 4 of 10 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "AMZN": {
+        "flagged": 12,
+        "date": "Apr 07, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 7 of 12 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "GOOGL": {
+        "flagged": 13,
+        "date": "May 07, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 8 of 13 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "META": {
+        "flagged": 13,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 10 of 13 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "MSFT": {
+        "flagged": 10,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 5 of 10 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "NVDA": {
+        "flagged": 17,
+        "date": "Apr 07, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 12 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "TSLA": {
+        "flagged": 15,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 9 of 15 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "2026": {
+      "AAPL": {
+        "flagged": 2,
+        "date": "Feb 12, 2026",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 2 of 2 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          true
+        ]
+      },
+      "ADBE": {
+        "flagged": 7,
+        "date": "Feb 04, 2026",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 3 of 7 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "AMZN": {
+        "flagged": 4,
+        "date": "Feb 06, 2026",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 4 of 4 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          true
+        ]
+      },
+      "GOOGL": {
+        "flagged": 2,
+        "date": "Feb 05, 2026",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 2 of 2 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          true
+        ]
+      },
+      "META": {
+        "flagged": 3,
+        "date": "Mar 26, 2026",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 3 of 3 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          true
+        ]
+      },
+      "MSFT": {
+        "flagged": 5,
+        "date": "Jan 29, 2026",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 2 of 5 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "NVDA": {
+        "flagged": 0,
+        "date": "Jan 02, 2026",
+        "label": "Below flag threshold",
+        "caption": "",
+        "buttons": [
+          true,
+          true,
+          true
+        ]
+      },
+      "TSLA": {
+        "flagged": 0,
+        "date": "Jan 02, 2026",
+        "label": "Below flag threshold",
+        "caption": "",
+        "buttons": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "full": {
+      "AAPL": {
+        "flagged": 17,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 8 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "ADBE": {
+        "flagged": 17,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 4 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "AMZN": {
+        "flagged": 17,
+        "date": "Apr 07, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 8 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "GOOGL": {
+        "flagged": 17,
+        "date": "May 07, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 10 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "META": {
+        "flagged": 17,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 11 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "MSFT": {
+        "flagged": 17,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 7 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "NVDA": {
+        "flagged": 17,
+        "date": "Apr 07, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 12 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      },
+      "TSLA": {
+        "flagged": 17,
+        "date": "Apr 09, 2025",
+        "label": "Unusual range · Top 5%",
+        "caption": "Flagged day 11 of 17 · Top 5%",
+        "buttons": [
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  },
+  "noFlags": {
+    "view": "explorer",
+    "company": "NVDA",
+    "year": "2026",
+    "picker": "",
+    "pickerDisabled": true,
+    "pickerOptions": 1,
+    "caption": "",
+    "prev": true,
+    "widest": true,
+    "next": true,
+    "title": "Nvidia · NVDA",
+    "date": "Jan 02, 2026",
+    "label": "Below flag threshold",
+    "close": "$188.85",
+    "change": "↑ +1.26%",
+    "range": "2.47%",
+    "rangeDollars": "↑ $4.67",
+    "co": "2 / 8",
+    "chartAria": "NVDA closing price, 2026",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Jan 02, 2026",
+    "summary": "Price move $188.85 close · +1.26% vs previous close. Intraday range: 2.47%. Shared movement 2 of 8 companies flagged. NVDA's Top 5% range cutoff is 6.71%. News context · 2026-01-02 Benzinga’s Nvidia stock Friday piece notes the company’s dominance in the AI market and the accompanying surge in investor interest, while CNBC’s start-of-year chip stock coverage points to NVDA as a key driver of gains in AI-adjacent equi",
+    "coHeadline": "2/8 flagged · Jan 02, 2026",
+    "coCaption": "Top 5% · Daily range vs company cutoff · NVDA outlined",
+    "coDate": "2026-01-02",
+    "scrollY": 0,
+    "pickerText": "No flagged days in this period"
+  },
+  "walk": {
+    "visited": 15,
+    "last": {
+      "view": "explorer",
+      "company": "AAPL",
+      "year": "2025",
+      "picker": "2025-10-10",
+      "pickerDisabled": false,
+      "pickerOptions": 15,
+      "caption": "Flagged day 15 of 15 · Top 5%",
+      "prev": false,
+      "widest": false,
+      "next": true,
+      "title": "Apple · AAPL",
+      "date": "Oct 10, 2025",
+      "label": "Unusual range · Top 5%",
+      "close": "$245.27",
+      "change": "↓ -3.45%",
+      "range": "5.05%",
+      "rangeDollars": "↑ $12.38",
+      "co": "3 / 8",
+      "chartAria": "AAPL closing price, 2025",
+      "yTitle": "Unadjusted price (USD)",
+      "context": "Selected-day context · Oct 10, 2025",
+      "summary": "Price move $245.27 close · -3.45% vs previous close. Intraday range: 5.05%. Shared movement 3 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2025-10-10 Taken together, the tone suggests optimism about Apple’s strategic initiatives and product demand, tempered by risk from regulatory actions and macro/policy uncertainties. Latest filing: 10-Q · 2025-08-01 · 70 days old. Dataset excerpts re",
+      "coHeadline": "3/8 flagged · Oct 10, 2025",
+      "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+      "coDate": "2025-10-10",
+      "scrollY": 0
+    }
+  },
+  "afterWidest": {
+    "view": "explorer",
+    "company": "AAPL",
+    "year": "2025",
+    "picker": "2025-04-09",
+    "pickerDisabled": false,
+    "pickerOptions": 15,
+    "caption": "Flagged day 8 of 15 · Top 5%",
+    "prev": false,
+    "widest": false,
+    "next": false,
+    "title": "Apple · AAPL",
+    "date": "Apr 09, 2025",
+    "label": "Unusual range · Top 5%",
+    "close": "$198.85",
+    "change": "↑ +15.33%",
+    "range": "14.44%",
+    "rangeDollars": "↑ $28.72",
+    "co": "8 / 8",
+    "chartAria": "AAPL closing price, 2025",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Apr 09, 2025",
+    "summary": "Price move $198.85 close · +15.33% vs previous close. Intraday range: 14.44%. Shared movement 8 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2025-04-09 The core development is President Trump’s 90-day pause on reciprocal tariffs for most countries, paired with a significantly harsher stance toward China (China tariffs raised to 125%, while a base 10% tariff applies to many other countri",
+    "coHeadline": "8/8 flagged · Apr 09, 2025",
+    "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "coDate": "2025-04-09",
+    "scrollY": 0
+  },
+  "chartClick": {
+    "view": "explorer",
+    "company": "AAPL",
+    "year": "2025",
+    "picker": "",
+    "pickerDisabled": false,
+    "pickerOptions": 15,
+    "caption": "15 flagged days available. Current chart day is not flagged.",
+    "prev": false,
+    "widest": false,
+    "next": true,
+    "title": "Apple · AAPL",
+    "date": "Oct 21, 2025",
+    "label": "Below flag threshold",
+    "close": "$262.77",
+    "change": "↑ +0.20%",
+    "range": "1.32%",
+    "rangeDollars": "↑ $3.46",
+    "co": "0 / 8",
+    "chartAria": "AAPL closing price, 2025",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Oct 21, 2025",
+    "summary": "Price move $262.77 close · +0.20% vs previous close. Intraday range: 1.32%. Shared movement 0 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2025-10-21 One Yahoo article noted that Wedbush viewed Apple as poised for a Q4 revenue beat, reinforcing the view that the iPhone cycle remained a meaningful earnings driver. Latest filing: 10-Q · 2025-08-01 · 81 days old. Dataset excerpts require v",
+    "coHeadline": "0/8 flagged · Oct 21, 2025",
+    "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "coDate": "2025-10-21",
+    "scrollY": 152,
+    "pickerText": "Choose a flagged day"
+  },
+  "views": {
+    "candles": {
+      "rects": 250,
+      "band": false,
+      "yTitle": "Unadjusted price (USD)",
+      "legend": "━ Close"
+    },
+    "range": {
+      "rects": 0,
+      "band": false,
+      "yTitle": "Daily range (%)",
+      "legend": "━ Range %"
+    },
+    "band": {
+      "rects": 0,
+      "band": true,
+      "yTitle": "Unadjusted price (USD)",
+      "legend": "━ Close"
+    },
+    "nearbyDots": 21
+  },
+  "firstDate": {
+    "view": "explorer",
+    "company": "AAPL",
+    "year": "full",
+    "picker": "",
+    "pickerDisabled": false,
+    "pickerOptions": 17,
+    "caption": "17 flagged days available. Current chart day is not flagged.",
+    "prev": true,
+    "widest": false,
+    "next": false,
+    "title": "Apple · AAPL",
+    "date": "Dec 03, 2024",
+    "label": "Below flag threshold",
+    "close": "$242.65",
+    "change": "↑ +1.28%",
+    "range": "1.59%",
+    "rangeDollars": "↑ $3.86",
+    "co": "0 / 8",
+    "chartAria": "AAPL closing price, All years",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Dec 03, 2024",
+    "summary": "Price move $242.65 close · +1.28% vs previous close. Intraday range: 1.59%. Shared movement 0 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2024-12-03 There are no detailed discussions of events such as product launches, strategic moves, or regulatory developments in the article. Latest filing: 10-K · 2024-11-01 · 32 days old. Dataset excerpts require verification. Shared flags do not es",
+    "coHeadline": "0/8 flagged · Dec 03, 2024",
+    "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "coDate": "2024-12-03",
+    "scrollY": 152,
+    "news": "Selected day + prior seven calendar days. AI-written dataset summaries; verify original reporting.\n\nNews summary date\nDec 03, 2024\nDec 02, 2024\nDec 01, 2024\n\nSelected trading day\n\nRegulation\n01\n\nThere are no detailed discussions of events such as product launches, strategic moves, or regulatory deve"
+  },
+  "lastDate": {
+    "view": "explorer",
+    "company": "AAPL",
+    "year": "full",
+    "picker": "",
+    "pickerDisabled": false,
+    "pickerOptions": 17,
+    "caption": "17 flagged days available. Current chart day is not flagged.",
+    "prev": false,
+    "widest": false,
+    "next": true,
+    "title": "Apple · AAPL",
+    "date": "Mar 30, 2026",
+    "label": "Below flag threshold",
+    "close": "$246.63",
+    "change": "↓ -0.87%",
+    "range": "2.17%",
+    "rangeDollars": "↑ $5.36",
+    "co": "0 / 8",
+    "chartAria": "AAPL closing price, All years",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Mar 30, 2026",
+    "summary": "Price move $246.63 close · -0.87% vs previous close. Intraday range: 2.17%. Shared movement 0 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2026-03-30 China demand and regulatory/regional dynamics - Chinese demand for iPhone remains a positive thread even as the broader market softness is reported in China; regulatory concerns and the timing of product rollouts in China are noted. Latest",
+    "coHeadline": "0/8 flagged · Mar 30, 2026",
+    "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "coDate": "2026-03-30",
+    "scrollY": 152
+  },
+  "tsla": {
+    "view": "explorer",
+    "company": "TSLA",
+    "year": "2024",
+    "picker": "2024-12-18",
+    "pickerDisabled": false,
+    "pickerOptions": 2,
+    "caption": "Flagged day 1 of 2 · Top 5%",
+    "prev": true,
+    "widest": false,
+    "next": false,
+    "title": "Tesla · TSLA",
+    "date": "Dec 18, 2024",
+    "label": "Unusual range · Top 5%",
+    "close": "$440.13",
+    "change": "↓ -8.28%",
+    "range": "13.98%",
+    "rangeDollars": "↑ $61.53",
+    "co": "5 / 8",
+    "chartAria": "TSLA closing price, 2024",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Dec 18, 2024",
+    "summary": "Price move $440.13 close · -8.28% vs previous close. Intraday range: 13.98%. Shared movement 5 of 8 companies flagged. TSLA's Top 5% range cutoff is 8.30%. News context · 2024-12-18 While these pieces frame Tesla’s potential in optimistic terms, they also sit within a broader market conversation about valuation and leadership concentration. - Market-wide pieces also reflect Tesla’s prominence within risk-on literatur",
+    "coHeadline": "5/8 flagged · Dec 18, 2024",
+    "coCaption": "Top 5% · Daily range vs company cutoff · TSLA outlined",
+    "coDate": "2024-12-18",
+    "scrollY": 152
+  },
+  "filing": "10-Q · Oct 23, 2024\n\nFiled 56 calendar days before this trading day. Background context; same-day release times are unknown.\n\nPerformance & financial position\n01\n\nGross margin for total automotive increased from 18.7% to 20.1% in the three months ended September 30, 2024 as compared to the three months ended September 30, 2023 primarily due to lower average combined cost per unit of our vehicles, an increase in FSD revenue and an increase in regulatory credits revenue, partially offset by lower average selling price on our vehicles, as discussed above.\nSource's wording, not a conclusion of this dashboard\n\nRisks management reported\n01\n\nOur operations and financial results are subject to various risks and uncertainties, including the factors discussed in Part I, Item 1A, Risk Factors in our Annual Report on Form 10-K for the year ended December 31, 2023, which could adversely affect our bu",
+  "filingExpanders": [
+    "Read full MD&A and risk excerpts",
+    "Annual risk context · Jan 26, 2024",
+    "Read full annual risk excerpt"
+  ],
+  "newsSecond": "Selected day + prior seven calendar days. AI-written dataset summaries; verify original reporting.\n\nNews summary date\nDec 18, 2024\nDec 17, 2024\nDec 16, 2024\nDec 15, 2024\nDec 14, 2024\nDec 13, 2024\nDec 12, 2024\nDec 11, 2024\n\nEarlier news in the selected window\n\nRegulationDemand\n01\n\nSeveral pieces also touch on the broader market mood surrounding tech and growth stocks, including references to other ",
+  "defaultAgain": {
+    "view": "explorer",
+    "company": "AAPL",
+    "year": "2025",
+    "picker": "2025-04-09",
+    "pickerDisabled": false,
+    "pickerOptions": 15,
+    "caption": "Flagged day 8 of 15 · Top 5%",
+    "prev": false,
+    "widest": false,
+    "next": false,
+    "title": "Apple · AAPL",
+    "date": "Apr 09, 2025",
+    "label": "Unusual range · Top 5%",
+    "close": "$198.85",
+    "change": "↑ +15.33%",
+    "range": "14.44%",
+    "rangeDollars": "↑ $28.72",
+    "co": "8 / 8",
+    "chartAria": "AAPL closing price, 2025",
+    "yTitle": "Unadjusted price (USD)",
+    "context": "Selected-day context · Apr 09, 2025",
+    "summary": "Price move $198.85 close · +15.33% vs previous close. Intraday range: 14.44%. Shared movement 8 of 8 companies flagged. AAPL's Top 5% range cutoff is 4.33%. News context · 2025-04-09 The core development is President Trump’s 90-day pause on reciprocal tariffs for most countries, paired with a significantly harsher stance toward China (China tariffs raised to 125%, while a base 10% tariff applies to many other countri",
+    "coHeadline": "8/8 flagged · Apr 09, 2025",
+    "coCaption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "coDate": "2025-04-09",
+    "scrollY": 762
+  },
+  "sourceRecords": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "compare": {
+    "chips": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "TSLA"
+    ],
+    "lines": 4,
+    "legend": "AAPL\nMSFT\nNVDA\nTSLA",
+    "yTitle": "First available close = 100",
+    "coDate": "2025-04-09",
+    "headline": "8/8 flagged · Apr 09, 2025",
+    "caption": "Top 5% · Daily range vs company cutoff · AAPL outlined",
+    "bars": [
+      "AAPL: range 14.44%; cutoff 4.33%; Flagged",
+      "ADBE: range 8.86%; cutoff 4.88%; Flagged",
+      "AMZN: range 11.89%; cutoff 4.55%; Flagged",
+      "GOOGL: range 9.85%; cutoff 4.45%; Flagged",
+      "META: range 14.64%; cutoff 4.72%; Flagged",
+      "MSFT: range 10.28%; cutoff 3.46%; Flagged",
+      "NVDA: range 15.37%; cutoff 6.71%; Flagged",
+      "TSLA: range 18.67%; cutoff 8.30%; Flagged"
+    ],
+    "summary": [
+      "AAPL | $271.86 | +11.99% | 15 | 14.44%",
+      "ADBE | $349.99 | -20.64% | 10 | 8.86%",
+      "AMZN | $230.82 | +4.81% | 12 | 12.57%",
+      "GOOGL | $313.00 | +65.88% | 13 | 11.34%",
+      "META | $660.09 | +10.50% | 13 | 14.64%",
+      "MSFT | $483.62 | +16.39% | 10 | 10.28%",
+      "NVDA | $186.50 | +34.88% | 17 | 15.50%",
+      "TSLA | $449.72 | +18.57% | 15 | 18.67%"
+    ],
+    "summaryCaption": "All eight companies · 2025 · Top 5% · Period overview",
+    "heatCells": 96,
+    "heatSample": [
+      "AAPL · 2025-01 — Within-month price change: -3.22%",
+      "AAPL · 2025-02 — Within-month price change: +6.18%",
+      "AAPL · 2025-03 — Within-month price change: -6.68%",
+      "AAPL · 2025-04 — Within-month price change: -4.79%"
+    ]
+  },
+  "compareSidebar": {
+    "chartModeChangesCompare": false,
+    "focusChangesCompare": false,
+    "companyNVDA": {
+      "chips": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "TSLA"
+      ],
+      "caption": "Top 5% · Daily range vs company cutoff · NVDA outlined",
+      "coDate": "2025-04-07",
+      "outlined": "NVDA"
+    }
+  },
+  "compareEmpty": "Choose at least one company to compare.",
+  "compareAfterAdd": [
+    "GOOGL"
+  ],
+  "coTable": "Stock\tRange\tCutoff\tFlag\nAAPL\t14.44%\t4.33%\tYes\nADBE\t8.86%\t4.88%\tYes\nAMZN\t11.89%\t4.55%\tYes\nGOOGL\t9.85%\t4.45%\tYes\nMETA\t14.64%\t4.72%\tYes\nMSFT\t10.28%\t3.46%\tYes\nNVDA\t15.37%\t6.71%\tYes\nTSLA\t18.67%\t8.30%\tYes",
+  "coAug1": {
+    "headline": "1/8 flagged · Aug 01, 2025",
+    "table": "Stock\tRange\tCutoff\tFlag\nAAPL\t5.97%\t4.33%\tYes\nADBE\t2.54%\t4.88%\tNo\nAMZN\t3.56%\t4.55%\tNo\nGOOGL\t1.59%\t4.45%\tNo\nMETA\t2.76%\t4.72%\tNo\nMSFT\t2.85%\t3.46%\tNo\nNVDA\t3.25%\t6.71%\tNo\nTSLA\t3.80%\t8.30%\tNo"
+  },
+  "compare2024": {
+    "heatCols": 1,
+    "headline": "0/8 flagged · Dec 02, 2024"
+  },
+  "compareFull": {
+    "heatCols": 16,
+    "summaryCaption": "All eight companies · All years · Top 5% · Period overview"
+  },
+  "about": "About the data & how to use this dashboard\n\nHow to explore\n\nChoose a company, year, and flagged day in the left panel. Use Previous, Widest, and Next to navigate flagged days, or click a chart point. Read its news and SEC filing below. The short summary and news/SEC sources sit side by side beneath the graph. Compare companies includes the period summary for all eight stocks.\n\nData & methodology\n\nRange = (high − low) ÷ close × 100. A day is flagged when its range is at or above the 95th percentile of the company's full history (Dec 2024–Mar 2026), before year filtering, so flags are a look back, not a real-time signal. Close changes use the previous available trading day's adjusted close, including a prior year. Prices shown are unadjusted OHLC. News is AI-written and may contain errors. Takeaways select source sentences automatically; sentences with causal wording are labelled as the source's wording. Filings match on or before the selected day; same-day release times are unknown. Related events and co-flags do not establish causation. Coverage boundaries may be partial: news data starts on 2024-12-01. No live market feed is connected.\n\nDataset · CC BY 4.0 · Cleaned source",
+  "links": [
+    "Dataset table -> https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/prices.parquet",
+    "Dataset table -> https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/news.parquet",
+    "Dataset table -> https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/filings.parquet",
+    "Dataset · CC BY 4.0 -> https://huggingface.co/datasets/TheFinAI/Herculean",
+    "Cleaned source -> https://github.com/04Shreya13/Stock_Movement_Context_Dashboard"
+  ],
+  "downloads": {
+    "coflagging-2025-04-09.csv": "Company,Ticker,Daily range %,Flag threshold %,Status,Close,Close change %\r\nApple,AAPL,14.4430,4.3258,Flagged,198.85,15.3288\r\nAdobe,ADBE,8.8553,4.8821,Flagged,364.64,7.2471\r\nAmazon,AMZN,11.8891,4.5484,Flagged,191.10,11.9770\r\nAlphabet,GOOGL,9.8545,4.4472,Flagged,158.71,9.6821\r\nMeta,META,14.6440,4.7243,Flagged,585.77,14.7556\r\nMicrosoft,MSFT,10.2768,3.4588,Flagged,390.49,10.1337\r\nNvidia,NVDA,15.3678,6.7135,Flagged,114.33,18.7227\r\nTesla,TSLA,18.6664,8.3002,Flagged,272.20,22.6900",
+    "company-summary.csv": "Company,Ticker,Last close,Change over period %,Flagged days,Largest daily range %,Trading days\r\nApple,AAPL,271.86,11.9908,15,14.4430,250\r\nAdobe,ADBE,349.99,-20.6372,10,8.8553,250\r\nAmazon,AMZN,230.82,4.8134,12,12.5699,250\r\nAlphabet,GOOGL,313.00,65.8797,13,11.3357,250\r\nMeta,META,660.09,10.5019,13,14.6440,250\r\nMicrosoft,MSFT,483.62,16.3906,10,10.2768,250\r\nNvidia,NVDA,186.50,34.8789,17,15.4957,250\r\nTesla,TSLA,449.72,18.5720,15,18.6664,250",
+    "stock-context-brief-AAPL-2025-04-09.md": "# Stock Movement Analyst — AAPL · 2025-04-09\n\nCalculated facts and selected excerpts from the historical dataset. Research leads are unverified; no causal conclusions are established. Prepared for human follow-up, not trading decisions.\n\n## What moved\n\n- Close: $198.85; high: $200.61; low: $171.89. [P1]\n\n- Daily range: 14.44% ($28.72 between high and low). Change vs previous close: +15.33% (adjusted close). [P1] [P0]\n\n- Top 5% cutoff: 4.33%. Selected day meets the threshold. Percentiles use the company's full available history before year filtering, so this is a retrospective screen. [H1]\n\n- 8/8 companies flagged that day: AAPL, ADBE, AMZN, GOOGL, META, MSFT, NVDA, TSLA. [C1]\n\n## What was reported — source excerpts\n\n- News summary dated 2025-04-09 [N1]:\n\n> The core development is President Trump’s 90-day pause on reciprocal tariffs for most countries, paired with a significantly harsher stance toward China (China tariffs raised to 125%, while a base 10% tariff applies to many other countries during the negotiation window).\n\n- News summary dated 2025-04-08 [N2]:\n\n> What happened and how it unfolded - Valuation and investor reaction: Apple ceded its position as the world’s most valuable public company in the wake of tariff-related pain, and its stock price deteriorated meaningfully—down about 5% on a particular day and down roughly 23% from thetariff-announcement period.\n\n## What management disclosed — background excerpts\n\n10-Q dated 2025-01-31 (68 calendar days before the selection). [F1]\n\nPerformance & financial position:\n\n> Americas net sales increased during the first quarter of 2025 compared to the same quarter in 2024 due primarily to higher net sales of Services and iPhone. *(Source's wording, not a conclusion of this dashboard.)*\n\nRisks management reported:\n\n> The Company is subject to complex and changing laws and regulations worldwide, which exposes the Company to potential liabilities, increased costs and other adverse effects on the Company’s business.\n\n## Research leads — unverified\n\n### Trade & tariffs\n\nWas there a new trade-policy announcement before the price move, and how does it relate to the company's disclosed exposure? [N1] [F1]\n\nNews evidence:\n\n> The core development is President Trump’s 90-day pause on reciprocal tariffs for most countries, paired with a significantly harsher stance toward China (China tariffs raised to 125%, while a base 10% tariff applies to many other countries during the negotiation window).\n\nRelated filing evidence:\n\n> For example, the Company is subject to changing regulations relating to the export and import of its products.\n\n### Supply chain & demand\n\nDid fresh supply or demand information change the outlook compared with what management had already disclosed? [N1] [F1]\n\nNews evidence:\n\n> Other major names (Nike cited as a beneficiary of tariff-related reprieve) are used to illustrate the ripple effects across supply chains and consumer goods firms.\n\nRelated filing evidence:\n\n> The Company’s contractual cash requirements have not changed materially since the 2024 Form 10-K, except for commercial paper, manufacturing purchase obligations and the State Aid Decision tax payable.\n\n## What to verify next\n\n- Verify the original reporting, event date and publication time; the dataset summary date is not a publication time.\n\n- 8 of 8 stocks were flagged that day. Check index, sector and macro news before linking the move to this company.\n\n- Treat the 68-day-old filing as background exposure, and check for a new announcement nearer the move.\n\n## Sources & limits\n\nLinks point to the dataset tables, not to original news articles or complete SEC documents. Each reference gives the date, row ID and fields. The brief shows at most two of the available daily news summaries. AI-written summaries may contain errors; news dates are aggregation dates; filing times are unknown; there is no market index. No external verification was performed.\n\n- **P1** · Selected price · 2025-04-09 · row 88 · open, high, low, close · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/prices.parquet)\n\n- **H1** · Company price history used for the percentile threshold · 2024-12-02 to 2026-03-31 · row all 332 available rows for AAPL · high, low, close; daily ranges · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/prices.parquet)\n\n- **P0** · Previous available close · 2025-04-08 · row 87 · adjusted close · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/prices.parquet)\n\n- **C1** · Same-day peer prices · 2025-04-09 · row 88, 420, 752, 1084, 1416, 1748, 2080, 2412 · same-day ranges and flags · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/prices.parquet)\n\n- **N1** · AI-written news summary · 2025-04-09 · row 130 · highlights · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/news.parquet)\n\n- **N2** · AI-written news summary · 2025-04-08 · row 129 · highlights · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/news.parquet)\n\n- **F1** · 10-Q filing · 2025-01-31 · row 5 · mda_content, risk_content · [dataset table](https://github.com/04Shreya13/Stock_Movement_Context_Dashboard/blob/main/data/cleaned/filings.parquet)\n\nData: TheFinAI / Herculean (CC BY 4.0), via the team's cleaned tables. Historical research only; not a prediction or investment recommendation.\n"
+  },
+  "labels": {
+    "metricLabels": [
+      "Closing price ?",
+      "Daily range ?",
+      "Flagged ?"
+    ],
+    "legend": "━ Close\n● Flagged\n● Selected",
+    "yTitle": "Unadjusted price (USD)",
+    "xTicks": [
+      "200",
+      "Jan 25",
+      "Apr 25",
+      "Jul 25",
+      "Oct 25",
+      "Dec 25"
+    ],
+    "helpTitles": [
+      "Applies to Company explorer. Select multiple stocks inside Compare companies.",
+      "Each company's largest normalized daily ranges, measured over its full available history.",
+      "Only days meeting this company's selected threshold, in date order. The percentage is (high − low) ÷ close.",
+      "Go to the previous flagged day.",
+      "Jump to the flagged day with the widest normalized range.",
+      "Go to the next flagged day.",
+      "Selected-day close. The percentage change compares it with the previous available trading-day close.",
+      "Intraday high minus low, divided by close. The dollar figure is high minus low.",
+      "Companies meeting their own selected range threshold on this day.",
+      "Click a point for its news and filings. Shading shows the daily high–low range.",
+      "AAPL: range 14.44%; cutoff 4.33%; Flagged",
+      "ADBE: range 8.86%; cutoff 4.88%; Flagged"
+    ]
+  },
+  "wording": {
+    "dashboardWordingHits": [
+      "ges use adjusted closes. SEC content is excerpted. No price predictions or investment recommendations. About the data & "
+    ],
+    "newsExcerpts": 7770,
+    "newsExcerptsWithCausalWords": 285,
+    "unlabelled": [],
+    "unlabelledCount": 0
+  },
+  "sizes": {
+    "390": {
+      "pageWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "cutText": [],
+      "companyTop": 77,
+      "chartTop": 797,
+      "contextTop": 1252,
+      "pageHeight": 3264
+    },
+    "1400": {
+      "pageWidth": 1400,
+      "innerWidth": 1400,
+      "overflow": false,
+      "cutText": [],
+      "companyTop": 153,
+      "chartTop": 367,
+      "contextTop": 878,
+      "pageHeight": 1958
+    }
+  },
+  "consoleProblems": [],
+  "finished": "2026-12-04T03:42:50.202Z"
+}
