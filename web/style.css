@@ -199,3 +199,27 @@ main { margin-left: 300px; padding: 64px 80px 40px; max-width: 1550px; }
   .chart-legend { gap: 12px; font-size: 9px; }
   .heatmap { min-width: 640px; }
 }
+
+/* ---------- Fixes after QA Run 2 ---------- */
+.st-caption.warn { color: #8b5b2d; }
+.rail-field select:disabled { opacity: .5; cursor: not-allowed; }
+.st-select-wide.st-field { font-size: 14px; }
+/* R2-F7: heatmap colour legend */
+.heat-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #7c8a88; margin: 8px 0 0; }
+.heat-legend .swatch { display: inline-block; width: 14px; height: 12px; border-radius: 2px; margin-left: 8px; }
+.heat-legend .fall { background: rgb(191, 112, 121); }
+.heat-legend .flat { background: rgb(245, 246, 238); border: 1px solid #e0e3dc; }
+.heat-legend .rise { background: rgb(34, 140, 117); }
+/* R2-F1: on phones, a compact two-column sidebar so the chart starts on the first screen */
+@media (max-width: 850px) {
+  aside { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; padding: 14px 16px 4px; }
+  aside .rail-pair { display: contents; }
+  aside .rail-brand, aside .rail-wide, aside .rail-buttons, aside #flagCaption { grid-column: 1 / -1; }
+  aside .rail-brand { margin-bottom: 8px; }
+  aside .rail-field { margin-bottom: 8px; }
+  aside .rail-field select, aside .fixed-value { height: 36px; }
+  /* "Top 5%" is fixed and repeated in the flagged-day caption, so it is hidden here */
+  aside .rail-threshold, aside .rail-history { display: none; }
+  aside .rail-caption { margin: 6px 0 8px; }
+  main { padding-top: 12px; }
+}

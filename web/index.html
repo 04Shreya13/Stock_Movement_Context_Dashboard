@@ -32,14 +32,14 @@
         <option value="2024">2024</option>
       </select>
     </label>
-    <div class="rail-field" title="Each company's largest normalized daily ranges, measured over its full available history.">
+    <div class="rail-field rail-threshold" title="Each company's largest normalized daily ranges, measured over its full available history.">
       <span>Flag unusual ranges <i class="help">?</i></span>
       <!-- Fixed: the team kept one rule, the 95th percentile (17 flagged days per company) -->
       <div class="fixed-value" id="threshold">Top 5%</div>
     </div>
   </div>
 
-  <label class="rail-field" title="Only days meeting this company's selected threshold, in date order. The percentage is (high − low) ÷ close.">
+  <label class="rail-field rail-wide" title="Only days meeting this company's selected threshold, in date order. The percentage is (high − low) ÷ close.">
     <span>Flagged day <i class="help">?</i></span>
     <select id="flaggedPicker"></select>
   </label>
@@ -68,7 +68,9 @@
       </select>
     </label>
   </div>
-  <p class="rail-caption">Historical · Dec 2024–Mar 2026</p>
+  <!-- QA R2-F2: shown on the Compare tab, where these two controls do nothing -->
+  <p id="explorerOnlyNote" class="rail-caption rail-wide" hidden>Chart view and Focus apply to the Company explorer tab.</p>
+  <p class="rail-caption rail-history">Historical · Dec 2024–Mar 2026</p>
 </aside>
 
 <main>
@@ -139,8 +141,8 @@
     </div>
     <div id="compareChart" class="chart-box"></div>
 
-    <label class="st-select-wide">
-      <span class="visually-hidden">Co-flagging date</span>
+    <!-- QA R2-F3: the label is visible, so the dropdown says what it changes -->
+    <label class="st-select-wide st-field">Co-flagging date
       <select id="coflagDate"></select>
     </label>
 
@@ -170,6 +172,8 @@
 
     <h3 class="st-subheader">Monthly price changes</h3>
     <div id="heatmap"></div>
+    <!-- QA R2-F7: what the colours mean -->
+    <p class="heat-legend"><span class="swatch fall"></span>Fall <span class="swatch flat"></span>About 0% <span class="swatch rise"></span>Rise · darker = larger change; each cell shows its value</p>
     <p class="st-caption">Each cell compares the first and last available trading-day adjusted close within that month. It excludes the move from the previous month's last close; partial months use available records only.</p>
   </section>
 

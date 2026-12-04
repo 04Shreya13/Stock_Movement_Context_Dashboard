@@ -174,7 +174,9 @@ function renderSidebar() {
   } else if (dates.length > 0) {
     byId('flagCaption').textContent = dates.length + ' flagged days available. Current chart day is not flagged.';
   } else {
-    byId('flagCaption').textContent = '';
+    // QA R2-F8: say why the flagged-day controls are disabled
+    byId('flagCaption').textContent = 'No flagged days for ' + state.stock + ' in ' + periodLabel() + ' · ' + THRESHOLD +
+      '. Click the chart to inspect any day.';
   }
   byId('chartMode').value = state.chartMode;
   byId('focus').value = state.focus;
@@ -202,7 +204,8 @@ function renderMetrics(day) {
     change.className = 'delta ' + (day.close_change >= 0 ? 'up' : 'down');
   }
   byId('rangeMetric').textContent = percent(day.daily_range_pct);
-  byId('rangeDollarMetric').textContent = '↑ ' + money(day.range_dollars);
+  // QA R2-F6: no arrow, because a high-low range has no direction
+  byId('rangeDollarMetric').textContent = money(day.range_dollars);
   byId('coMetric').textContent = day.co_flag_count + ' / 8';
 }
 
@@ -358,6 +361,10 @@ function downloadBrief() {
 
 function renderNews(day) {
   let html = '<p class="st-caption">Selected day + prior seven calendar days. AI-written dataset summaries; verify original reporting.</p>';
+  // QA R2-F4: near the start of the data, the 8-day window is cut short
+  if (day.news_window_partial) {
+    html += '<p class="st-caption warn">News data starts on 2024-12-01, so this window is only partly covered.</p>';
+  }
   if (day.news_ids.length === 0) {
     byId('newsPanel').innerHTML = html + '<div class="st-info">No news records in this window.</div>';
     return;
@@ -634,6 +641,11 @@ function showView(name) {
     tab.classList.toggle('active', tab.dataset.view === name);
     tab.setAttribute('aria-selected', tab.dataset.view === name);
   });
+  // QA R2-F2: Chart view and Focus only change the explorer chart, so they are
+  // switched off (with a note) while the Compare tab is open
+  byId('chartMode').disabled = name !== 'explorer';
+  byId('focus').disabled = name !== 'explorer';
+  byId('explorerOnlyNote').hidden = name === 'explorer';
   // Charts measure their width, so they are drawn only once visible
   if (name === 'explorer') drawDetailChart();
   if (name === 'compare') drawCompareChart();

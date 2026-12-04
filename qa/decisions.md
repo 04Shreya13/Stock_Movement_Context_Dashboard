@@ -105,3 +105,23 @@ same problems.
 | Notice band, methodology dialog | Removed; her footer caption and About expander instead | Haley's design | Faithful copy |
 | Candlesticks, monthly heatmap, compact company summary, her separate Range % view | **Built** (were "deferred for time" in section D) | Haley's design | Faithful copy includes every part of her app |
 | `monthly_changes` and the open price added to `analysis.py` / `data.js`, with tests | New | Haley's design, rebuilt in our backend | Her heatmap and candles computed in her `app.py`; here they come from the tested backend |
+
+## F. Run 2 findings (`qa/run2_after.md`, Haley's dashboard on the live site)
+
+Rule for this round: fix a finding if it can be done without changing Haley's overall design; otherwise give the reason.
+
+| ID | Finding (short) | Agent's proposed fix | What we did | Status | Reason |
+|---|---|---|---|---|---|
+| R2-F1 | Phone: the sidebar fills the first screen; after changing Company only 47 px of the chart shows (Phase 3 issue on phones) | Make the sidebar collapsible like Streamlit's (a "Controls" toggle), **or** compact it | Compacted it instead of collapsing: on phones the sidebar becomes a two-column grid (Company and Year side by side, Chart view and Focus side by side) and the fixed "Top 5%" box is hidden there because the caption already says it. Chart now starts at 622 px with 222 px on the first screen | **change** | A collapsed sidebar hides the controls, so a user changing the company again could not see control and chart together, which is the Phase 3 problem in another form. Compacting keeps both on the first screen and keeps Haley's sidebar |
+| R2-F2 | Compare tab: Chart view and Focus stay active but change nothing there | Disable them on Compare and say they apply to the explorer | Done: both are switched off on the Compare tab with the note "Chart view and Focus apply to the Company explorer tab." | accept | Same layout; the controls now say what they apply to |
+| R2-F3 | Co-flagging date dropdown has no visible label | Show the label "Co-flagging date" | Done | accept | One visible word; Haley's app had the same label, only hidden |
+| R2-F4 | First date: short news window not explained (Run 1 F4 again) | Add a note when the window starts before 2024-12-01 | Done, using the backend's `news_window_is_partial` | accept | A missing limit, found in both runs |
+| R2-F5 | 41 excerpts use causal phrases the label misses ("in the wake of", "spurred by", "weighed on"…) | Add those phrases to the label's list; leave "amid" out | Done exactly as proposed. 372 of 7,770 news excerpts now carry the label; 0 clearly causal ones are unlabelled | accept | "Context, not causation" is the project's core rule |
+| R2-F6 | "↑ $28.72" arrow on the dollar range | Drop the arrow | Done | accept | A range has no direction; the arrow could be read as a rise |
+| R2-F7 | Monthly heatmap has no colour legend | Add a small legend | Done: "Fall · About 0% · Rise · darker = larger change" | accept | Haley's Plotly heatmap had a colour bar; this restores it |
+| R2-F8 | No-flags year: controls greyed out with no reason | Caption explaining it | Done: "No flagged days for NVDA in 2026 · Top 5%. Click the chart to inspect any day." | accept | Explains an empty state in place |
+| P1 | "Flagged · 8 / 8" meaning only in the ? help | Rename to "Companies flagged" | Not changed | **reject** | Haley's label, and the meaning is shown twice already: the ? help on the tile and "8 of 8 companies flagged" in the short summary just below. Renaming changes her wording for little gain |
+| P2 | "↑ +15.33%" pill doesn't say "vs previous close" | Add "vs prev. close" to the pill | Not changed | **reject** | Same reasoning: the ? help and the short summary ("+15.33% vs previous close") both say it; the pill is Haley's `st.metric` delta |
+| P3 | On Compare, Company changes only the outline and co-flagging date | None needed | No change | accept (no change) | The ? help already says Company applies to the explorer and the compare chart has its own picker |
+| P4 | Points 2.5 px apart on All years | None needed | No change | accept (no change) | Focus → Nearby days solves it |
+| Not tested | Safari not run (Safari's "Allow remote automation" is off) | — | Recorded in the report; the Mac owner can enable it in Safari Settings → Developer | open | Only the owner can change that setting; installing Playwright WebKit needs approval |

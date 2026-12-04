@@ -77,15 +77,21 @@ Haley's layout, as static HTML:
 Opening view: AAPL, 2025, Apr 09, 2025 (range 14.44%, 8 / 8 flagged, flagged day 8 of
 15). A year with no flags for the stock (AAPL, ADBE, NVDA in 2024; NVDA, TSLA in 2026)
 opens on its first trading day, labelled "Below flag threshold"; the flagged-day
-picker reads "No flagged days in this period" and Previous, Widest and Next are
-disabled.
+picker reads "No flagged days in this period", Previous, Widest and Next are disabled,
+and the caption says "No flagged days for NVDA in 2026 · Top 5%. Click the chart to
+inspect any day."
+
+After QA Run 2: on the Compare tab, Chart view and Focus are disabled with the note
+"Chart view and Focus apply to the Company explorer tab." On phones (≤ 850 px) the
+sidebar sits above the page as a compact two-column grid, so the chart starts on the
+first screen.
 
 ## 4. Company explorer tab
 **Heading:** "Company · TICKER", and on the right the selected date ("Apr 09, 2025")
 with a pill "Unusual range · Top 5%" or "Below flag threshold".
 
 **Metrics and chart, in one card:** Closing price with a coloured change pill vs the
-previous close (`daily_moves`); Daily range with high − low in dollars; Flagged
+previous close (`daily_moves`); Daily range with high − low in dollars (no arrow); Flagged
 "X / 8". Legend "━ Close ● Flagged ● Selected". Chart: date on x; y titled
 "Unadjusted price (USD)" (close line with a marker each day and a shaded daily high–low
 band; or candles from open, high, low, close) or "Daily range (%)". Flagged days are
@@ -117,7 +123,8 @@ from `web/data.js`; the brief computes nothing.
 ## 5. News and filing context
 **Company news:** caption "Selected day + prior seven calendar days. AI-written dataset
 summaries; verify original reporting." The stock's summaries dated D−7 to D
-(`news_context`). A "News summary date" selector (newest first) shows one summary:
+(`news_context`). If the window starts before the news data (`news_window_is_partial`):
+"News data starts on 2024-12-01, so this window is only partly covered." A "News summary date" selector (newest first) shows one summary:
 "Selected trading day" or "Earlier news in the selected window", topic tags, two
 numbered excerpts, and "Read full dataset text". None: "No news records in this window."
 
@@ -133,14 +140,15 @@ full text). None: "No filing on or before this day is available."
 (`web/summaries.js`): 12–65 words, scored by business keywords, skipping boilerplate
 and near-duplicates. A sentence with causal wording ("due to", "due primarily to",
 "driven by", "in response to", "led to" …) is labelled "Source's wording, not a
-conclusion of this dashboard"; it is kept, not hidden. Stored text is shown escaped.
+conclusion of this dashboard"; it is kept, not hidden. The list also covers "in the wake of", "spurred
+by", "weighed on" and similar (QA Run 2); "amid" is not included. Stored text is shown escaped.
 
 ## 6. Compare companies tab
 - **Compare price performance**: "Companies to compare" chips (default AAPL, MSFT, NVDA,
   TSLA; remove with ×, add from a list), and their prices indexed to 100 at the year's
   first adjusted close (`indexed_prices`), y titled "First available close = 100", with
   a dotted line at 100. With none chosen: "Choose at least one company to compare."
-- **Co-flagging date** selector: follows the explorer's selected day; any trading date in
+- **Co-flagging date** selector (labelled): follows the explorer's selected day; any trading date in
   the year.
 - **Co-flagging** card: "X/8 flagged · date", "Top 5% · Daily range vs company cutoff ·
   TICKER outlined"; tabs Co-flagging chart (one bar per stock with its cutoff tick) and
@@ -150,7 +158,7 @@ conclusion of this dashboard"; it is kept, not hidden. Stored text is shown esca
   (`year_summary`); "Export company summary" CSV with company names and trading days.
 - **Monthly price changes**: heatmap of each stock's change from the first to the last
   adjusted close of each month in the year (`monthly_changes`), red for falls and green
-  for rises.
+  for rises, with a colour legend.
 
 ## 7. Metrics
 Backend ratios are decimals; the interface formats them once as percentages with
