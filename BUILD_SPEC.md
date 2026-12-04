@@ -63,7 +63,9 @@ summary under 300 characters); "refers to 10-K" when `risk_refers_to_10k` is tru
 Title: **Stock Context** (page title "Stock Context — Stock Movement Context
 Dashboard"), with the "Context, not causation" notice under it.
 
-The sidebar switches between three views; it never filters data.
+Tabs under the header switch between three views (Company explorer, Compare
+companies, Review shortlist (n)); the sidebar holds only the brand, the dataset
+dates and the methodology link. Neither filters data.
 **Company explorer** (default), top to bottom: (1) the explorer card: a control
 bar captioned "These controls change the chart and the day's context below."
 holding the stock, period and flagged-day selectors; the stock name, coverage and
@@ -150,7 +152,7 @@ inclusive, up to eight; weekends and earlier periods included). A "News summary
 date" selector inside the news tab shows one summary at a time, newest first. Each
 shows its date, whether it is the selected day, "AI-generated news summary", and
 "Limited information" when applicable, then topic tags (keyword matches such as
-"Trade & tariffs"), selected sentences and its full text behind an expander. If the
+"Trade & tariffs"), two numbered excerpts and its full text behind an expander. If the
 window starts before the news data does (`news_window_is_partial`), say "News data
 starts on 2024-12-01, so this 8-day window is only partly covered." If none: "No
 news summaries are available for this company in the selected date window."
@@ -158,15 +160,20 @@ news summaries are available for this company in the selected date window."
 **Filing:** the selected stock's latest 10-K or 10-Q with filing date ≤ D (may be
 from an earlier period). Show document type, filing date, and "Filed N calendar
 days before the selected day"; if filed on D, show "Filed on selected date; publication time
-unavailable." instead. MD&A and Risk Factors each show selected sentences, with an
-expander for the full text. If the filing is a 10-Q labelled "refers to 10-K", also
-show the latest 10-K's risk text (same display rule), labelled with its filing date. If no filing exists: "No
+unavailable." instead. "Performance & financial position" (MD&A) and "Risks
+management reported" each show one numbered excerpt; one expander holds both full
+texts. If the filing is a 10-Q labelled "refers to 10-K", say so and add a collapsed
+"Annual risk context" expander with the latest 10-K's risk text (two excerpts plus
+the full text), labelled with its filing date. If no filing exists: "No
 eligible 10-K or 10-Q filing is available for this company as of the selected
 date." Filing text is excerpted from the filings, not the complete documents.
 
-**Selected sentences** are complete sentences copied from the stored text by topic
-keywords (`web/summaries.js`), headed "Selected sentences · not a summary". They
-are not ranked by importance and generate no new claims.
+**Numbered excerpts** ("01", "02") are complete sentences copied from the stored
+text by Haley's picker (`web/summaries.js`): sentences of 12–65 words, scored by
+business keywords, skipping boilerplate and near-duplicates. They generate no new
+claims. A sentence with causal wording ("due to", "due primarily to", "driven by",
+"led to", "because of" …) is labelled "Source's wording, not a conclusion of this
+dashboard" (QA F3); it is kept, not hidden.
 
 **Shortlist:** a button saves the selected day in the browser (`localStorage`). The
 shortlist view lists saved days, reopens one, removes one, or exports all as CSV:

@@ -20,7 +20,7 @@ looked wrong and was checked against the page before it went into the report.
 |---|---|---|---|---|---|
 | F1 | Stock dropdown (and summary-table names) change a chart 1,334 px below, out of view. **Phase 3 feedback** | Move the stock control into the stock section, directly above the chart it drives, with a label saying what it applies to | Redesign step (a): every control sits next to the chart it controls and says what it applies to | accept | It is our only Phase 3 feedback item and the agent reproduced exactly what the professor saw |
 | F2 | "Review context ↗" selects the right day but scrolls to the top, ~1,950 px above that day's context | Scroll to the context panel instead of the top | Redesign step (a): opening a saved day scrolls to that day's chart and context | accept | Same kind of problem as F1: a control changing something out of view |
-| F3 | Highlighted news sentences sometimes repeat the source's causal wording ("driven by", "due to"): 294 of 11,172 | Skip or rank last sentences with causal words, **or** tag them "source's wording — not a verified cause" | Decide in Step 4 | pending | Skipping hides real source content; tagging keeps it but adds clutter. Team to choose |
+| F3 | Highlighted news sentences sometimes repeat the source's causal wording ("driven by", "due to"): 294 of 11,172 | Skip or rank last sentences with causal words, **or** tag them "source's wording — not a verified cause" | Keep the sentences and label each one "Source's wording, not a conclusion of this dashboard" (redesign step 1) | **change** | The agent offered two options; we chose to tag, not skip, because hiding source text would hide data the analyst needs to see. We also widened the detection: our first pattern missed "due **primarily** to" in Apple's 10-Q MD&A, found while testing, so qualifier words are now allowed. With Haley's picker, 258 of 7,770 news excerpts shown carry the label |
 | F4 | First date (2024-12-02) shows "2 daily summaries" without saying news data starts 2024-12-01 | Add a note when the news window starts before 2024-12-01 | Add the note in the redesigned news panel | accept | A missing limit; small change |
 | F5 | Filing age says "days" but means calendar days | Say "calendar days" | Redesign step (b): "Filed N calendar days before the selected day" (Haley's wording) | accept | Matches Haley's design and removes the ambiguity with "trading days" |
 | P1 | "Co-flags" column header isn't explained in the table | Rename to "Stocks flagged that day" or add a tooltip | Rename the header in the redesign | accept | Plain words cost nothing; the analyst shouldn't need the dialog to read a column |
@@ -58,3 +58,21 @@ by either. Commits: (a) `613c90e`, (b) `e8a4c27`.
 | R22 | Export shortlist button moved from the page header into the shortlist view | (a) | own choice | Same rule as R1: the export sits next to the list it exports |
 | R23 | Shorter period labels ("Full range", "2024 (Dec only)", "2026 (Jan–Mar)") | (b) | own choice | The long labels were cut off at 1400 px in our own smoke test |
 | R24 | Narrow-screen fix: day context stacks into one column below 1150 px | (a) | own choice | Our own smoke test found the page overflowing to 733 px on a 390-px phone; fixed before committing |
+| R25 | Views switch with tabs under the header ("Company explorer", "Compare companies", "Review shortlist (n)"); the sidebar keeps only the brand, dataset dates and the methodology link | step 1 | Haley's design | Her app uses tabs under the header; controls stay inside their chart cards so F1 stays fixed |
+| R26 | Source Sans font throughout | step 1 | Haley's design | Her Streamlit app's font |
+| R27 | Coloured change pills: green ↑ / red ↓ for the change vs previous close, grey for the dollar range | step 1 | Haley's design | Her `st.metric` deltas |
+| R28 | Old section labels ("01 / PRICE MOVEMENT", "02 / …", "COMPARE ALL EIGHT", "YOUR RESEARCH") removed; headings "Selected-day context · …" and "Compare price performance" | step 1 | Haley's design | Her headings |
+| R29 | Numbered excerpts (01, 02) from Haley's sentence picker: 2 per news summary, 1 each for MD&A and risks, one "Read full MD&A and risk excerpts" expander, annual 10-K risk context collapsed | step 1 | Haley's design | Replaces our labelled "Selected sentences" boxes |
+| R30 | "Source's wording, not a conclusion of this dashboard" label on excerpts with causal wording | step 1 | Run 1 finding (F3) | See F3 above: tag, not skip |
+| R31 | The notice's "About the data" button stays visible on narrow screens | step 1 | own choice | Our own check: below 850 px both methodology links were hidden, leaving phone users no way to read the method |
+
+## D. Deferred for time
+
+Parts of Haley's design not built before the Dec 4 deadline, by team decision (time, not disagreement).
+
+| Item | Haley's design | Status |
+|---|---|---|
+| Monthly price-changes heatmap | Compare tab, below co-flagging | deferred for time |
+| Compact company summary (Ticker, Close, Period Δ, Flags, Max %) with CSV export | Compare tab | deferred for time; the existing full summary table stays |
+| Candlestick chart view | Explorer chart view | deferred for time |
+| Range % as one of Haley's three chart views | Explorer chart view | deferred for time; the existing Close / Daily range % toggle stays |

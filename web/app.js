@@ -215,16 +215,24 @@ function renderHeading() {
 function renderMetrics() {
   const day = selectedDay();
   byId('closeMetric').textContent = day ? money(day.close) : '—';
+  // The change is a coloured pill: green up, red down, grey when there is no previous close
+  const change = byId('changeMetric');
   if (!day) {
-    byId('changeMetric').textContent = '';
+    change.textContent = '';
+    change.className = 'delta';
   } else if (day.close_change === null) {
-    byId('changeMetric').textContent = 'No previous close in the data';
+    change.textContent = 'No previous close in the data';
+    change.className = 'delta neutral';
+  } else if (day.close_change >= 0) {
+    change.textContent = '↑ ' + signedPercent(day.close_change) + ' vs previous close (adjusted)';
+    change.className = 'delta up';
   } else {
-    byId('changeMetric').textContent = signedPercent(day.close_change) + ' vs previous close (adjusted)';
-    byId('changeMetric').className = day.close_change >= 0 ? 'up' : 'down';
+    change.textContent = '↓ ' + signedPercent(day.close_change) + ' vs previous close (adjusted)';
+    change.className = 'delta down';
   }
   byId('rangeMetric').textContent = day ? percent(day.daily_range_pct) : '—';
   byId('rangeDollarMetric').textContent = day ? money(day.range_dollars) + ' between high and low' : '';
+  byId('rangeDollarMetric').className = day ? 'delta neutral' : 'delta';
   byId('coMetric').textContent = day ? day.co_flag_count + ' of 8' : '—';
 }
 
@@ -251,16 +259,31 @@ function drawDetailChart() {
 
 /* ---------- the selected day's context (directly under the chart) ---------- */
 
-function selectedSentences(text, kind) {
-  const points = window.summarizeSource(text, kind);
-  if (points.length === 0) {
-    return '<p class="data-note">No suitable sentence could be selected. Review the full text below.</p>';
+const SOURCE_WORDING = "Source's wording, not a conclusion of this dashboard";
+
+/* Haley's numbered excerpts: up to `count` whole sentences copied from the text.
+   A sentence that uses causal wording gets a label, so a source's "due to"
+   is never read as the dashboard's own conclusion (QA F3). */
+function numberedExcerpts(text, count) {
+  const sentences = window.pickSentences(text, count);
+  if (sentences.length === 0) {
+    return '<p class="data-note">No concise excerpt found. Read the full source text below.</p>';
   }
-  let items = '';
-  points.forEach(function (point) {
-    items += '<li><strong>' + escapeHtml(point.label) + '</strong><span>' + escapeHtml(point.text) + '</span></li>';
+  let html = '';
+  sentences.forEach(function (sentence, index) {
+    const number = String(index + 1).padStart(2, '0');
+    const label = sentence.sourceWording ? '<em class="source-wording">' + SOURCE_WORDING + '</em>' : '';
+    html += '<div class="takeaway"><span>' + number + '</span><p>' + escapeHtml(sentence.text) + label + '</p></div>';
   });
-  return '<div class="quick-summary"><span class="summary-label">SELECTED SENTENCES · NOT A SUMMARY</span><ul>' + items + '</ul></div>';
+  return html;
+}
+
+/* One sentence as plain text, labelled the same way, for the short summary. */
+function firstExcerpt(text) {
+  const sentences = window.pickSentences(text, 1);
+  if (sentences.length === 0) return null;
+  const label = sentences[0].sourceWording ? ' <em class="source-wording">' + SOURCE_WORDING + '</em>' : '';
+  return escapeHtml(sentences[0].text) + label;
 }
 
 function fullText(title, text) {
@@ -304,9 +327,9 @@ function renderShortSummary(day) {
 
   if (day.news_ids.length > 0) {
     const newest = newsById[day.news_ids[0]];
-    const points = window.summarizeSource(newest.highlights, 'news');
+    const excerpt = firstExcerpt(newest.highlights);
     html += '<h4>News context · ' + newest.date + '</h4><p>' +
-      (points.length > 0 ? escapeHtml(points[0].text) : 'No concise sentence available; see Company news.') + '</p>';
+      (excerpt || 'No concise sentence available; see Company news.') + '</p>';
   } else {
     html += '<h4>News context</h4><p>No news summaries in the selected day and the 7 days before it.</p>';
   }
@@ -348,7 +371,7 @@ function renderNews(day) {
   let label = item.date + (item.date === day.date ? ' · SELECTED DAY' : ' · earlier in the window') + ' · AI-generated news summary';
   if (item.highlights_low_info) label += ' · Limited information';
   html += '<article class="news-item"><span class="news-date">' + escapeHtml(label) + '</span>' +
-    topicTags(item.highlights) + selectedSentences(item.highlights, 'news') +
+    topicTags(item.highlights) + numberedExcerpts(item.highlights, 2) +
     fullText('Read full AI summary', item.highlights) + '</article>';
   byId('newsPanel').innerHTML = html;
 }
@@ -363,12 +386,17 @@ function renderFiling(day) {
   let html = '<div class="filing-meta"><h4>' + escapeHtml(filing.document_type) + ' · ' + filing.date + '</h4></div>' +
     '<p class="filing-age">' + filingAgeText(day) + '</p>' +
     '<p class="data-note">Latest filing dated on or before the selected day: background context, not news from that day. Filing text is excerpted from the filings, not the complete documents.</p>' +
-    '<h3 class="summary-heading">Performance &amp; financial position (MD&amp;A)</h3>' + selectedSentences(filing.mda_content, 'mda') + fullText('Read full MD&A excerpt', filing.mda_content) +
-    '<h3 class="summary-heading">' + riskTitle + '</h3>' + selectedSentences(filing.risk_content, 'risk') + fullText('Read full risk excerpt', filing.risk_content);
+    '<h3 class="summary-heading">Performance &amp; financial position</h3>' + numberedExcerpts(filing.mda_content, 1) +
+    '<h3 class="summary-heading">' + riskTitle + '</h3>' + numberedExcerpts(filing.risk_content, 1) +
+    '<details class="filing-section"><summary>Read full MD&amp;A and risk excerpts</summary>' +
+    '<h4>MD&amp;A excerpt</h4><div class="filing-text">' + escapeHtml(filing.mda_content) + '</div>' +
+    '<h4>Risk excerpt</h4><div class="filing-text">' + escapeHtml(filing.risk_content) + '</div></details>';
   if (day.annual_risk_id !== null) {
+    // Shown collapsed, as in Haley's design: it is older background
     const annual = filingById[day.annual_risk_id];
-    html += '<h3 class="summary-heading">Risk factors from the latest 10-K (filed ' + annual.date + ')</h3>' +
-      selectedSentences(annual.risk_content, 'risk') + fullText('Read full annual risk excerpt', annual.risk_content);
+    html += '<p class="data-note">This quarterly risk section refers to the annual report.</p>' +
+      '<details class="filing-section"><summary>Annual risk context · 10-K filed ' + annual.date + '</summary>' +
+      numberedExcerpts(annual.risk_content, 2) + fullText('Read full annual risk excerpt', annual.risk_content) + '</details>';
   }
   byId('filingPanel').innerHTML = html;
 }
@@ -385,12 +413,12 @@ function renderDayContext() {
   byId('dayContext').hidden = !day;
   byId('noDayMessage').hidden = !!day;
   if (!day) {
-    byId('contextTitle').textContent = 'No day selected';
+    byId('contextTitle').textContent = 'Selected-day context · no day selected';
     byId('noDayMessage').innerHTML = 'No flagged trading days for this stock in the selected period.<br>' +
       'Choose another period or stock above, or click the chart to inspect any day.';
     return;
   }
-  byId('contextTitle').textContent = DATA.companies[state.stock] + ' (' + state.stock + ') · ' + day.date;
+  byId('contextTitle').textContent = 'Selected-day context · ' + DATA.companies[state.stock] + ' (' + state.stock + ') · ' + day.date;
   renderShortSummary(day);
   renderNews(day);
   renderFiling(day);
@@ -647,8 +675,10 @@ function showView(name) {
   byId('explorerView').hidden = name !== 'explorer';
   byId('compareView').hidden = name !== 'compare';
   byId('shortlistView').hidden = name !== 'shortlist';
-  document.querySelectorAll('.nav[data-view]').forEach(function (button) {
-    button.classList.toggle('active', button.dataset.view === name);
+  document.querySelectorAll('.view-tab').forEach(function (tab) {
+    const isActive = tab.dataset.view === name;
+    tab.classList.toggle('active', isActive);
+    tab.setAttribute('aria-selected', isActive);
   });
   // Charts measure their width, so they are drawn only once visible
   if (name === 'explorer') drawDetailChart();
@@ -728,9 +758,9 @@ function connectControls() {
     byId('explorerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // Sidebar and shortlist
-  document.querySelectorAll('.nav[data-view]').forEach(function (button) {
-    button.addEventListener('click', function () { showView(button.dataset.view); });
+  // View tabs and shortlist
+  document.querySelectorAll('.view-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { showView(tab.dataset.view); });
   });
   byId('exportBtn').addEventListener('click', exportShortlist);
   byId('shortlistItems').addEventListener('click', function (event) {

@@ -9,13 +9,11 @@
 </head>
 <body>
 
-<!-- Sidebar: switches between the three views. It never filters data. -->
+<!-- Sidebar: brand, dataset and method only. Views are tabs under the header,
+     and every control sits inside the card of the chart it changes. -->
 <aside>
   <a class="brand" href="index.html"><span class="logo">↗</span> STOCK<span>CONTEXT</span></a>
-  <div class="workspace">VIEWS</div>
-  <button class="nav active" data-view="explorer">▦ &nbsp; Company explorer</button>
-  <button class="nav" data-view="compare">⇄ &nbsp; Compare companies</button>
-  <button class="nav" data-view="shortlist">☆ &nbsp; Review shortlist <span id="savedCount">0</span></button>
+  <p class="side-note">Research leads for unusually wide trading days in eight large stocks. For human follow-up, not trading decisions.</p>
   <div class="side-bottom">
     <span class="status-dot"></span> Historical dataset<br>
     <small>Dec 2024 – Mar 2026</small>
@@ -28,6 +26,12 @@
     <h1>Stock Context</h1>
     <span>Historical · price movements · news · SEC filings for eight large stocks</span>
   </header>
+
+  <nav class="view-tabs" role="tablist" aria-label="Views">
+    <button role="tab" class="view-tab active" aria-selected="true" data-view="explorer">Company explorer</button>
+    <button role="tab" class="view-tab" aria-selected="false" data-view="compare">Compare companies</button>
+    <button role="tab" class="view-tab" aria-selected="false" data-view="shortlist">Review shortlist (<span id="savedCount">0</span>)</button>
+  </nav>
 
   <div class="notice">
     <span>●</span>
@@ -70,7 +74,6 @@
 
       <div class="chart-heading">
         <div>
-          <span class="eyebrow">01 / PRICE MOVEMENT</span>
           <h2 id="chartTitle"></h2>
           <span id="stockCoverage" class="muted"></span>
         </div>
@@ -84,12 +87,12 @@
         <div class="metric">
           <span class="muted">Closing price</span>
           <b id="closeMetric"></b>
-          <small id="changeMetric"></small>
+          <span id="changeMetric" class="delta"></span>
         </div>
         <div class="metric">
           <span class="muted">Daily range (high − low) ÷ close</span>
           <b id="rangeMetric"></b>
-          <small id="rangeDollarMetric"></small>
+          <span id="rangeDollarMetric" class="delta neutral"></span>
         </div>
         <div class="metric">
           <span class="muted">Stocks flagged that day</span>
@@ -118,7 +121,6 @@
     <!-- The selected day's context sits directly under the chart that selects it -->
     <section class="section-title" id="dayContextTitle">
       <div>
-        <span class="eyebrow">02 / WHAT WAS HAPPENING THAT DAY</span>
         <h2 id="contextTitle"></h2>
       </div>
     </section>
@@ -165,9 +167,8 @@
       </div>
       <div class="chart-heading">
         <div>
-          <span class="eyebrow">COMPARE ALL EIGHT</span>
-          <h2>Relative price performance — first trading day of period = 100</h2>
-          <span class="muted">Adjusted close. Click a name to hide or show its line.</span>
+          <h2>Compare price performance</h2>
+          <span class="muted">Indexed to 100 on each company's first trading day in the period, using adjusted closes. Click a name to hide or show its line.</span>
         </div>
       </div>
       <div class="legend-row" id="relativeLegend"></div>
@@ -186,7 +187,7 @@
   <!-- ===================== VIEW 3: SHORTLIST ===================== -->
   <section id="shortlistView" hidden>
     <div class="section-title">
-      <div><span class="eyebrow">YOUR RESEARCH</span><h2>Review shortlist</h2></div>
+      <div><h2>Review shortlist</h2></div>
       <button id="exportBtn" class="outline">↓ Export shortlist (CSV)</button>
     </div>
     <p class="muted">Saved in this browser only. Export to keep a copy.</p>
@@ -206,13 +207,13 @@
   <h2>How to read this dashboard</h2>
   <p>The full cleaned Herculean tables are used, with no sampling: 2,656 daily price records, 3,888 news summaries and 73 filing excerpts for eight companies, December 2024 to March 2026. Every figure comes from the project's tested Python backend.</p>
   <h3>How to explore</h3>
-  <p>In the Company explorer, choose a stock, a period and a flagged day in the bar at the top of the chart, or use Previous, Widest and Next. Click any point on the chart to inspect that day. The day's short summary, news and SEC filing appear directly below the chart. Compare companies shows all eight stocks side by side.</p>
+  <p>Use the tabs under the header to switch views. In the Company explorer, choose a stock, a period and a flagged day in the bar at the top of the chart, or use Previous, Widest and Next. Click any point on the chart to inspect that day. The day's short summary, news and SEC filing appear directly below the chart. Compare companies shows all eight stocks side by side.</p>
   <h3>What gets flagged?</h3>
   <p>Daily range is (high − low) ÷ close. A day is flagged when its range is at or above the 95th percentile of that company's own full history (linear interpolation). That gives 17 flagged days per company. The cutoff is fixed: changing the period never changes which days are flagged. Because it uses the full history, including later days, it is a look back and not a real-time signal. A wide range is not the same as a large close-to-close return.</p>
   <h3>How context is matched</h3>
   <p>News covers the selected calendar day and the previous seven calendar days. The filing is the latest one dated on or before the selected day, which can be weeks or months old, so its age is shown in calendar days. A same-day filing may have been released after trading hours. If a quarterly risk section is labelled "refers to 10-K", the latest annual report's risks are also shown.</p>
-  <h3>Selected sentences</h3>
-  <p>The highlighted sentences are picked automatically from the source text by topic keywords. They are not a summary and are not verified, and they may leave out important context. Open the full text to review the source. A missing topic means no suitable sentence was found, not that the topic is absent.</p>
+  <h3>Numbered excerpts</h3>
+  <p>The numbered sentences are copied automatically from the source text, scored by business keywords such as revenue, margin, tariff and earnings. They are excerpts, not a summary, are not verified, and may leave out important context. Open the full text to review the source. A sentence that uses causal wording ("due to", "driven by") is labelled "Source's wording, not a conclusion of this dashboard".</p>
   <h3>Limits</h3>
   <p>There is no market index, so "stocks flagged that day" is only a partial check for shared movement. News is AI-summarized, may contain errors, and has no publication times or article links. News data starts on 2024-12-01. Filings are MD&amp;A and risk excerpts, not complete documents. Relative performance and the change since the previous close use adjusted prices; the close, high and low shown are unadjusted. This tool gives neither predictions nor investment recommendations.</p>
   <p>Source: <a href="https://huggingface.co/datasets/TheFinAI/Herculean">TheFinAI / Herculean</a>, CC BY 4.0, via the <a href="https://github.com/04Shreya13/Stock_Movement_Context_Dashboard">team's cleaned dataset</a>. No live market feed is connected.</p>
