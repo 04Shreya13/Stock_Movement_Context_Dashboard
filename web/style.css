@@ -223,3 +223,5 @@ main { margin-left: 300px; padding: 64px 80px 40px; max-width: 1550px; }
   aside .rail-caption { margin: 6px 0 8px; }
   main { padding-top: 12px; }
 }
+/* QA Run 3 (R3-F1): keep the ? help icons round when a label is tight */
+.help { flex-shrink: 0; }

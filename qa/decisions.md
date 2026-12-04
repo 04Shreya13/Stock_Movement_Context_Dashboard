@@ -125,3 +125,11 @@ Rule for this round: fix a finding if it can be done without changing Haley's ov
 | P3 | On Compare, Company changes only the outline and co-flagging date | None needed | No change | accept (no change) | The ? help already says Company applies to the explorer and the compare chart has its own picker |
 | P4 | Points 2.5 px apart on All years | None needed | No change | accept (no change) | Focus → Nearby days solves it |
 | Not tested | Safari not run (Safari's "Allow remote automation" is off) | — | Recorded in the report; the Mac owner can enable it in Safari Settings → Developer | open | Only the owner can change that setting; installing Playwright WebKit needs approval |
+
+## G. Run 3 findings (`qa/run3_final.md`, final run on the live site)
+
+| ID | Finding (short) | Agent's proposed fix | What we did | Status | Reason |
+|---|---|---|---|---|---|
+| R3-F1 | "?" help icon next to "Flag unusual ranges" squeezed (side effect of the R2-F1 sidebar fix) | Stop the icon shrinking (`flex-shrink: 0`) | Done; checked on the live site after Run 3 (addendum in `qa/run3_final.md`) | accept | Our own regression; a one-line fix that changes nothing else |
+| R3-F2 | "Close + range" cut to "Close + rang…" in the half-width Chart view dropdown | Shorter option text or a wider dropdown | Not changed | reject | Haley's app truncates it the same way ("Close + rar"); the full text shows as soon as the menu opens, and widening it would break her two-column sidebar row |
+| P1–P4 | As in Run 2 | — | Decisions unchanged (section F) | — | — |
