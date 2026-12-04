@@ -1,0 +1,1338 @@
+{
+  "url": "https://04shreya13.github.io/Stock_Movement_Context_Dashboard/",
+  "started": "2026-12-04T00:33:10.911Z",
+  "loadSeconds": 1.119,
+  "signInPrompt": null,
+  "controls": [
+    {
+      "key": "A|brand|sidebar",
+      "tag": "a",
+      "id": null,
+      "cls": "brand",
+      "label": "↗ STOCKCONTEXT",
+      "section": "sidebar",
+      "top": 35,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|overviewNav|sidebar",
+      "tag": "button",
+      "id": "overviewNav",
+      "cls": "nav active",
+      "label": "▦ Movement explorer",
+      "section": "sidebar",
+      "top": 165,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|shortlistNav|sidebar",
+      "tag": "button",
+      "id": "shortlistNav",
+      "cls": "nav",
+      "label": "☆ Review shortlist 0",
+      "section": "sidebar",
+      "top": 215,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|methodBtn|sidebar",
+      "tag": "button",
+      "id": "methodBtn",
+      "cls": "",
+      "label": "ⓘ Data & methodology",
+      "section": "sidebar",
+      "top": 826,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|exportBtn|MEGA-8 / MOVEMENT RESEARCH",
+      "tag": "button",
+      "id": "exportBtn",
+      "cls": "outline",
+      "label": "↓ Export shortlist",
+      "section": "MEGA-8 / MOVEMENT RESEARCH",
+      "top": 70,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|aboutBtn|notice",
+      "tag": "button",
+      "id": "aboutBtn",
+      "cls": "",
+      "label": "About the data ↗",
+      "section": "notice",
+      "top": 181,
+      "count": 1
+    },
+    {
+      "key": "SELECT|period|",
+      "tag": "select",
+      "id": "period",
+      "cls": "",
+      "label": "PERIOD",
+      "section": "",
+      "top": 258,
+      "count": 1
+    },
+    {
+      "key": "SELECT|stock|",
+      "tag": "select",
+      "id": "stock",
+      "cls": "",
+      "label": "SELECT A STOCK TO INVESTIGATE",
+      "section": "",
+      "top": 258,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|legend-button|",
+      "tag": "button",
+      "id": null,
+      "cls": "legend-button",
+      "label": "AAPL",
+      "section": "",
+      "top": 467,
+      "count": 8
+    },
+    {
+      "key": "BUTTON||",
+      "tag": "button",
+      "id": null,
+      "cls": "",
+      "label": "Company",
+      "section": "",
+      "top": 867,
+      "count": 16
+    },
+    {
+      "key": "BUTTON|company-card active|",
+      "tag": "button",
+      "id": null,
+      "cls": "company-card active",
+      "label": "AAPLApple$253.7917 flagged days",
+      "section": "",
+      "top": 1334,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|company-card|",
+      "tag": "button",
+      "id": null,
+      "cls": "company-card",
+      "label": "ADBEAdobe$243.0817 flagged days",
+      "section": "",
+      "top": 1334,
+      "count": 7
+    },
+    {
+      "key": "BUTTON|selected|",
+      "tag": "button",
+      "id": null,
+      "cls": "selected",
+      "label": "Close price",
+      "section": "",
+      "top": 1510,
+      "count": 1
+    },
+    {
+      "key": "circle|flag-dot|",
+      "tag": "circle",
+      "id": null,
+      "cls": "flag-dot",
+      "label": "Flagged day 2025-01-16",
+      "section": "",
+      "top": 1739,
+      "count": 16
+    },
+    {
+      "key": "BUTTON||03 / FIND A MOVEMENT",
+      "tag": "button",
+      "id": null,
+      "cls": "",
+      "label": "Inspect 2025-04-09",
+      "section": "03 / FIND A MOVEMENT",
+      "top": 2149,
+      "count": 17
+    },
+    {
+      "key": "BUTTON|saveBtn|04 / CONNECT THE CONTEXT",
+      "tag": "button",
+      "id": "saveBtn",
+      "cls": "outline",
+      "label": "☆ Shortlist",
+      "section": "04 / CONNECT THE CONTEXT",
+      "top": 1978,
+      "count": 1
+    },
+    {
+      "key": "BUTTON|selected|04 / CONNECT THE CONTEXT",
+      "tag": "button",
+      "id": null,
+      "cls": "selected",
+      "label": "Nearby news",
+      "section": "04 / CONNECT THE CONTEXT",
+      "top": 2362,
+      "count": 1
+    },
+    {
+      "key": "BUTTON||04 / CONNECT THE CONTEXT",
+      "tag": "button",
+      "id": null,
+      "cls": "",
+      "label": "SEC filing",
+      "section": "04 / CONNECT THE CONTEXT",
+      "top": 2362,
+      "count": 1
+    },
+    {
+      "key": "SUMMARY|news-date|04 / CONNECT THE CONTEXT",
+      "tag": "summary",
+      "id": null,
+      "cls": "news-date",
+      "label": "2025-04-09 · SELECTED DAY · AI-generated news summary",
+      "section": "04 / CONNECT THE CONTEXT",
+      "top": 2474,
+      "count": 8
+    },
+    {
+      "key": "SUMMARY||04 / CONNECT THE CONTEXT",
+      "tag": "summary",
+      "id": null,
+      "cls": "",
+      "label": "Read full AI summary",
+      "section": "04 / CONNECT THE CONTEXT",
+      "top": 2831,
+      "count": 10
+    },
+    {
+      "key": "A||footer",
+      "tag": "a",
+      "id": null,
+      "cls": "",
+      "label": "Project source ↗",
+      "section": "footer",
+      "top": 3081,
+      "count": 2
+    },
+    {
+      "key": "BUTTON|closeDialog|DATA & METHODOLOGY",
+      "tag": "button",
+      "id": "closeDialog",
+      "cls": "dialog-close",
+      "label": "Close",
+      "section": "DATA & METHODOLOGY",
+      "top": 0,
+      "count": 1
+    },
+    {
+      "key": "A||DATA & METHODOLOGY",
+      "tag": "a",
+      "id": null,
+      "cls": "",
+      "label": "TheFinAI / Herculean",
+      "section": "DATA & METHODOLOGY",
+      "top": 0,
+      "count": 2
+    }
+  ],
+  "positions": {
+    "period": {
+      "top": 258,
+      "bottom": 300,
+      "left": 270,
+      "width": 406
+    },
+    "stock": {
+      "top": 258,
+      "bottom": 300,
+      "left": 698,
+      "width": 406
+    },
+    "coverage": {
+      "top": 337,
+      "bottom": 355,
+      "left": 270,
+      "width": 1090
+    },
+    "relativeChart": {
+      "top": 499,
+      "bottom": 805,
+      "left": 271,
+      "width": 1088
+    },
+    "summaryTable": {
+      "top": 853,
+      "bottom": 1238,
+      "left": 271,
+      "width": 1088
+    },
+    "chartTitle": {
+      "top": 1294,
+      "bottom": 1318,
+      "left": 270,
+      "width": 115
+    },
+    "companyCards": {
+      "top": 1334,
+      "bottom": 1446,
+      "left": 270,
+      "width": 1090
+    },
+    "detailChart": {
+      "top": 1592,
+      "bottom": 1898,
+      "left": 271,
+      "width": 1088
+    },
+    "eventRows": {
+      "top": 2136,
+      "bottom": 2799,
+      "left": 271,
+      "width": 484
+    },
+    "contextPanel": {
+      "top": 1954,
+      "bottom": 3030,
+      "left": 776,
+      "width": 584
+    },
+    "viewportHeight": 900,
+    "pageHeight": 3116
+  },
+  "phase3": {
+    "before": {
+      "period": "full",
+      "stock": "AAPL",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Apple · AAPL",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$198.85",
+      "rangeMetric": "14.44%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Apple (AAPL) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "AAPL closing price in the selected period",
+      "relativeBoldStroke": [
+        "#2a78d6"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "AAPL",
+      "cardActive": "AAPL",
+      "filingAge": "Filed 68 days before the selected day",
+      "filingType": "10-Q",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 0
+    },
+    "after": {
+      "period": "full",
+      "stock": "TSLA",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Tesla · TSLA",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $272.20 $274.69 $223.88 18.67% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$272.20",
+      "rangeMetric": "18.67%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Tesla (TSLA) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "TSLA closing price in the selected period",
+      "relativeBoldStroke": [
+        "#9b1d3a"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "TSLA",
+      "cardActive": "TSLA",
+      "filingAge": "Filed 70 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 0
+    },
+    "detailChartVisibleAtTop": false,
+    "eventTableVisibleAtTop": false
+  },
+  "stocks": [
+    {
+      "period": "full",
+      "stock": "AAPL",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Apple · AAPL",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$198.85",
+      "rangeMetric": "14.44%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Apple (AAPL) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "AAPL closing price in the selected period",
+      "relativeBoldStroke": [
+        "#2a78d6"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "AAPL",
+      "cardActive": "AAPL",
+      "filingAge": "Filed 68 days before the selected day",
+      "filingType": "10-Q",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "ADBE",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Adobe · ADBE",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $364.64 $365.72 $333.43 8.86% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$364.64",
+      "rangeMetric": "8.86%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Adobe (ADBE) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "ADBE closing price in the selected period",
+      "relativeBoldStroke": [
+        "#eb6834"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "ADBE",
+      "cardActive": "ADBE",
+      "filingAge": "Filed 14 days before the selected day",
+      "filingType": "10-Q",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "AMZN",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Amazon · AMZN",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-07 $175.26 $183.41 $161.38 12.57% 8 / 8",
+      "selectedDate": "2025-04-07",
+      "selectedPrice": "$175.26",
+      "rangeMetric": "12.57%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Amazon (AMZN) · 2025-04-07",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-07",
+      "detailAria": "AMZN closing price in the selected period",
+      "relativeBoldStroke": [
+        "#1baf7a"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "AMZN",
+      "cardActive": "AMZN",
+      "filingAge": "Filed 60 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "GOOGL",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Alphabet · GOOGL",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-05-07 $151.38 $165.00 $147.84 11.34% 1 / 8",
+      "selectedDate": "2025-05-07",
+      "selectedPrice": "$151.38",
+      "rangeMetric": "11.34%",
+      "coMetric": "1 of 8",
+      "contextHidden": false,
+      "contextTitle": "Alphabet (GOOGL) · 2025-05-07",
+      "compareTitle": "1 of 8 stocks flagged on 2025-05-07",
+      "detailAria": "GOOGL closing price in the selected period",
+      "relativeBoldStroke": [
+        "#eda100"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "GOOGL",
+      "cardActive": "GOOGL",
+      "filingAge": "Filed 13 days before the selected day",
+      "filingType": "10-Q",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "META",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Meta · META",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$585.77",
+      "rangeMetric": "14.64%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Meta (META) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "META closing price in the selected period",
+      "relativeBoldStroke": [
+        "#e87ba4"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "META",
+      "cardActive": "META",
+      "filingAge": "Filed 70 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "MSFT",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Microsoft · MSFT",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $390.49 $393.23 $353.10 10.28% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$390.49",
+      "rangeMetric": "10.28%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Microsoft (MSFT) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "MSFT closing price in the selected period",
+      "relativeBoldStroke": [
+        "#008300"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "MSFT",
+      "cardActive": "MSFT",
+      "filingAge": "Filed 70 days before the selected day",
+      "filingType": "10-Q",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "NVDA",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Nvidia · NVDA",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-07 $97.64 $101.75 $86.62 15.50% 8 / 8",
+      "selectedDate": "2025-04-07",
+      "selectedPrice": "$97.64",
+      "rangeMetric": "15.50%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Nvidia (NVDA) · 2025-04-07",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-07",
+      "detailAria": "NVDA closing price in the selected period",
+      "relativeBoldStroke": [
+        "#6250d6"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "NVDA",
+      "cardActive": "NVDA",
+      "filingAge": "Filed 40 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    },
+    {
+      "period": "full",
+      "stock": "TSLA",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Tesla · TSLA",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $272.20 $274.69 $223.88 18.67% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$272.20",
+      "rangeMetric": "18.67%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Tesla (TSLA) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "TSLA closing price in the selected period",
+      "relativeBoldStroke": [
+        "#9b1d3a"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "TSLA",
+      "cardActive": "TSLA",
+      "filingAge": "Filed 70 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 1295
+    }
+  ],
+  "summaryFull": [
+    [
+      "Apple",
+      "AAPL",
+      "$253.79",
+      "+6.51%",
+      "17",
+      "14.44%",
+      "332"
+    ],
+    [
+      "Adobe",
+      "ADBE",
+      "$243.08",
+      "-52.91%",
+      "17",
+      "8.86%",
+      "332"
+    ],
+    [
+      "Amazon",
+      "AMZN",
+      "$208.27",
+      "-1.16%",
+      "17",
+      "12.57%",
+      "332"
+    ],
+    [
+      "Alphabet",
+      "GOOGL",
+      "$287.56",
+      "+68.65%",
+      "17",
+      "11.34%",
+      "332"
+    ],
+    [
+      "Meta",
+      "META",
+      "$572.13",
+      "-3.03%",
+      "17",
+      "14.64%",
+      "332"
+    ],
+    [
+      "Microsoft",
+      "MSFT",
+      "$370.17",
+      "-13.28%",
+      "17",
+      "10.28%",
+      "332"
+    ],
+    [
+      "Nvidia",
+      "NVDA",
+      "$174.40",
+      "+25.85%",
+      "17",
+      "15.50%",
+      "332"
+    ],
+    [
+      "Tesla",
+      "TSLA",
+      "$371.75",
+      "+4.11%",
+      "17",
+      "18.67%",
+      "332"
+    ]
+  ],
+  "summaryHeaders": [
+    "Company",
+    "Ticker",
+    "Last close",
+    "Change over period",
+    "Flagged days",
+    "Largest daily range",
+    "Trading days"
+  ],
+  "periodCounts": {
+    "2024": {
+      "coverage": "Partial year: December only: 2024-12-02 to 2024-12-31 · 8 companies · 21 trading dates",
+      "stocks": {
+        "AAPL": {
+          "eventCount": "0",
+          "selectedDate": "No day selected",
+          "contextHidden": true,
+          "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day."
+        },
+        "ADBE": {
+          "eventCount": "0",
+          "selectedDate": "No day selected",
+          "contextHidden": true,
+          "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day."
+        },
+        "AMZN": {
+          "eventCount": "1",
+          "selectedDate": "2024-12-18",
+          "contextHidden": false,
+          "firstEventRow": "2024-12-18 $220.52 $231.40 $220.11 5.12% 5 / 8"
+        },
+        "GOOGL": {
+          "eventCount": "2",
+          "selectedDate": "2024-12-11",
+          "contextHidden": false,
+          "firstEventRow": "2024-12-11 $195.40 $195.61 $184.85 5.51% 1 / 8"
+        },
+        "META": {
+          "eventCount": "1",
+          "selectedDate": "2024-12-18",
+          "contextHidden": false,
+          "firstEventRow": "2024-12-18 $597.19 $627.36 $596.32 5.20% 5 / 8"
+        },
+        "MSFT": {
+          "eventCount": "2",
+          "selectedDate": "2024-12-18",
+          "contextHidden": false,
+          "firstEventRow": "2024-12-18 $437.39 $452.65 $437.02 3.57% 5 / 8"
+        },
+        "NVDA": {
+          "eventCount": "0",
+          "selectedDate": "No day selected",
+          "contextHidden": true,
+          "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day."
+        },
+        "TSLA": {
+          "eventCount": "2",
+          "selectedDate": "2024-12-18",
+          "contextHidden": false,
+          "firstEventRow": "2024-12-18 $440.13 $488.54 $427.01 13.98% 5 / 8"
+        }
+      }
+    },
+    "2025": {
+      "coverage": "Full available year: 2025-01-02 to 2025-12-31 · 8 companies · 250 trading dates",
+      "stocks": {
+        "AAPL": {
+          "eventCount": "15",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8"
+        },
+        "ADBE": {
+          "eventCount": "10",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $364.64 $365.72 $333.43 8.86% 8 / 8"
+        },
+        "AMZN": {
+          "eventCount": "12",
+          "selectedDate": "2025-04-07",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-07 $175.26 $183.41 $161.38 12.57% 8 / 8"
+        },
+        "GOOGL": {
+          "eventCount": "13",
+          "selectedDate": "2025-05-07",
+          "contextHidden": false,
+          "firstEventRow": "2025-05-07 $151.38 $165.00 $147.84 11.34% 1 / 8"
+        },
+        "META": {
+          "eventCount": "13",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8"
+        },
+        "MSFT": {
+          "eventCount": "10",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $390.49 $393.23 $353.10 10.28% 8 / 8"
+        },
+        "NVDA": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-07",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-07 $97.64 $101.75 $86.62 15.50% 8 / 8"
+        },
+        "TSLA": {
+          "eventCount": "15",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $272.20 $274.69 $223.88 18.67% 8 / 8"
+        }
+      }
+    },
+    "2026": {
+      "coverage": "Partial year: January–March: 2026-01-02 to 2026-03-31 · 8 companies · 61 trading dates",
+      "stocks": {
+        "AAPL": {
+          "eventCount": "2",
+          "selectedDate": "2026-02-12",
+          "contextHidden": false,
+          "firstEventRow": "2026-02-12 $261.73 $275.72 $260.18 5.94% 2 / 8"
+        },
+        "ADBE": {
+          "eventCount": "7",
+          "selectedDate": "2026-02-04",
+          "contextHidden": false,
+          "firstEventRow": "2026-02-04 $279.71 $282.90 $264.04 6.74% 1 / 8"
+        },
+        "AMZN": {
+          "eventCount": "4",
+          "selectedDate": "2026-02-06",
+          "contextHidden": false,
+          "firstEventRow": "2026-02-06 $210.32 $211.44 $200.31 5.29% 1 / 8"
+        },
+        "GOOGL": {
+          "eventCount": "2",
+          "selectedDate": "2026-02-05",
+          "contextHidden": false,
+          "firstEventRow": "2026-02-05 $331.25 $332.69 $306.46 7.92% 3 / 8"
+        },
+        "META": {
+          "eventCount": "3",
+          "selectedDate": "2026-03-26",
+          "contextHidden": false,
+          "firstEventRow": "2026-03-26 $547.54 $583.00 $543.35 7.24% 1 / 8"
+        },
+        "MSFT": {
+          "eventCount": "5",
+          "selectedDate": "2026-01-29",
+          "contextHidden": false,
+          "firstEventRow": "2026-01-29 $433.50 $442.50 $421.02 4.96% 2 / 8"
+        },
+        "NVDA": {
+          "eventCount": "0",
+          "selectedDate": "No day selected",
+          "contextHidden": true,
+          "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day."
+        },
+        "TSLA": {
+          "eventCount": "0",
+          "selectedDate": "No day selected",
+          "contextHidden": true,
+          "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day."
+        }
+      }
+    },
+    "full": {
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "stocks": {
+        "AAPL": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8"
+        },
+        "ADBE": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $364.64 $365.72 $333.43 8.86% 8 / 8"
+        },
+        "AMZN": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-07",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-07 $175.26 $183.41 $161.38 12.57% 8 / 8"
+        },
+        "GOOGL": {
+          "eventCount": "17",
+          "selectedDate": "2025-05-07",
+          "contextHidden": false,
+          "firstEventRow": "2025-05-07 $151.38 $165.00 $147.84 11.34% 1 / 8"
+        },
+        "META": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8"
+        },
+        "MSFT": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $390.49 $393.23 $353.10 10.28% 8 / 8"
+        },
+        "NVDA": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-07",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-07 $97.64 $101.75 $86.62 15.50% 8 / 8"
+        },
+        "TSLA": {
+          "eventCount": "17",
+          "selectedDate": "2025-04-09",
+          "contextHidden": false,
+          "firstEventRow": "2025-04-09 $272.20 $274.69 $223.88 18.67% 8 / 8"
+        }
+      }
+    }
+  },
+  "emptyNVDA2026": {
+    "period": "2026",
+    "stock": "NVDA",
+    "coverage": "Partial year: January–March: 2026-01-02 to 2026-03-31 · 8 companies · 61 trading dates",
+    "chartTitle": "Nvidia · NVDA",
+    "stockCoverage": "2026-01-02 to 2026-03-31 · 61 trading days",
+    "eventCount": "0",
+    "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day.",
+    "selectedDate": "No day selected",
+    "selectedPrice": "—",
+    "rangeMetric": "—",
+    "coMetric": "—",
+    "contextHidden": true,
+    "contextTitle": "Microsoft (MSFT) · 2026-01-29",
+    "compareTitle": "2 of 8 stocks flagged on 2026-01-29",
+    "detailAria": "NVDA closing price in the selected period",
+    "relativeBoldStroke": [
+      "#6250d6"
+    ],
+    "relativePathsSignature": 6238,
+    "summaryChosen": "NVDA",
+    "cardActive": "NVDA",
+    "filingAge": "Filed 1 day before the selected day",
+    "filingType": "10-Q",
+    "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+    "scrollY": 1295,
+    "eventMessage": "No flagged trading days for this stock in the selected period.\nChoose another period or stock, or click the chart above to inspect any day."
+  },
+  "emptyNVDA2026AfterChartClick": {
+    "period": "2026",
+    "stock": "NVDA",
+    "coverage": "Partial year: January–March: 2026-01-02 to 2026-03-31 · 8 companies · 61 trading dates",
+    "chartTitle": "Nvidia · NVDA",
+    "stockCoverage": "2026-01-02 to 2026-03-31 · 61 trading days",
+    "eventCount": "0",
+    "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day.",
+    "selectedDate": "2026-02-13",
+    "selectedPrice": "$182.81",
+    "rangeMetric": "3.23%",
+    "coMetric": "0 of 8",
+    "contextHidden": false,
+    "contextTitle": "Nvidia (NVDA) · 2026-02-13",
+    "compareTitle": "0 of 8 stocks flagged on 2026-02-13",
+    "detailAria": "NVDA closing price in the selected period",
+    "relativeBoldStroke": [
+      "#6250d6"
+    ],
+    "relativePathsSignature": 6238,
+    "summaryChosen": "NVDA",
+    "cardActive": "NVDA",
+    "filingAge": "Filed 86 days before the selected day",
+    "filingType": "10-Q",
+    "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+    "scrollY": 1298
+  },
+  "period2024AAPL": {
+    "period": "2024",
+    "stock": "AAPL",
+    "coverage": "Partial year: December only: 2024-12-02 to 2024-12-31 · 8 companies · 21 trading dates",
+    "chartTitle": "Apple · AAPL",
+    "stockCoverage": "2024-12-02 to 2024-12-31 · 21 trading days",
+    "eventCount": "0",
+    "firstEventRow": "No flagged trading days for this stock in the selected period. Choose another period or stock, or click the chart above to inspect any day.",
+    "selectedDate": "No day selected",
+    "selectedPrice": "—",
+    "rangeMetric": "—",
+    "coMetric": "—",
+    "contextHidden": true,
+    "contextTitle": "Nvidia (NVDA) · 2026-02-13",
+    "compareTitle": "0 of 8 stocks flagged on 2026-02-13",
+    "detailAria": "AAPL closing price in the selected period",
+    "relativeBoldStroke": [
+      "#2a78d6"
+    ],
+    "relativePathsSignature": 2174,
+    "summaryChosen": "AAPL",
+    "cardActive": "AAPL",
+    "filingAge": "Filed 86 days before the selected day",
+    "filingType": "10-Q",
+    "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+    "scrollY": 1298
+  },
+  "firstDate": {
+    "period": "full",
+    "stock": "AAPL",
+    "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+    "chartTitle": "Apple · AAPL",
+    "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+    "eventCount": "17",
+    "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8",
+    "selectedDate": "2024-12-02",
+    "selectedPrice": "$239.59",
+    "rangeMetric": "1.52%",
+    "coMetric": "0 of 8",
+    "contextHidden": false,
+    "contextTitle": "Apple (AAPL) · 2024-12-02",
+    "compareTitle": "0 of 8 stocks flagged on 2024-12-02",
+    "detailAria": "AAPL closing price in the selected period",
+    "relativeBoldStroke": [
+      "#2a78d6"
+    ],
+    "relativePathsSignature": 34388,
+    "summaryChosen": "AAPL",
+    "cardActive": "AAPL",
+    "filingAge": "Filed 31 days before the selected day",
+    "filingType": "10-K",
+    "newsNote": "Selected day and the 7 calendar days before it · 2 daily summaries, newest first.",
+    "scrollY": 1298,
+    "newsPanelText": "Selected day and the 7 calendar days before it · 2 daily summaries, newest first.\n\n2024-12-02 · SELECTED DAY · AI-generated news summary\nSELECTED SENTENCES · NOT A SUMMARY\nDevelopment mentioned\nOn December 1, Apple closed at $249.06, marking a 1.5% gain from the prior close, a figure reported by sta"
+  },
+  "lastDate": {
+    "period": "full",
+    "stock": "AAPL",
+    "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+    "chartTitle": "Apple · AAPL",
+    "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+    "eventCount": "17",
+    "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8",
+    "selectedDate": "2026-03-31",
+    "selectedPrice": "$253.79",
+    "rangeMetric": "3.30%",
+    "coMetric": "0 of 8",
+    "contextHidden": false,
+    "contextTitle": "Apple (AAPL) · 2026-03-31",
+    "compareTitle": "0 of 8 stocks flagged on 2026-03-31",
+    "detailAria": "AAPL closing price in the selected period",
+    "relativeBoldStroke": [
+      "#2a78d6"
+    ],
+    "relativePathsSignature": 34388,
+    "summaryChosen": "AAPL",
+    "cardActive": "AAPL",
+    "filingAge": "Filed 60 days before the selected day",
+    "filingType": "10-Q",
+    "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+    "scrollY": 1298
+  },
+  "controlTests": {
+    "rangeMode": {
+      "aria": "AAPL daily range in the selected period",
+      "legend": "Daily range %",
+      "yTicks": [
+        "0.0%",
+        "5.0%",
+        "10.0%"
+      ]
+    },
+    "hideAllLines": {
+      "message": "All stocks are hidden. Click a name above to show its line.",
+      "detailUnchanged": true
+    },
+    "sortChangeAsc": [
+      "ADBE",
+      "MSFT",
+      "META",
+      "AMZN",
+      "TSLA",
+      "AAPL",
+      "NVDA",
+      "GOOGL"
+    ],
+    "sortChangeDesc": [
+      "GOOGL",
+      "NVDA",
+      "AAPL",
+      "TSLA",
+      "AMZN",
+      "META",
+      "MSFT",
+      "ADBE"
+    ],
+    "summaryRowClickGOOGL": {
+      "period": "full",
+      "stock": "GOOGL",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Alphabet · GOOGL",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-05-07 $151.38 $165.00 $147.84 11.34% 1 / 8",
+      "selectedDate": "2025-05-07",
+      "selectedPrice": "$151.38",
+      "rangeMetric": "11.34%",
+      "coMetric": "1 of 8",
+      "contextHidden": false,
+      "contextTitle": "Alphabet (GOOGL) · 2025-05-07",
+      "compareTitle": "1 of 8 stocks flagged on 2025-05-07",
+      "detailAria": "GOOGL closing price in the selected period",
+      "relativeBoldStroke": [
+        "#eda100"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "GOOGL",
+      "cardActive": "GOOGL",
+      "filingAge": "Filed 13 days before the selected day",
+      "filingType": "10-Q",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 202
+    },
+    "cardClickMETA": {
+      "period": "full",
+      "stock": "META",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Meta · META",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8",
+      "selectedDate": "2025-04-09",
+      "selectedPrice": "$585.77",
+      "rangeMetric": "14.64%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Meta (META) · 2025-04-09",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+      "detailAria": "META closing price in the selected period",
+      "relativeBoldStroke": [
+        "#e87ba4"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "META",
+      "cardActive": "META",
+      "filingAge": "Filed 70 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 202
+    },
+    "eventRow3META": {
+      "period": "full",
+      "stock": "META",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Meta · META",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8",
+      "selectedDate": "2025-04-07",
+      "selectedPrice": "$516.25",
+      "rangeMetric": "11.13%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Meta (META) · 2025-04-07",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-07",
+      "detailAria": "META closing price in the selected period",
+      "relativeBoldStroke": [
+        "#e87ba4"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "META",
+      "cardActive": "META",
+      "filingAge": "Filed 68 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 202
+    },
+    "filingTab": {
+      "newsHidden": true,
+      "filingHidden": false,
+      "heading": "10-K\nFiled 2025-01-29\n\nFiled 68 days before the selected day\n\nLatest filing dated on or before the selected day. Filing text is excerpted from the filings, not the complete documents.\n\nManagement discussion (MD&A)\nSELECTED SENTENCES · NOT A SUMMARY\nOperating performance\nRevenue on a constant currency basis would have increased 23% compared to 2023.\nMargins & costs\nCost of revenue in 2024 increased"
+    },
+    "saveCount": "2",
+    "shortlistSavedDays": [
+      {
+        "period": "full",
+        "stock": "META",
+        "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+        "chartTitle": "Meta · META",
+        "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+        "eventCount": "17",
+        "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8",
+        "selectedDate": "2025-04-07",
+        "selectedPrice": "$516.25",
+        "rangeMetric": "11.13%",
+        "coMetric": "8 of 8",
+        "contextHidden": false,
+        "contextTitle": "Meta (META) · 2025-04-07",
+        "compareTitle": "8 of 8 stocks flagged on 2025-04-07",
+        "detailAria": "META closing price in the selected period",
+        "relativeBoldStroke": [
+          "#e87ba4"
+        ],
+        "relativePathsSignature": 34388,
+        "summaryChosen": "META",
+        "cardActive": "META",
+        "filingAge": "Filed 68 days before the selected day",
+        "filingType": "10-K",
+        "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+        "scrollY": 202
+      },
+      {
+        "period": "full",
+        "stock": "AAPL",
+        "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+        "chartTitle": "Apple · AAPL",
+        "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+        "eventCount": "17",
+        "firstEventRow": "2025-04-09 $198.85 $200.61 $171.89 14.44% 8 / 8",
+        "selectedDate": "2025-04-09",
+        "selectedPrice": "$198.85",
+        "rangeMetric": "14.44%",
+        "coMetric": "8 of 8",
+        "contextHidden": false,
+        "contextTitle": "Apple (AAPL) · 2025-04-09",
+        "compareTitle": "8 of 8 stocks flagged on 2025-04-09",
+        "detailAria": "AAPL closing price in the selected period",
+        "relativeBoldStroke": [
+          "#2a78d6"
+        ],
+        "relativePathsSignature": 34388,
+        "summaryChosen": "AAPL",
+        "cardActive": "AAPL",
+        "filingAge": "Filed 68 days before the selected day",
+        "filingType": "10-Q",
+        "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+        "scrollY": 1954
+      }
+    ],
+    "exportFiles": [
+      "stock-context-shortlist.csv"
+    ],
+    "exportCsv": "symbol,date,close,high,low,daily_range_percent,stocks_flagged_that_day,latest_filing_type,latest_filing_date,review_status\r\nMETA,2025-04-07,516.25,539.37,481.90,11.1322,8,10-K,2025-01-29,For human follow-up\r\nAAPL,2025-04-09,198.85,200.61,171.89,14.4430,8,10-Q,2025-01-31,For human follow-up",
+    "shortlistView": "META 2025-04-07\n\nDaily range 11.13% · Close $516.25 · 8 of 8 stocks flagged · For human follow-up\n\nReview context ↗\nRemove\nAAPL 2025-04-09\n\nDaily range 14.44% · Close $198.85 · 8 of 8 stocks flagged · For human follow-up\n\nReview context ↗\nRemove",
+    "shortlistViewExplorerHidden": true,
+    "reviewContextOpened": {
+      "period": "full",
+      "stock": "META",
+      "coverage": "Full available range: 2024-12-02 to 2026-03-31 · 8 companies · 332 trading dates",
+      "chartTitle": "Meta · META",
+      "stockCoverage": "2024-12-02 to 2026-03-31 · 332 trading days",
+      "eventCount": "17",
+      "firstEventRow": "2025-04-09 $585.77 $587.89 $502.11 14.64% 8 / 8",
+      "selectedDate": "2025-04-07",
+      "selectedPrice": "$516.25",
+      "rangeMetric": "11.13%",
+      "coMetric": "8 of 8",
+      "contextHidden": false,
+      "contextTitle": "Meta (META) · 2025-04-07",
+      "compareTitle": "8 of 8 stocks flagged on 2025-04-07",
+      "detailAria": "META closing price in the selected period",
+      "relativeBoldStroke": [
+        "#e87ba4"
+      ],
+      "relativePathsSignature": 34388,
+      "summaryChosen": "META",
+      "cardActive": "META",
+      "filingAge": "Filed 68 days before the selected day",
+      "filingType": "10-K",
+      "newsNote": "Selected day and the 7 calendar days before it · 8 daily summaries, newest first.",
+      "scrollY": 0
+    },
+    "afterRemoveCount": "1",
+    "aboutOpensDialog": true,
+    "dialogClosed": true,
+    "links": [
+      {
+        "text": "↗ STOCKCONTEXT",
+        "href": "https://04shreya13.github.io/Stock_Movement_Context_Dashboard/index.html",
+        "target": ""
+      },
+      {
+        "text": "Project source ↗",
+        "href": "https://github.com/04Shreya13/Stock_Movement_Context_Dashboard",
+        "target": "_blank"
+      },
+      {
+        "text": "Herculean dataset ↗",
+        "href": "https://huggingface.co/datasets/TheFinAI/Herculean",
+        "target": "_blank"
+      },
+      {
+        "text": "TheFinAI / Herculean",
+        "href": "https://huggingface.co/datasets/TheFinAI/Herculean",
+        "target": ""
+      },
+      {
+        "text": "team's cleaned dataset",
+        "href": "https://github.com/04Shreya13/Stock_Movement_Context_Dashboard",
+        "target": ""
+      }
+    ],
+    "detailTooltip": "META · 2025-09-16\n$779.00\nclose\n$781.36\nhigh\n$765.10\nlow\n2.09%\ndaily range\nNo\nflagged\n0 of 8\nstocks flagged",
+    "relativeTooltip": "2025-09-16\n147.10\nGOOGL · +47.10%\n131.73\nMETA · +31.73%\n126.18\nNVDA · +26.18%\n118.76\nMSFT · +18.76%\n118.07\nTSLA · +18.07%\n111.08\nAMZN · +11.08%\n99.75\nAAPL · -0.25%\n68.33\nADBE · -31.67%"
+  },
+  "labels": {
+    "relativeTitle": "01 / COMPARE ALL EIGHT\nRelative price performance — first trading day of period = 100",
+    "relativeAxisText": [
+      "50",
+      "100",
+      "150",
+      "200",
+      "Dec 2024",
+      "Mar 2025",
+      "Jun 2025",
+      "Sep 2025",
+      "Dec 2025",
+      "Mar 2026"
+    ],
+    "detailTitle": "Meta · META",
+    "detailAxisText": [
+      "$500",
+      "$600",
+      "$700",
+      "$800",
+      "Dec 2024",
+      "Mar 2025",
+      "Jun 2025",
+      "Sep 2025",
+      "Dec 2025",
+      "Mar 2026"
+    ],
+    "eventHeaders": [
+      "Date",
+      "Close",
+      "High",
+      "Low",
+      "Range",
+      "Co-flags"
+    ]
+  },
+  "wording": {
+    "hitsInDashboardWording": [
+      "ts are AI summaries. Nothing here proves why a stock moved, predicts prices, or gives trading advice. About the data ↗ P",
+      " high and low shown are unadjusted. This tool gives neither predictions nor investment recommendations. Source: TheFinAI"
+    ],
+    "selectedSentencesShown": 27,
+    "selectedSentencesWithCausalWords": [
+      "Cash & outlookThe increase in cash flows from operating activities during 2024 compared to 2023, was due to an increase in cash collection from our customers driven by the increase in revenue, partially offset by higher cash paid for income taxes and other operational spending."
+    ],
+    "notice": "●\nContext, not causation · Historical records only. News highlights are AI summaries. Nothing here proves why a stock moved, predicts prices, or gives trading advice.\nAbout the data ↗"
+  },
+  "wordingSourceData": {
+    "newsRecords": 3888,
+    "recordsWithCausalWords": 1245,
+    "selectedSentences": 11172,
+    "selectedSentencesWithCausalWords": 294,
+    "examples": [
+      "Development mentioned: On December 9, 2024, multiple outlets reported on Apple's stock performance ahead of December 10, noting fluctuations driven by broader market trends and investor sentiment.",
+      "Development mentioned: AAPL appears to be at the center of online attention driven by a product-launch teaser from Tim Cook.",
+      "Market context: An article describes technology stocks retreating from high-risk momentum due to rising volatility, providing a backdrop of cautious sentiment that frames Apple’s encryption controversy and AI-driven initiatives as occurring within a shifting market mood.",
+      "What to watch: The first article implies volatility and a reconfiguration of market leadership due to tariff talk, hinting at uncertainty."
+    ]
+  },
+  "sizes": {
+    "390": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "clippedText": [],
+      "stockTop": 482,
+      "relativeTop": 828,
+      "detailTop": 2076,
+      "pageHeight": 4339
+    },
+    "1400": {
+      "scrollWidth": 1400,
+      "innerWidth": 1400,
+      "overflowX": false,
+      "clippedText": [],
+      "stockTop": 258,
+      "relativeTop": 499,
+      "detailTop": 1592,
+      "pageHeight": 3116
+    }
+  },
+  "consoleProblems": [],
+  "finished": "2026-12-04T00:33:27.577Z"
+}
