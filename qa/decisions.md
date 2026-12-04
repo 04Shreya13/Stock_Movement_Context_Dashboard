@@ -25,3 +25,36 @@ looked wrong and was checked against the page before it went into the report.
 | F5 | Filing age says "days" but means calendar days | Say "calendar days" | Redesign step (b): "Filed N calendar days before the selected day" (Haley's wording) | accept | Matches Haley's design and removes the ambiguity with "trading days" |
 | P1 | "Co-flags" column header isn't explained in the table | Rename to "Stocks flagged that day" or add a tooltip | Rename the header in the redesign | accept | Plain words cost nothing; the analyst shouldn't need the dialog to read a column |
 | P2 | Summary table mixes unadjusted "Last close" with adjusted "Change over period" | Add "(adjusted)" to the change header | Label the price basis wherever a change or close is shown in the redesign | accept | Spec says relative performance uses adjusted prices; the label makes that visible |
+
+## C. Changes made on `final_redesign` so far, and where each came from
+
+Source: **Run 1 finding (F#/P#)** = driven by the QA agent's report; **Haley's design** = taken from Haley's
+Streamlit redesign (`branch_haley`, commit `3dbdee3`); **own choice** = decided while rebuilding, not asked for
+by either. Commits: (a) `613c90e`, (b) `e8a4c27`.
+
+| # | Change | Commit | Source | Why |
+|---|---|---|---|---|
+| R1 | Stock, period and flagged-day selectors moved into a control bar inside the price-chart card, captioned "These controls change the chart and the day's context below." | (a) | Run 1 finding (F1) | F1 reproduced the Phase 3 feedback: the stock dropdown sat 1,334 px above the chart it changed |
+| R2 | Compare view has its own period selector inside its card; summary-table rows open a stock with an "Open ↗" button that scrolls to the explorer card | (a) | Run 1 finding (F1) | Same rule as R1: a control sits next to what it changes, and a control that changes another view says so |
+| R3 | "Review context ↗" scrolls to the day's context instead of the top of the page | (a) | Run 1 finding (F2) | F2: it landed ~1,950 px above the context it opened |
+| R4 | News note when the 8-day window starts before 2024-12-01 (`news_window_is_partial`) | (a) | Run 1 finding (F4) | F4: "2 daily summaries" on 2024-12-02 with no explanation |
+| R5 | "Co-flags" wording replaced by "Stocks flagged that day" everywhere | (a) | Run 1 finding (P1) | P1: the column header was unexplained jargon |
+| R6 | Compare table headers say "Last close (unadjusted)" and "Change over period (adjusted)" | (a) | Run 1 finding (P2) | P2: two price bases sat side by side unlabelled |
+| R7 | Filing age says "calendar days" | (b) | Run 1 finding (F5) **and** Haley's design | F5 flagged the ambiguous unit; Haley's app already used "calendar days" |
+| R8 | Two views in the sidebar: Company explorer and Compare companies (plus the shortlist) | (a) | Haley's design | Her app splits the explorer and the comparison into two tabs |
+| R9 | Teal gradient header band "Stock Context" | (a) | Haley's design | Her app heading |
+| R10 | Explorer heading: company · ticker, selected date and a flag label pill on the right | (a) | Haley's design | Her chart heading |
+| R11 | Three metrics above the chart: close with change vs previous close, daily range with high − low in dollars, stocks flagged that day | (a) | Haley's design | Her three `st.metric` tiles |
+| R12 | Flagged-day selector listing flagged days with their range | (a) | Haley's design | Her sidebar "Flagged day" picker |
+| R13 | Short summary card beside the News & SEC filings tabs, directly under the chart | (a) | Haley's design | Her "Short summary" + "News & SEC filings" columns |
+| R14 | News tab shows one summary date at a time, with topic tags | (a) | Haley's design | Her "News summary date" selector and topic badges |
+| R15 | Filing tab headings "Performance & financial position", "Risks management reported" | (a) | Haley's design | Her SEC tab wording |
+| R16 | Previous / Widest / Next buttons with a "Flagged day N of M" caption | (b) | Haley's design | Her sidebar buttons and caption |
+| R17 | Flag cutoff shown in the short summary (`flag_cutoffs`), change vs previous close (`daily_moves`), both computed in `analysis.py` with tests | (a) | Haley's design, rebuilt in our backend | Her app computed these inside `app.py`; the team rule is that all numbers come from `analysis.py`, and the tests prove the cutoff reproduces every stored flag |
+| R18 | Change vs previous close uses **adjusted** close, labelled "(adjusted)" | (a) | own choice | Haley used unadjusted closes; adjusted prevents a stock split from looking like a price move, and matches how the spec measures period change |
+| R19 | Kept the fixed 95th-percentile rule only; no "Top 10%" option, no flag recalculation in the browser | (a) | own choice (team decision) | Team decision before Step 3: the spec fixes the rule at 17 flags per company |
+| R20 | Explorer's flagged-day table, company cards and the same-day eight-stock bars removed from the explorer | (a) | Haley's design | Her explorer has none of them; the eight-stock comparison returns in Compare (step d) |
+| R21 | Compare chart no longer fades seven lines around a "selected" stock | (a) | own choice | That view compares all eight; singling one out was the old dashboard's confusing link to the stock dropdown |
+| R22 | Export shortlist button moved from the page header into the shortlist view | (a) | own choice | Same rule as R1: the export sits next to the list it exports |
+| R23 | Shorter period labels ("Full range", "2024 (Dec only)", "2026 (Jan–Mar)") | (b) | own choice | The long labels were cut off at 1400 px in our own smoke test |
+| R24 | Narrow-screen fix: day context stacks into one column below 1150 px | (a) | own choice | Our own smoke test found the page overflowing to 733 px on a 390-px phone; fixed before committing |
