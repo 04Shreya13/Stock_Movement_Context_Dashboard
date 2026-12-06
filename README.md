@@ -7,6 +7,7 @@ DSO 576, USC Marshall. When one of eight large stocks has an unusually wide trad
 | **Live app** (no sign-in needed) | https://04shreya13.github.io/Stock_Movement_Context_Dashboard/ |
 | **Demo video** | https://drive.google.com/file/d/1t9KzCqnLhxCVOaLc2iwOwmvrsqJ7zMAl/view?usp=drive_link |
 | **Repository** | https://github.com/04Shreya13/Stock_Movement_Context_Dashboard |
+| **Response Letter** | https://docs.google.com/document/d/1R8f1d424bf7eB7YpDDupFBl53ZPDWNyzGX6JMdU-JRo/edit?usp=sharing |
 
 > This tool shows context, not causation. It does not explain why a stock moved, predict prices, or give investment advice.
 
