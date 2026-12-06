@@ -24,7 +24,10 @@ An **investor-relations analyst** at a large investment firm has to explain unus
 **Key measure:** daily range = (high − low) ÷ close, as a percentage of the closing price. A day is flagged when its range is in that company's top 5%.
 
 ## Video Demonstration
-Product Video Demonstration Link:
+Final demo video (Phase 5):
+https://drive.google.com/file/d/1t9KzCqnLhxCVOaLc2iwOwmvrsqJ7zMAl/view?usp=sharing
+
+Earlier Phase 3 demo (previous version of the app):
 https://drive.google.com/file/d/1LE_wqrYsOmughFZQcsRuLhHJUFQ3D0jD/view?usp=sharing
 
 ## Run it locally
